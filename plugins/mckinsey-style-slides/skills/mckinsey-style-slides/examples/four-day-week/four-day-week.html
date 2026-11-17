@@ -11,7 +11,7 @@
  * accent (Brand Teal) marks the machine/AI actor. Saturated colour appears only in
  * small solid marks (buttons, dots, stamps, the current position). Large areas are
  * paper or a pale tint, never a saturated field with small text on it.
- * The electric-blue slash is a 3px brand mark, not a UI colour.
+ * The thin rule before a kicker is a brand mark, not a UI colour.
  *
  * Type: Publico Headline (fallback Source Serif 4) for display, Source Sans 3 for
  * text and UI, Source Code Pro for anything typed or printed by a machine.
@@ -43,8 +43,8 @@
   --warn:#7A5300; --warn-50:#FDF5E4; --warn-line:#E6C77E;
   --stop:#A3132B; --stop-50:#FBEAED; --stop-line:#EBB2BC;
 
-  /* the slash: McKinsey electric blue, a brand mark only */
-  --slash:#2251FF;
+  /* the kicker rule: a thin Brand Blue line, a brand mark only */
+  --mark:#00008F;
 
   /* terminal / machine output */
   --term:#161A33; --term-ink:#F4F5FA; --term-soft:#A7ABC2; --term-mark:#7FD0D8; --term-fill:#C6C9EC;
@@ -76,7 +76,7 @@ h1,h2,h3,h4,h5,.take,.mv-title,.q{text-wrap:balance} p,dd,li{text-wrap:pretty}
 .lab{color:var(--ink-soft);margin:0 0 12px;display:flex;align-items:center;gap:9px}
 .nlab{display:block;color:var(--ink-soft);margin:0 0 6px;font-style:normal}
 .kick{color:var(--blue);margin:0 0 18px;display:flex;align-items:center;gap:10px}
-.kick::before{content:"";width:3px;height:14px;background:var(--slash);transform:skewX(-20deg)}
+.kick::before{content:"";flex:none;width:28px;height:1.5px;background:var(--mark)}
 
 /* ---------- top bar ---------- */
 .flowbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px 16px;min-height:var(--bar);padding:0 20px 0 24px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
@@ -246,7 +246,7 @@ h2.title code{font-size:.72em;background:var(--blue-50);color:var(--blue);border
 .here{border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:6px;font-size:14px;color:var(--ink-soft)}
 .here b{font:600 15px/1.25 var(--sans);color:var(--blue)}
 .here .tag{justify-self:start;display:inline-flex;align-items:center;gap:7px;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-.here .tag::before{content:"";width:3px;height:12px;background:var(--slash);transform:skewX(-20deg)}
+.here .tag::before{content:"";flex:none;width:18px;height:1.5px;background:var(--mark)}
 .here svg{display:block;width:100%;max-width:220px;height:auto;margin-top:4px}
 
 /* chips row of moves */
@@ -661,7 +661,7 @@ table.compare th.rec,table.compare td.rec{padding-left:12px}
 .slide>.s-in{flex:1;display:flex;flex-direction:column;padding:5.2cqw 6cqw 3.4cqw;position:relative}
 .s-head{margin-bottom:2.4cqw}
 .s-kick{display:flex;align-items:center;gap:.9cqw;font:600 max(10px,1.05cqw)/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 1.2cqw}
-.s-kick::before{content:"";width:.28cqw;min-width:3px;height:1.3cqw;min-height:12px;background:var(--slash);transform:skewX(-20deg)}
+.s-kick::before{content:"";flex:none;width:2.2cqw;min-width:24px;height:.12cqw;min-height:1.5px;background:var(--mark)}
 .s-title{font:400 max(22px,3.3cqw)/1.12 var(--serif);letter-spacing:-.015em;margin:0;color:var(--ink);max-width:30em;text-wrap:balance}
 .s-title em{font-style:italic;color:var(--blue)}
 .s-body{flex:1;display:flex;flex-direction:column;gap:1.8cqw;font-size:max(14px,1.55cqw);line-height:1.5;color:var(--ink-2)}
@@ -1144,7 +1144,7 @@ html[data-ifig-page]{background:var(--desk,#F2F3F6)}
 html[data-ifig-page] body{margin:0;font-family:var(--sans,Arial,sans-serif);color:var(--ink,#161A33)}
 .figpage{max-width:1240px;margin:0 auto;padding:40px 24px 56px}
 .figpage .eyebrow{font:600 11px/1 var(--mono,monospace);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft,#5A5F75);margin:0 0 10px}
-.figpage .eyebrow::before{content:"";display:inline-block;width:14px;height:3px;background:var(--slash,#2251FF);transform:skewX(-20deg);margin-right:8px;vertical-align:2px}
+.figpage .eyebrow::before{content:"";display:inline-block;width:28px;height:1.5px;background:var(--mark,#00008F);margin-right:12px;vertical-align:4px}
 .figpage h1{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif,Georgia,serif);margin:0 0 10px;letter-spacing:-.01em}
 .figpage .lede{font-size:17px;line-height:1.5;color:var(--ink-2,#3B4058);max-width:72ch;margin:0 0 22px}
 .figsheet-h{font:400 24px/1.2 var(--serif,Georgia,serif);margin:44px 0 4px}

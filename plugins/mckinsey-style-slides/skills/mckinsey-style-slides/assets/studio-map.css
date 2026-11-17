@@ -12,7 +12,7 @@ code{font:500 .9em var(--mono);background:var(--well);padding:1px 4px;border-rad
 .mhead{background:var(--paper);border-bottom:1px solid var(--rule);padding:22px 24px 18px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between}
 .mhead-in{max-width:980px}
 .mhead .eyebrow{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
-.mhead .eyebrow::before{content:"";display:inline-block;width:14px;height:3px;background:var(--slash);transform:skewX(-20deg);margin-right:8px;vertical-align:2px}
+.mhead .eyebrow::before{content:"";display:inline-block;width:28px;height:1.5px;background:var(--mark,#00008F);margin-right:12px;vertical-align:4px}
 .mhead h1{font:400 clamp(24px,2.6vw,34px)/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
 .mhead .lede{color:var(--ink-2);font-size:16px;max-width:80ch}
 .mhead .lede p{margin:0 0 6px}
