@@ -18,12 +18,12 @@ To generate your own from a website URL, see [`onboarding.md`](onboarding.md).
 
 ## Tokens
 
-> **Brand profile.** Tokens follow the Company X editorial deck (mckinsey-style-slides): `accent` is Brand Blue
-> `#00008F` (1 to 2 focal elements, as always), `link` is Company X Ocean Blue dark, the series palette is
-> drawn from Company X's secondary colours. **Paper is pure white on purpose**: these diagrams are embedded
+> **Brand profile.** Tokens follow the Company X editorial deck (mckinsey-style-slides): `accent` is Electric Blue
+> `#2251FF` (1 to 2 focal elements, as always), `link` is a darker electric blue, the series palette pairs
+> electric blue and cyan with three muted secondaries. **Paper is pure white on purpose**: these diagrams are embedded
 > in white deck sheets, and label masks must match the sheet. Fonts: Publico Headline where licensed,
 > else Source Serif 4, for titles and callouts; Source Sans 3 for names; Source Code Pro for technical
-> sublabels. Never Brand Red as `accent`: it is a brand mark, not a signal. Font stacks to use in SVG:
+> sublabels. Font stacks to use in SVG:
 > `'Publico Headline','Source Serif 4',Georgia,serif` · `'Source Sans 3','Source Sans Pro',Arial,sans-serif`
 > · `'Source Code Pro',ui-monospace,monospace`.
 
@@ -33,19 +33,19 @@ Every token is referred to by **semantic role**, not by its hex value. Type refe
 
 | Role | Purpose | Default (light) | Default (dark) |
 |---|---|---|---|
-| `paper` | Page background, default node fill | `#ffffff` | `#0e1030` |
-| `paper-2` | Diagram container bg, secondary fill | `#f6f7f9` | `#181b45` |
-| `ink` | Primary text, primary stroke | `#161a33` | `#f1f2fb` |
-| `ink-strong` | High-contrast text on warm accent fills | `#0b0d1f` | `#0b0d1f` |
-| `muted` | Secondary text, default arrow stroke | `#5a5f75` | `#c6c9ec` |
-| `soft` | Sublabels, boundary labels | `#5d6378` | `#9ea2da` |
-| `rule` | Hairline borders | `rgba(22,26,51,0.12)` | `rgba(241,242,251,0.12)` |
-| `rule-solid` | Stronger borders, baselines | `#c9cdd6` | `rgba(198,201,236,0.28)` |
-| `accent` | Focal / 1–2 max per diagram | `#00008f` | `#c6c9ec` |
-| `accent-tint` | Fill for accent-bordered boxes | `rgba(0,0,143,0.06)` | `rgba(198,201,236,0.12)` |
-| `link` | HTTP/API calls, external arrows | `#345c98` | `#8cc3ca` |
+| `paper` | Page background, default node fill | `#ffffff` | `#051c2c` |
+| `paper-2` | Diagram container bg, secondary fill | `#f5f7f8` | `#0b2a3f` |
+| `ink` | Primary text, primary stroke | `#051c2c` | `#f3f6ff` |
+| `ink-strong` | High-contrast text on warm accent fills | `#020e17` | `#020e17` |
+| `muted` | Secondary text, default arrow stroke | `#566470` | `#c9d5ff` |
+| `soft` | Sublabels, boundary labels | `#59666f` | `#9db1ff` |
+| `rule` | Hairline borders | `rgba(5,28,44,0.12)` | `rgba(243,246,255,0.12)` |
+| `rule-solid` | Stronger borders, baselines | `#c5cdd3` | `rgba(201,213,255,0.28)` |
+| `accent` | Focal / 1–2 max per diagram | `#2251ff` | `#c9d5ff` |
+| `accent-tint` | Fill for accent-bordered boxes | `rgba(34,81,255,0.06)` | `rgba(201,213,255,0.12)` |
+| `link` | HTTP/API calls, external arrows | `#1f4ae0` | `#7fd0f5` |
 
-> **Brand palette source:** Company X. Blue `#00008F` is the focal accent; neutrals are navy-tinted greys from the deck; `link` is Company X Ocean Blue darkened to clear 6:1 on white. Every value clears the contrast contract below on `#ffffff`.
+> **Brand palette source:** Company X. Electric Blue `#2251FF` is the focal accent; neutrals are navy-tinted greys from the deck; `link` is a darker electric blue that clears 6:1 on white. Every value clears the contrast contract below on `#ffffff`.
 
 > **Note:** The pre-baked example HTML files in `assets/` were built under an earlier skin. Regenerating them against the current `style-guide.md` is a v5.1 task. New diagrams the skill produces will use the tokens above.
 
@@ -75,11 +75,11 @@ A small set of desaturated, editorial-tone colors for chart types that genuinely
 
 | Token | Light | Dark | Notes |
 |---|---|---|---|
-| `series-1` | `#027180` (Brand Teal) | `#8cc3ca` | Non-focal series |
-| `series-2` | `#4976ba` (Company X Ocean Blue) | `#7798cb` | Non-focal series |
-| `series-3` | `#bc9d45` (Company X Apache) | `#cdb674` | Non-focal series |
-| `series-4` | `#914146` (Company X Tosca) | `#ad7174` | Non-focal series |
-| `series-5` | `#668980` (Company X Viridian) | `#8ca7a0` | Non-focal series |
+| `series-1` | `#0679A8` (Cyan) | `#7fd0f5` | Non-focal series |
+| `series-2` | `#2251ff` (Electric Blue) | `#9db1ff` | Non-focal series |
+| `series-3` | `#bc9d45` (Gold) | `#cdb674` | Non-focal series |
+| `series-4` | `#914146` (Burgundy) | `#ad7174` | Non-focal series |
+| `series-5` | `#668980` (Sage) | `#8ca7a0` | Non-focal series |
 
 Fills sit at `0.18` opacity light, `0.22` dark; strokes use the full color. **Don't backfill these tokens to non-chart types** — architecture, swimlane, etc. continue to use muted-ink variants. The series palette is opt-in for diagrams where overlapping shapes demand distinguishable color, not a license to add color elsewhere.
 

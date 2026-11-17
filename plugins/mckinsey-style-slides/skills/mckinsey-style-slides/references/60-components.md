@@ -43,7 +43,7 @@ note. Head row: `div.row.head`.
 
 ## 2. Document-sheet pieces
 
-- `p.kick` (where in the deck, with the red slash) → `h2.title` (a claim) →
+- `p.kick` (where in the deck, with the accent mark) → `h2.title` (a claim) →
   `p.lede` → evidence → takeaway `p.take`.
 - **Facts row** (cover, results): `div.facts > div > b + span`, exactly 3.
 - **Motto** (cover): `aside.note.motto > span.nlab + p + p` (second line

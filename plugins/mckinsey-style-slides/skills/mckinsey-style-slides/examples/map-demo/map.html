@@ -14,35 +14,35 @@
   --mono:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;
 
   /* neutrals: desk, paper, wells, rules, ink */
-  --desk:#F2F3F6; --paper:#FFFFFF; --well:#F6F7F9; --well-2:#EDEFF3;
-  --rule:#E3E5EB; --rule-2:#C9CDD6;
-  --ink:#161A33; --ink-2:#3B4058; --ink-soft:#5A5F75; --ink-faint:#8A8FA3;
+  --desk:#F1F3F5; --paper:#FFFFFF; --well:#F5F7F8; --well-2:#ECEFF2;
+  --rule:#E2E6E9; --rule-2:#C5CDD3;
+  --ink:#051C2C; --ink-2:#2E3E4B; --ink-soft:#566470; --ink-faint:#8794A0;
 
-  /* Brand Blue: brand, the person who decides, links, the current position */
-  --blue:#00008F; --blue-deep:#00006B; --blue-mid:#3D3FA8; --blue-300:#9EA2DA;
-  --blue-200:#C6C9EC; --blue-100:#E3E5F6; --blue-50:#F1F2FB;
+  /* Electric Blue: brand, the person who decides, links, the current position */
+  --blue:#2251FF; --blue-deep:#1A3FD0; --blue-mid:#4F73FF; --blue-300:#9DB1FF;
+  --blue-200:#C9D5FF; --blue-100:#E6ECFF; --blue-50:#F3F6FF;
 
-  /* Brand Teal: the AI / agent actor */
-  --teal:#027180; --teal-deep:#025A66; --teal-300:#8CC3CA; --teal-200:#BFDDE1; --teal-100:#DDEEF0; --teal-50:#EEF7F8;
+  /* Cyan: the AI / agent actor */
+  --teal:#0679A8; --teal-deep:#045C82; --teal-300:#7FD0F5; --teal-200:#BDE6F8; --teal-100:#DDF2FC; --teal-50:#EFF9FE;
 
   /* slate: plain code, rules engines, anything deterministic */
-  --slate:#3B4058; --slate-100:#E6E7EE; --slate-50:#F2F3F7;
+  --slate:#2E3E4B; --slate-100:#E5E9EC; --slate-50:#F2F4F6;
 
   /* status, always as tint + dark text */
   --good:#1D6B40; --good-50:#E8F4ED; --good-line:#A9D5BA;
   --warn:#7A5300; --warn-50:#FDF5E4; --warn-line:#E6C77E;
   --stop:#A3132B; --stop-50:#FBEAED; --stop-line:#EBB2BC;
 
-  /* the brand red slash: a brand mark only */
-  --slash:#FF1721;
+  /* the accent mark: a short electric-blue to cyan rule, a brand mark only */
+  --cyan:#00A9F4; --mark:linear-gradient(90deg,#2251FF 0%,#00A9F4 100%);
 
   /* terminal / machine output */
-  --term:#161A33; --term-ink:#F4F5FA; --term-soft:#A7ABC2; --term-mark:#7FD0D8; --term-fill:#C6C9EC;
+  --term:#051C2C; --term-ink:#F2F5F8; --term-soft:#A3B0BC; --term-mark:#7FD3F7; --term-fill:#C9D5FF;
 
   /* layout */
   --rail:288px; --num:84px; --gap:48px; --marg:236px; --padx:56px; --bar:56px;
   --r-sm:4px; --r:8px; --r-lg:12px;
-  --shadow:0 1px 2px rgba(22,26,51,.06),0 12px 32px -18px rgba(22,26,51,.28);
+  --shadow:0 1px 2px rgba(5,28,44,.06),0 12px 32px -18px rgba(5,28,44,.28);
 }
 /* studio-map.css: the explorable map (assets/studio-map.js), on the Company X deck tokens.
  * Colour means what it means in the deck: kind = fill (teal agent, blue person, slate code),
@@ -58,7 +58,7 @@ code{font:500 .9em var(--mono);background:var(--well);padding:1px 4px;border-rad
 .mhead{background:var(--paper);border-bottom:1px solid var(--rule);padding:22px 24px 18px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between}
 .mhead-in{max-width:980px}
 .mhead .eyebrow{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
-.mhead .eyebrow::before{content:"";display:inline-block;width:14px;height:3px;background:var(--slash);transform:skewX(-20deg);margin-right:8px;vertical-align:2px}
+.mhead .eyebrow::before{content:"";display:inline-block;width:20px;height:3px;border-radius:2px;background:var(--mark,linear-gradient(90deg,#2251FF,#00A9F4));margin-right:10px;vertical-align:3px}
 .mhead h1{font:400 clamp(24px,2.6vw,34px)/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
 .mhead .lede{color:var(--ink-2);font-size:16px;max-width:80ch}
 .mhead .lede p{margin:0 0 6px}
@@ -134,7 +134,7 @@ code{font:500 .9em var(--mono);background:var(--well);padding:1px 4px;border-rad
 .mcolh{position:sticky;top:0;z-index:5;padding:10px 10px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
 .mrowh{position:sticky;left:0;z-index:4;padding:10px;border-top:1px solid var(--rule);border-right:1px solid var(--rule);font-size:13px}
 .mcell{padding:8px;border-top:1px solid var(--rule);border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:7px;min-height:58px;position:relative;z-index:1}
-.mcell.is-empty{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(22,26,51,.018) 7px 8px)}
+.mcell.is-empty{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(5,28,44,.018) 7px 8px)}
 .mcolg{position:sticky;top:0;z-index:5;background:var(--well-2);padding:6px 10px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);font:600 10.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .has-groups .mcolh{top:26px}
 .mcolh small{display:block;font:500 9.5px/1.2 var(--mono);letter-spacing:.1em;color:var(--ink-faint);margin-top:2px}
@@ -160,10 +160,10 @@ code{font:500 .9em var(--mono);background:var(--well);padding:1px 4px;border-rad
 .k-agent{background:var(--teal-50);border-color:var(--teal)}
 .k-person{background:var(--blue-50);border-color:var(--blue)}
 .k-code,.k-store{background:var(--slate-50);border-color:var(--slate)}
-.k-ext{background:rgba(22,26,51,.03);border-color:var(--ink-soft)}
+.k-ext{background:rgba(5,28,44,.03);border-color:var(--ink-soft)}
 .k-candidate{border-style:dashed;border-color:var(--ink-soft)}
 .k-gap{background:var(--stop-50);border:1.4px dashed var(--stop)}
-.k-later{background:#F7F8FA;border:1.2px dashed var(--ink-faint)}
+.k-later{background:#F6F8F9;border:1.2px dashed var(--ink-faint)}
 .k-good{background:var(--good-50);border-color:var(--good)}
 .s-later{border-style:dashed;border-color:var(--ink-faint)}
 .s-later .mn-name{color:var(--ink-2)}
@@ -173,7 +173,7 @@ code{font:500 .9em var(--mono);background:var(--well);padding:1px 4px;border-rad
 .s-not-needed .mn-name{text-decoration:line-through;text-decoration-color:var(--ink-faint)}
 .s-candidate{border-style:dashed;border-color:var(--ink-soft)}
 .mnode.is-focus{box-shadow:0 0 0 2.5px var(--blue);z-index:4}
-.mnode.is-step{box-shadow:0 0 0 2.5px var(--blue),0 6px 18px -8px rgba(0,0,143,.45)}
+.mnode.is-step{box-shadow:0 0 0 2.5px var(--blue),0 6px 18px -8px rgba(34,81,255,.45)}
 .mnode.is-dim,.mnode.is-nomatch,.mkid.is-dim{opacity:.26}
 .mnode.is-dim:hover{opacity:.7}
 .mnode.is-around{padding:4px 8px 5px;border-style:dotted}
@@ -195,7 +195,7 @@ code{font:500 .9em var(--mono);background:var(--well);padding:1px 4px;border-rad
 .y-dotted.mw{stroke-dasharray:2 4}
 path.t-muted{stroke:var(--ink-soft)} polygon.t-muted{fill:var(--ink-soft)}
 path.t-accent{stroke:var(--blue)} polygon.t-accent{fill:var(--blue)}
-path.t-link{stroke:#345C98} polygon.t-link{fill:#345C98}
+path.t-link{stroke:#1F4AE0} polygon.t-link{fill:#1F4AE0}
 path.t-agent{stroke:var(--teal)} polygon.t-agent{fill:var(--teal)}
 path.t-stop{stroke:var(--stop)} polygon.t-stop{fill:var(--stop)}
 path.t-later{stroke:var(--ink-faint)} polygon.t-later{fill:var(--ink-faint)}
@@ -238,7 +238,7 @@ path.t-good{stroke:var(--good)} polygon.t-good{fill:var(--good)}
 .v-today,.v-kept{background:var(--good-50);color:var(--good);border-color:var(--good-line)}
 .mline{display:inline-block;width:20px;height:0;border-top:2.5px solid var(--ink-soft);vertical-align:middle;margin-right:2px}
 .mline.y-dashed{border-top-style:dashed} .mline.y-dotted{border-top-style:dotted}
-.mline.t-accent{border-top-color:var(--blue)} .mline.t-link{border-top-color:#345C98} .mline.t-agent{border-top-color:var(--teal)}
+.mline.t-accent{border-top-color:var(--blue)} .mline.t-link{border-top-color:#1F4AE0} .mline.t-agent{border-top-color:var(--teal)}
 .mline.t-stop{border-top-color:var(--stop)} .mline.t-later{border-top-color:var(--ink-faint)} .mline.t-good{border-top-color:var(--good)}
 
 /* pages: paths, comparisons, coverage, links */

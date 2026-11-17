@@ -121,11 +121,11 @@ headlines, sans for UI and reading, mono for anything typed or printed by a
 machine; small-caps labels as signposts; generous margins; a quiet paper ground.
 
 What we dropped after testing it in the Company X palette: saturated full-bleed bands
-(Brand Blue at full strength behind small text is hard to read and fights every
+(Electric Blue at full strength behind small text is hard to read and fights every
 other colour); the roughness filter on diagrams (it blurs small text);
-warm-orange accents next to Brand Blue (they vibrate); the one loop diagram used
+warm-orange accents next to Electric Blue (they vibrate); the one loop diagram used
 on every sheet (it forced every subject into a cycle). In their place: pale
-tint grounds, Brand Teal as the single analogous accent, a diagram engine with ten
+tint grounds, Cyan as the single analogous accent, a diagram engine with ten
 types chosen per question, and a "where you are" line instead of a mini loop.
 
 ## 6. What was specific to that guide (do not copy blindly)

@@ -139,10 +139,10 @@ brief: restyling a deck whose story is broken gives a pretty broken deck.
 - One idea per sheet; the title states it as a claim.
 - The guide format is the output. No 16:9 slides unless explicitly asked for.
 - The reader always knows where they are: rail, bar, sheet number, part.
-- Colour encodes meaning only: Brand Blue = brand, decision, current position;
-  Teal = the AI actor or the concrete instance; Slate = rules and plain code;
+- Colour encodes meaning only: Electric Blue = brand, decision, current position;
+  Cyan = the AI actor or the concrete instance; Slate = rules and plain code;
   red dashed = to build, grey dashed = later. At most two hot colours in a
-  figure. Brand Red is the slash mark, never a signal.
+  figure. The accent mark (a short electric-blue to cyan rule) is a brand mark, never a signal.
 - Every number says where it comes from and how strong it is; illustrative
   values say so, and real cases are marked as real.
 - Interaction answers a second question or it goes; nothing moves without a

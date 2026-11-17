@@ -30,8 +30,8 @@ this list. Fix, rebuild, look again.
 
 ## Identity
 - [ ] No saturated colour field with small text on it.
-- [ ] Brand Red appears only as the slash mark.
-- [ ] No warm accent next to Brand Blue; the agent is teal.
+- [ ] The accent mark appears only before kickers and "where you are".
+- [ ] No warm accent next to Electric Blue; the agent is cyan.
 - [ ] Serif for voice and headlines, sans for reading and UI, mono for machine text.
 
 ## Interaction (hands-on decks)

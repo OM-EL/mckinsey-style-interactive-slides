@@ -22,7 +22,7 @@ Readability rules enforced here, not left to the author:
   * the viewBox is drawn 1:1 for its intended width, so 15px means 15px;
   * no text under 12px, labels wrap to 2 lines max, long labels are rejected;
   * text sits on paper or a pale tint, never on a saturated fill;
-  * colour encodes the actor only (person = Brand Blue, agent = Teal, code = Slate);
+  * colour encodes the actor only (person = Electric Blue, agent = Cyan, code = Slate);
   * wide figures also get a tall twin; CSS swaps them under 620px.
 """
 import json, math, sys, html

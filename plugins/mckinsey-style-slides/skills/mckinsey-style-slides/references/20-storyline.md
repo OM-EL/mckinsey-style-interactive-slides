@@ -173,7 +173,7 @@ answer) → who does what (only if more than one actor acts) → while you wait
 footer (done / checkpoint / skip if optional).
 
 **Slide (16:9)**
-`s-kick` (thread or chapter, with the slash) → `s-title` (the action title, a
+`s-kick` (thread or chapter, with the accent mark) → `s-title` (the action title, a
 full-sentence claim) → `s-body` (one of: a figure; 3 to 5 big numbers; 3 to 5
 evidence cards; 2 to 4 columns; a rule-and-instance pair plus one figure; a
 limits list) → `s-take` (optional, the "so what") → `s-foot` (the source of

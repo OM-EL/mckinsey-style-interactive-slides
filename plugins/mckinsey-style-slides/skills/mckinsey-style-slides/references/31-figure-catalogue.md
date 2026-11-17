@@ -16,7 +16,7 @@ refer to `33-interactive-figures.md`.
 | Type | The reader asks | Encoding | Engine | Interaction that fits | Example |
 |---|---|---|---|---|---|
 | Flow | In what order does it happen? | boxes by actor, arrows, gate badges | D `flow` | steps | `examples/migration-review` |
-| Gate chain with brackets | Which checks pass, and which one does nobody run? | ✓ green / ✕ red boxes; brackets under groups: measured vs not measured; a teal case line | K `node` + `bracket` + `chip` | steps | `figures/kit-gates.html` |
+| Gate chain with brackets | Which checks pass, and which one does nobody run? | ✓ green / ✕ red boxes; brackets under groups: measured vs not measured; a cyan case line | K `node` + `bracket` + `chip` | steps | `figures/kit-gates.html` |
 | Method spine with decisions | How does the method run, where does a person decide, where do you go back? | phase boxes, a decision diamond, YES green, NO dashed back; the last phase pulses | K `diamond` + `arrow` | steps in build mode | `figures/kit-method.html` |
 | Decision gauntlet | Should we build this at all, and if not, what instead? | a vertical chain of diamonds; each NO exits right to a "simpler alternative" box | K `diamond` | none | storyteller kit framework page |
 | Classification tree | What kind of unit is this, and what does it return? | one test, typed outcome cards with their returns | D `tree` (depth ≤ 3) or K | none | framework page |
@@ -77,7 +77,7 @@ refer to `33-interactive-figures.md`.
 | Bars | How much, compared with what? | up to 8 bars | D `bars` | none | built-in gallery |
 | Threshold bars with a target | How far is each from the bar? | red < 50, amber < 80, green above; the target row navy | K `bars` | none | `figures/kit-bars.html` |
 | Waterfall bridge | What drove the change from A to B? | start and end navy, drivers floating, green good / red bad, causal order, a value on every bar | K `waterfall(better=)` | steps (one driver at a time) | `figures/kit-waterfall.html` |
-| Log-scale ruler | How do limits compare, within one kind? | bars on a log axis 10 s to 60 days; dashed = default you can change; "no limit →" teal | K `ruler` | none | `figures/kit-ruler.html`; atlas `limits-ruler` |
+| Log-scale ruler | How do limits compare, within one kind? | bars on a log axis 10 s to 60 days; dashed = default you can change; "no limit →" cyan | K `ruler` | none | `figures/kit-ruler.html`; atlas `limits-ruler` |
 | Funnel | How many make it through? | narrowing stages with counts | D `funnel` | none | built-in gallery |
 | Crossover share curve | How does new vs inherited effort change as cases accumulate? | two complementary lines labelled at their ends | DD line | none | framework page |
 | Budget block | How is a fixed budget divided? | proportional spans in one row | MM `block-beta` or H | none | atlas FACTORY-ARCHITECTURE |

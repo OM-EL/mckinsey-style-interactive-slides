@@ -7,13 +7,13 @@
 Answer first · MECE storyline · one action title per sheet · figures chosen by the reader's question · explorable maps<br>
 **One self-contained HTML file. No PowerPoint, no server, no runtime dependencies.**
 
-[![Live demo](https://img.shields.io/badge/live%20demo-open%20the%20examples-FF1721)](https://om-el.github.io/mckinsey-style-interactive-slides/)
-[![Plugin](https://img.shields.io/badge/plugin-Claude%20Code-00008F)](#quick-start)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-00008F?logo=python&logoColor=white)](#requirements)
-[![Output](https://img.shields.io/badge/output-one%20HTML%20file-1C7A6E)](#what-you-get)
-[![Works offline](https://img.shields.io/badge/works-offline-1C7A6E)](#faq)
-[![Figure types](https://img.shields.io/badge/figure%20types-~50-C8102E)](#gallery)
-[![Deck archetypes](https://img.shields.io/badge/deck%20archetypes-9-C8102E)](#nine-kinds-of-deck)
+[![Live demo](https://img.shields.io/badge/live%20demo-open%20the%20examples-2251FF)](https://om-el.github.io/mckinsey-style-interactive-slides/)
+[![Plugin](https://img.shields.io/badge/plugin-Claude%20Code-051C2C)](#quick-start)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-051C2C?logo=python&logoColor=white)](#requirements)
+[![Output](https://img.shields.io/badge/output-one%20HTML%20file-0679A8)](#what-you-get)
+[![Works offline](https://img.shields.io/badge/works-offline-0679A8)](#faq)
+[![Figure types](https://img.shields.io/badge/figure%20types-~50-2251FF)](#gallery)
+[![Deck archetypes](https://img.shields.io/badge/deck%20archetypes-9-2251FF)](#nine-kinds-of-deck)
 
 **[Live demo](https://om-el.github.io/mckinsey-style-interactive-slides/)** · [Quick start](#quick-start) · [Gallery](#gallery) · [How it works](#how-it-works) · [The method](#the-method) · [Examples](#examples) · [FAQ](#faq)
 

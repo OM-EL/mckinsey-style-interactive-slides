@@ -10,15 +10,15 @@
 <meta property="og:image" content="https://om-el.github.io/mckinsey-style-interactive-slides/images/guided-deck.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff'/%3E%3Cg transform='translate(3.2 3.4) scale(.8)'%3E%3Crect x='11' y='4' width='10' height='7' rx='1.6' fill='%2300008F'/%3E%3Crect x='5.5' y='12.5' width='10' height='7' rx='1.6' fill='%233D46B8'/%3E%3Crect x='16.5' y='12.5' width='10' height='7' rx='1.6' fill='%233D46B8'/%3E%3Crect x='0.5' y='21' width='9.6' height='7' rx='1.6' fill='%239BA2E0'/%3E%3Crect x='11.2' y='21' width='9.6' height='7' rx='1.6' fill='%239BA2E0'/%3E%3Crect x='21.9' y='21' width='9.6' height='7' rx='1.6' fill='%239BA2E0'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%232251FF'/%3E%3Cstop offset='1' stop-color='%2300A9F4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='%23051C2C'/%3E%3Crect x='7' y='9' width='13' height='3.6' rx='1.8' fill='url(%23g)'/%3E%3Crect x='7' y='15.6' width='18' height='2.4' rx='1.2' fill='%23fff'/%3E%3Crect x='7' y='20.6' width='12' height='2.4' rx='1.2' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Source+Code+Pro:wght@400..700&display=swap">
 <style>
 :root{
-  --blue:#00008F;--blue-100:#E3E5F6;--blue-200:#C6C9EC;
-  --teal:#027180;--ink:#161A33;--ink-2:#3B4058;--ink-soft:#5A5F75;
-  --paper:#FFFFFF;--bg:#F3F4F7;--rule:#E3E5EB;--rule-2:#C9CDD6;
+  --blue:#2251FF;--blue-deep:#1A3FD0;--blue-100:#E6ECFF;--blue-200:#C9D5FF;--cyan:#00A9F4;--mark:linear-gradient(90deg,#2251FF,#00A9F4);
+  --teal:#0679A8;--ink:#051C2C;--ink-2:#2E3E4B;--ink-soft:#566470;
+  --paper:#FFFFFF;--bg:#F1F3F5;--rule:#E2E6E9;--rule-2:#C5CDD3;
   --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",Arial,system-ui,sans-serif;--mono:"Source Code Pro",ui-monospace,Menlo,monospace;
   --w:1180px;--pad:clamp(16px,4vw,40px);
 }
@@ -30,7 +30,7 @@ a{color:var(--blue)}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
 .kick{font:600 13px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 14px}
-.kick::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:currentColor;vertical-align:.3em;margin-right:10px}
+.kick::before{content:"";display:inline-block;width:20px;height:3px;border-radius:2px;background:var(--mark);vertical-align:.3em;margin-right:10px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* top bar */
@@ -46,7 +46,7 @@ img{display:block;max-width:100%;height:auto}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid var(--blue);transition:background .15s,color .15s}
 .btn.solid{background:var(--blue);color:#fff}
-.btn.solid:hover{background:#000066}
+.btn.solid:hover{background:var(--blue-deep)}
 .btn.line{background:#fff;color:var(--blue)}
 .btn.line:hover{background:var(--blue-100)}
 
@@ -56,11 +56,11 @@ img{display:block;max-width:100%;height:auto}
 .hero h1 em{color:var(--blue);font-style:italic}
 .hero .lede{font:400 clamp(18px,2.1vw,22px)/1.5 var(--serif);color:var(--ink-2);max-width:40em;margin:0 0 30px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(36px,6vw,64px)}
-.shot{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--rule),0 24px 60px -20px rgba(22,26,51,.35);border:1px solid var(--rule);text-decoration:none}
-.shot .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;background:#F7F8FA;border-bottom:1px solid var(--rule)}
+.shot{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--rule),0 24px 60px -20px rgba(5,28,44,.35);border:1px solid var(--rule);text-decoration:none}
+.shot .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;background:#F6F8F9;border-bottom:1px solid var(--rule)}
 .shot .bar b{width:11px;height:11px;border-radius:50%;background:var(--rule-2)}
 .shot .bar span{margin-left:10px;font:500 13px/1 var(--mono);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shot:hover{box-shadow:0 1px 0 var(--rule),0 30px 70px -18px rgba(0,0,143,.35)}
+.shot:hover{box-shadow:0 1px 0 var(--rule),0 30px 70px -18px rgba(34,81,255,.35)}
 
 /* pillars */
 .pillars{background:var(--bg);padding:24px 0 clamp(48px,7vw,80px)}
@@ -76,7 +76,7 @@ section.block .sub{color:var(--ink-2);max-width:42em;margin:0 0 36px;font-size:1
 /* example cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px}
 .card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:var(--blue-200);box-shadow:0 18px 40px -22px rgba(0,0,143,.45)}
+.card:hover{transform:translateY(-3px);border-color:var(--blue-200);box-shadow:0 18px 40px -22px rgba(34,81,255,.45)}
 .card .img{aspect-ratio:16/10;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--rule)}
 .card .img img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -105,14 +105,14 @@ section.block .sub{color:var(--ink-2);max-width:42em;margin:0 0 36px;font-size:1
 /* install */
 .install{background:var(--ink);color:#fff}
 section.install h2{color:#fff}
-section.install .sub{color:#C9CDE0}
-section.install .kick{color:#B9BEFF}
-.code{position:relative;background:#0D1026;border:1px solid #2A2F4D;border-radius:12px;padding:22px 22px;margin:0 0 18px;overflow-x:auto}
-.code pre{margin:0;font:500 15.5px/1.75 var(--mono);color:#E6E8F5;white-space:pre}
-.code pre .c{color:#8C92B8}
-.copy{position:absolute;top:12px;right:12px;border:1px solid #3A4066;background:#161A33;color:#C9CDE0;border-radius:8px;padding:7px 11px;font:600 13px/1 var(--sans);cursor:pointer}
-.copy:hover{color:#fff;border-color:#6A70A0}
-.install .note{color:#C9CDE0;font-size:16px;margin:0}
+section.install .sub{color:#C7D3DC}
+section.install .kick{color:#9DB1FF}
+.code{position:relative;background:#031521;border:1px solid #1C3446;border-radius:12px;padding:22px 22px;margin:0 0 18px;overflow-x:auto}
+.code pre{margin:0;font:500 15.5px/1.75 var(--mono);color:#E6EEF5;white-space:pre}
+.code pre .c{color:#7F93A3}
+.copy{position:absolute;top:12px;right:12px;border:1px solid #2A4457;background:#051C2C;color:#C7D3DC;border-radius:8px;padding:7px 11px;font:600 13px/1 var(--sans);cursor:pointer}
+.copy:hover{color:#fff;border-color:#4F6B80}
+.install .note{color:#C7D3DC;font-size:16px;margin:0}
 .install .note a{color:#fff}
 
 footer{padding:36px 0 48px;color:var(--ink-soft);font-size:15px;border-top:1px solid var(--rule)}
@@ -124,7 +124,7 @@ footer p{margin:0;max-width:52em}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="4" width="10" height="7" rx="1.6" fill="#00008F"/><rect x="5.5" y="12.5" width="10" height="7" rx="1.6" fill="#3D46B8"/><rect x="16.5" y="12.5" width="10" height="7" rx="1.6" fill="#3D46B8"/><rect x="0.5" y="21" width="9.6" height="7" rx="1.6" fill="#9BA2E0"/><rect x="11.2" y="21" width="9.6" height="7" rx="1.6" fill="#9BA2E0"/><rect x="21.9" y="21" width="9.6" height="7" rx="1.6" fill="#9BA2E0"/></svg>McKinsey-style slides</a>
+    <a class="brand" href="#"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mk" x1="0" x2="1"><stop offset="0" stop-color="#2251FF"/><stop offset="1" stop-color="#00A9F4"/></linearGradient></defs><rect width="32" height="32" rx="7" fill="#051C2C"/><rect x="7" y="9" width="13" height="3.6" rx="1.8" fill="url(#mk)"/><rect x="7" y="15.6" width="18" height="2.4" rx="1.2" fill="#fff"/><rect x="7" y="20.6" width="12" height="2.4" rx="1.2" fill="#fff" opacity=".55"/></svg>McKinsey-style slides</a>
     <nav aria-label="Page">
       <a class="hide-s" href="#examples">Examples</a>
       <a class="hide-s" href="#how">How it works</a>
