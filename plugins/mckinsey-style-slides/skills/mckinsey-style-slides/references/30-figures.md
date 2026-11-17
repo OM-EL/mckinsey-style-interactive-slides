@@ -23,8 +23,8 @@ with the Company X classes in `35-doc-figures.md`.
 
 ## 0b. Rules every figure follows (learnt from Product X and the atlas)
 
-- **At most two hot colours per figure**: Electric Blue for the decision or the
-  current position, cyan for the agent; everything else neutral.
+- **At most two hot colours per figure**: Brand Blue for the decision or the
+  current position, teal for the agent; everything else neutral.
 - **The emphasis ladder**: fill, then line, then text; never two rungs on the
   same element.
 - **Label directly** when you can; keep a key only for encodings that repeat
@@ -124,11 +124,11 @@ before step *i*; in `cycle`, key *i* puts it on the arc leaving stage *i*.
 1. **Drawn at reading size.** The viewBox equals the intended width in CSS
    pixels (720 for a body-width figure, 360 for a tall twin). 15px labels,
    13px secondary text, never under 12px.
-2. **Text on paper or on a pale tint.** Never on Electric Blue at full strength,
+2. **Text on paper or on a pale tint.** Never on Brand Blue at full strength,
    never on a photo, never on a texture. Contrast 7:1 for labels.
-3. **Colour is the actor.** Electric Blue = person/decision, Cyan = agent/AI,
+3. **Colour is the actor.** Brand Blue = person/decision, Teal = agent/AI,
    Slate = plain code/rules, neutral grey = everything else. Highlight "now"
-   with a 2.5px Electric Blue border and the pale blue tint; dim the irrelevant with
+   with a 2.5px Brand Blue border and the pale blue tint; dim the irrelevant with
    opacity, do not recolour it.
 4. **Decision points are numbered blue dots** on the edge where the decision
    sits, the same numbers everywhere in the deck (map, bar, ledger, figures).
@@ -167,9 +167,9 @@ profile shipped here.
 
 The profile (`assets/diagram-design-brand-profile.md` is a copy for reading)
 maps diagram-design's roles to the deck: `paper` white (diagrams sit on white
-sheets, and label masks must match), `ink` navy-black, `accent` Electric Blue for
-the 1 to 2 focal elements, `link` a darker electric blue, the series palette built on
-electric blue and cyan, Publico / Source Serif 4 + Source Sans 3 + Source Code Pro.
+sheets, and label masks must match), `ink` navy-black, `accent` Brand Blue for
+the 1 to 2 focal elements, `link` Ocean Blue, the series palette from Company X's
+secondary colours, Publico / Source Serif 4 + Source Sans 3 + Source Code Pro.
 
 **When to route to diagram-design** (pick by the question, as in section 1):
 

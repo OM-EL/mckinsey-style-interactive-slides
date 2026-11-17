@@ -43,7 +43,7 @@ Answer each in one or two lines.
    "things". The reference used *a person decides / the AI works / plain code
    checks*. For a claims deck: *handler / assistant / rules engine*. For an
    architecture deck: *user / service / platform*. Assign each kind one colour
-   and one glyph for the whole deck (person = Electric Blue circle, agent = Cyan
+   and one glyph for the whole deck (person = Brand Blue circle, agent = Teal
    diamond, code = Slate square, things = outlined shapes).
 7. **Decisions.** Where does a named person decide whether the work goes on?
    Who, what question do they answer, what record is left? These become gates

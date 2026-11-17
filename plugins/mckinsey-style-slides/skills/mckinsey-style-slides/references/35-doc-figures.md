@@ -8,15 +8,15 @@ screen in text. Taken from the atlas's FACTORY-ARCHITECTURE.md.
 ## 1. The classes
 
 ```
-classDef agent fill:#eff9fe,stroke:#0679A8,color:#051c2c
-classDef code  fill:#f2f4f6,stroke:#2e3e4b,color:#051c2c
-classDef gate  fill:#f3f6ff,stroke:#2251ff,color:#051c2c
-classDef stop  fill:#fbeaed,stroke:#a3132b,color:#051c2c
-classDef ext   fill:#ffffff,stroke:#566470,color:#051c2c
-classDef no    fill:#fbeaed,stroke:#a3132b,color:#051c2c,stroke-dasharray:5 4
+classDef agent fill:#eef7f8,stroke:#027180,color:#161a33
+classDef code  fill:#f2f3f7,stroke:#3b4058,color:#161a33
+classDef gate  fill:#f1f2fb,stroke:#00008f,color:#161a33
+classDef stop  fill:#fbeaed,stroke:#a3132b,color:#161a33
+classDef ext   fill:#ffffff,stroke:#5a5f75,color:#161a33
+classDef no    fill:#fbeaed,stroke:#a3132b,color:#161a33,stroke-dasharray:5 4
 ```
 
-Then `class A,B agent`. Same meaning as everywhere: cyan the agent, blue a
+Then `class A,B agent`. Same meaning as everywhere: teal the agent, blue a
 person or a gate, slate plain code, red what fails or is forbidden. No
 `%%{init}%%` theme and no `linkStyle`: they render differently across viewers.
 

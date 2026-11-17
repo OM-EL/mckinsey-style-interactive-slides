@@ -3,75 +3,75 @@
         <desc id="mig-arch-desc">Le navigateur du conseiller passe par l'interface Angular et l'API Spring Boot ; l'API parle au mainframe uniquement via la bibliothèque CICS imposée, et l'identité passe uniquement par le fournisseur OpenID de la banque.</desc>
         <defs>
       <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
-      #mig-architecture-root { --color-paper:#ffffff; --color-ink:#051c2c; --color-muted:#566470; --color-accent:#2251ff;
+      #mig-architecture-root { --color-paper:#ffffff; --color-ink:#161a33; --color-muted:#5a5f75; --color-accent:#00008f;
             --font-sans:'Source Sans 3','Source Sans Pro',Arial,sans-serif; --font-serif:'Publico Headline','Source Serif 4',Georgia,serif; --font-mono:'Source Code Pro',ui-monospace,monospace; }
       #mig-architecture-root { font-family: var(--font-sans); color: var(--color-ink); }
       #mig-architecture-root .diagram-container { width: 100%; overflow-x: auto; }
-      #mig-architecture-root .nm { font-family: var(--font-sans); font-weight: 600; font-size: 15px; fill: #051c2c; }
-      #mig-architecture-root .sub { font-family: var(--font-mono); font-size: 11.5px; fill: #566470; }
+      #mig-architecture-root .nm { font-family: var(--font-sans); font-weight: 600; font-size: 15px; fill: #161a33; }
+      #mig-architecture-root .sub { font-family: var(--font-mono); font-size: 11.5px; fill: #5a5f75; }
       #mig-architecture-root .tag { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .08em; }
       #mig-architecture-root .lbl { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; }
-      #mig-architecture-root .zone { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; fill: #59666f; }
-      #mig-architecture-root .call { font-family: var(--font-serif); font-style: italic; font-size: 16px; fill: #051c2c; }</style>
-          <marker id="mig-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#566470"/></marker>
-          <marker id="mig-architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2251ff"/></marker>
-          <marker id="mig-architecture-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f4ae0"/></marker>
+      #mig-architecture-root .zone { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; fill: #5d6378; }
+      #mig-architecture-root .call { font-family: var(--font-serif); font-style: italic; font-size: 16px; fill: #161a33; }</style>
+          <marker id="mig-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a5f75"/></marker>
+          <marker id="mig-architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#00008f"/></marker>
+          <marker id="mig-architecture-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#345c98"/></marker>
         </defs>
         <rect width="100%" height="100%" fill="#ffffff"/>
         <g transform="translate(0,-48)">
 
         <!-- zones -->
-        <rect x="16" y="196" width="208" height="140" rx="8" fill="none" stroke="#c5cdd3" stroke-dasharray="4,4"/>
+        <rect x="16" y="196" width="208" height="140" rx="8" fill="none" stroke="#c9cdd6" stroke-dasharray="4,4"/>
         <rect x="28" y="188" width="164" height="16" fill="#ffffff"/><text class="zone" x="32" y="200">POSTE CONSEILLER</text>
-        <rect x="264" y="196" width="432" height="140" rx="8" fill="none" stroke="#c5cdd3" stroke-dasharray="4,4"/>
+        <rect x="264" y="196" width="432" height="140" rx="8" fill="none" stroke="#c9cdd6" stroke-dasharray="4,4"/>
         <rect x="452" y="188" width="160" height="16" fill="#ffffff"/><text class="zone" x="456" y="200">NOUVELLE APPLICATION</text>
-        <rect x="736" y="56" width="208" height="280" rx="8" fill="none" stroke="#c5cdd3" stroke-dasharray="4,4"/>
+        <rect x="736" y="56" width="208" height="280" rx="8" fill="none" stroke="#c9cdd6" stroke-dasharray="4,4"/>
         <rect x="748" y="48" width="172" height="16" fill="#ffffff"/><text class="zone" x="752" y="60">SYSTÈMES BANQUE</text>
 
         <!-- arrows first -->
-        <path d="M200 268 H284" fill="none" stroke="#566470" stroke-width="1.5" marker-end="url(#mig-architecture-arrow)"/>
-        <rect x="216" y="246" width="52" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="242" y="257" text-anchor="middle" fill="#59666f">HTTPS</text>
+        <path d="M200 268 H284" fill="none" stroke="#5a5f75" stroke-width="1.5" marker-end="url(#mig-architecture-arrow)"/>
+        <rect x="216" y="246" width="52" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="242" y="257" text-anchor="middle" fill="#5d6378">HTTPS</text>
 
-        <path d="M448 268 H508" fill="none" stroke="#566470" stroke-width="1.5" marker-end="url(#mig-architecture-arrow)"/>
-        <rect x="452" y="246" width="52" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="478" y="257" text-anchor="middle" fill="#59666f">REST</text>
+        <path d="M448 268 H508" fill="none" stroke="#5a5f75" stroke-width="1.5" marker-end="url(#mig-architecture-arrow)"/>
+        <rect x="452" y="246" width="52" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="478" y="257" text-anchor="middle" fill="#5d6378">REST</text>
 
-        <path d="M672 268 H756" fill="none" stroke="#2251ff" stroke-width="2" marker-end="url(#mig-architecture-arrow-accent)"/>
-        <rect x="674" y="276" width="80" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="714" y="287" text-anchor="middle" fill="#2251ff" font-weight="600">LIB CICS</text>
+        <path d="M672 268 H756" fill="none" stroke="#00008f" stroke-width="2" marker-end="url(#mig-architecture-arrow-accent)"/>
+        <rect x="674" y="276" width="80" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="714" y="287" text-anchor="middle" fill="#00008f" font-weight="600">LIB CICS</text>
 
-        <path d="M368 232 V120 Q368 112 376 112 H756" fill="none" stroke="#2251ff" stroke-width="2" marker-end="url(#mig-architecture-arrow-accent)"/>
-        <rect x="508" y="90" width="104" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="560" y="101" text-anchor="middle" fill="#2251ff" font-weight="600">OIDC IMPLICITE</text>
+        <path d="M368 232 V120 Q368 112 376 112 H756" fill="none" stroke="#00008f" stroke-width="2" marker-end="url(#mig-architecture-arrow-accent)"/>
+        <rect x="508" y="90" width="104" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="560" y="101" text-anchor="middle" fill="#00008f" font-weight="600">OIDC IMPLICITE</text>
 
-        <path d="M632 232 V148 Q632 140 640 140 H756" fill="none" stroke="#1f4ae0" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#mig-architecture-arrow-link)"/>
-        <rect x="656" y="146" width="40" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="676" y="157" text-anchor="middle" fill="#1f4ae0">JWKS</text>
+        <path d="M632 232 V148 Q632 140 640 140 H756" fill="none" stroke="#345c98" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#mig-architecture-arrow-link)"/>
+        <rect x="656" y="146" width="40" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="676" y="157" text-anchor="middle" fill="#345c98">JWKS</text>
 
         <!-- nodes -->
         <rect x="40" y="232" width="160" height="72" rx="6" fill="#ffffff"/>
-        <rect x="40" y="232" width="160" height="72" rx="6" fill="#566470" fill-opacity="0.08" stroke="#59666f"/>
-        <rect x="48" y="238" width="38" height="14" rx="2" fill="none" stroke="#59666f" stroke-opacity="0.5" stroke-width="0.8"/><text class="tag" x="67" y="248.5" text-anchor="middle" fill="#59666f">USER</text>
+        <rect x="40" y="232" width="160" height="72" rx="6" fill="#5a5f75" fill-opacity="0.08" stroke="#5d6378"/>
+        <rect x="48" y="238" width="38" height="14" rx="2" fill="none" stroke="#5d6378" stroke-opacity="0.5" stroke-width="0.8"/><text class="tag" x="67" y="248.5" text-anchor="middle" fill="#5d6378">USER</text>
         <text class="nm" x="120" y="272" text-anchor="middle">Conseiller</text>
         <text class="sub" x="120" y="290" text-anchor="middle">navigateur, agence</text>
 
         <rect x="288" y="232" width="160" height="72" rx="6" fill="#ffffff"/>
-        <rect x="288" y="232" width="160" height="72" rx="6" fill="#ffffff" stroke="#051c2c"/>
-        <rect x="296" y="238" width="24" height="14" rx="2" fill="none" stroke="#051c2c" stroke-opacity="0.4" stroke-width="0.8"/><text class="tag" x="308" y="248.5" text-anchor="middle" fill="#051c2c">UI</text>
+        <rect x="288" y="232" width="160" height="72" rx="6" fill="#ffffff" stroke="#161a33"/>
+        <rect x="296" y="238" width="24" height="14" rx="2" fill="none" stroke="#161a33" stroke-opacity="0.4" stroke-width="0.8"/><text class="tag" x="308" y="248.5" text-anchor="middle" fill="#161a33">UI</text>
         <text class="nm" x="368" y="272" text-anchor="middle">Interface Angular</text>
         <text class="sub" x="368" y="290" text-anchor="middle">design system maison</text>
 
         <rect x="512" y="232" width="160" height="72" rx="6" fill="#ffffff"/>
-        <rect x="512" y="232" width="160" height="72" rx="6" fill="#ffffff" stroke="#051c2c"/>
-        <rect x="520" y="238" width="30" height="14" rx="2" fill="none" stroke="#051c2c" stroke-opacity="0.4" stroke-width="0.8"/><text class="tag" x="535" y="248.5" text-anchor="middle" fill="#051c2c">API</text>
+        <rect x="512" y="232" width="160" height="72" rx="6" fill="#ffffff" stroke="#161a33"/>
+        <rect x="520" y="238" width="30" height="14" rx="2" fill="none" stroke="#161a33" stroke-opacity="0.4" stroke-width="0.8"/><text class="tag" x="535" y="248.5" text-anchor="middle" fill="#161a33">API</text>
         <text class="nm" x="592" y="272" text-anchor="middle">API Spring Boot</text>
         <text class="sub" x="592" y="290" text-anchor="middle">DTO @CICS typés</text>
 
         <rect x="760" y="232" width="160" height="72" rx="6" fill="#ffffff"/>
-        <rect x="760" y="232" width="160" height="72" rx="6" fill="#051c2c" fill-opacity="0.05" stroke="#566470"/>
-        <rect x="768" y="238" width="38" height="14" rx="2" fill="none" stroke="#566470" stroke-opacity="0.5" stroke-width="0.8"/><text class="tag" x="787" y="248.5" text-anchor="middle" fill="#566470">CICS</text>
+        <rect x="760" y="232" width="160" height="72" rx="6" fill="#161a33" fill-opacity="0.05" stroke="#5a5f75"/>
+        <rect x="768" y="238" width="38" height="14" rx="2" fill="none" stroke="#5a5f75" stroke-opacity="0.5" stroke-width="0.8"/><text class="tag" x="787" y="248.5" text-anchor="middle" fill="#5a5f75">CICS</text>
         <text class="nm" x="840" y="272" text-anchor="middle">Mainframe</text>
         <text class="sub" x="840" y="290" text-anchor="middle">B113 · B114 · B121</text>
 
         <rect x="760" y="88" width="160" height="72" rx="6" fill="#ffffff"/>
-        <rect x="760" y="88" width="160" height="72" rx="6" fill="#051c2c" fill-opacity="0.03" stroke="#051c2c" stroke-opacity="0.3"/>
-        <rect x="768" y="94" width="30" height="14" rx="2" fill="none" stroke="#051c2c" stroke-opacity="0.3" stroke-width="0.8"/><text class="tag" x="783" y="104.5" text-anchor="middle" fill="#566470">IDP</text>
+        <rect x="760" y="88" width="160" height="72" rx="6" fill="#161a33" fill-opacity="0.03" stroke="#161a33" stroke-opacity="0.3"/>
+        <rect x="768" y="94" width="30" height="14" rx="2" fill="none" stroke="#161a33" stroke-opacity="0.3" stroke-width="0.8"/><text class="tag" x="783" y="104.5" text-anchor="middle" fill="#5a5f75">IDP</text>
         <text class="nm" x="840" y="128" text-anchor="middle">Identité banque</text>
         <text class="sub" x="840" y="146" text-anchor="middle">fournisseur OpenID</text>
         </g>

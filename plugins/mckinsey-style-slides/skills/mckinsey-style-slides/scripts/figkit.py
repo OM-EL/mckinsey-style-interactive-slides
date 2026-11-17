@@ -11,7 +11,7 @@ can carry the attributes of the interactive layer (assets/studio-figure.js):
     id="gateway"         a box the reader can select; arrows name their ends with src=/dst=
     note="…"             said under the figure when the box is selected
 
-Colour carries meaning, as in the deck: cyan = an agent or the AI actor, Electric Blue = a
+Colour carries meaning, as in the deck: teal = an agent or the AI actor, Brand Blue = a
 person, a decision or the current position, slate = plain code (CI, rules, workflows),
 neutral = platforms and services. Amber chips are limits; red dashed boxes must be built
 (or cannot be used as is); grey dashed boxes come later.
@@ -32,15 +32,15 @@ import json
 import pathlib
 import re
 
-PAPER, INK, MUTED, SOFT, RULE = "#ffffff", "#051c2c", "#566470", "#59666f", "#c5cdd3"
-ACCENT, LINK = "#2251ff", "#1f4ae0"
-TEAL, TEAL_50, TEAL_DEEP = "#0679A8", "#eff9fe", "#045c82"
-BLUE_50, BLUE_100 = "#f3f6ff", "#e6ecff"
-SLATE, SLATE_50 = "#2e3e4b", "#f2f4f6"
+PAPER, INK, MUTED, SOFT, RULE = "#ffffff", "#161a33", "#5a5f75", "#5d6378", "#c9cdd6"
+ACCENT, LINK = "#00008f", "#345c98"
+TEAL, TEAL_50, TEAL_DEEP = "#027180", "#eef7f8", "#025a66"
+BLUE_50, BLUE_100 = "#f1f2fb", "#e3e5f6"
+SLATE, SLATE_50 = "#3b4058", "#f2f3f7"
 WARN, WARN_50, WARN_LINE = "#7a5300", "#fdf5e4", "#e6c77e"
 STOP, STOP_50, STOP_LINE = "#a3132b", "#fbeaed", "#ebb2bc"
 GOOD, GOOD_50, GOOD_LINE = "#1d6b40", "#e8f4ed", "#a9d5ba"
-LATER = "#8794a0"
+LATER = "#8a8fa3"
 
 # kind: (fill, stroke, tag colour, stroke width, dash)
 KINDS = {
@@ -49,22 +49,22 @@ KINDS = {
     "person": (BLUE_50, ACCENT, ACCENT, 1.2, None),
     "code": (SLATE_50, SLATE, SLATE, 1, None),
     "store": (SLATE_50, SLATE, SLATE, 1, None),
-    "ext": ("rgba(5,28,44,0.03)", MUTED, MUTED, 1, None),
+    "ext": ("rgba(22,26,51,0.03)", MUTED, MUTED, 1, None),
     "candidate": (PAPER, MUTED, MUTED, 1, "5,4"),
     "gap": (STOP_50, STOP, STOP, 1.4, "6,4"),        # to build before production / not usable as is
-    "later": ("#f6f8f9", LATER, LATER, 1.2, "6,4"),  # planned for later; the path works without it
+    "later": ("#f7f8fa", LATER, LATER, 1.2, "6,4"),  # planned for later; the path works without it
     "good": (GOOD_50, GOOD, GOOD, 1.2, None),        # proven, kept, done
 }
 ARROWS = {"muted": (MUTED, "arrow"), "accent": (ACCENT, "arrow-accent"), "link": (LINK, "arrow-link"),
           "agent": (TEAL, "arrow-agent"), "stop": (STOP, "arrow-stop"), "later": (LATER, "arrow-later"),
           "good": (GOOD, "arrow-good")}
 # the verdict on an option, as a filled pill (fill, stroke, text); one vocabulary with the map
-VERDICT = {"chosen": (ACCENT, ACCENT, PAPER), "option": (TEAL_50, "#bde6f8", TEAL_DEEP),
+VERDICT = {"chosen": (ACCENT, ACCENT, PAPER), "option": (TEAL_50, "#bfdde1", TEAL_DEEP),
            "later": (WARN_50, WARN_LINE, WARN), "people": (SLATE_50, RULE, SLATE),
            "not needed": (STOP_50, STOP_LINE, STOP), "to build": (STOP_50, STOP_LINE, STOP),
            "today": (GOOD_50, GOOD_LINE, GOOD), "kept": (GOOD_50, GOOD_LINE, GOOD), "dropped": (STOP_50, STOP_LINE, STOP)}
-ZONE_TONES = {"neutral": (RULE, "rgba(5,28,44,0.015)"), "teal": ("#7fd0f5", "rgba(2,113,128,0.035)"),
-              "blue": ("#9db1ff", "rgba(34,81,255,0.025)"), "slate": ("#9a9eb0", "rgba(46,62,75,0.03)"),
+ZONE_TONES = {"neutral": (RULE, "rgba(22,26,51,0.015)"), "teal": ("#8cc3ca", "rgba(2,113,128,0.035)"),
+              "blue": ("#9ea2da", "rgba(0,0,143,0.025)"), "slate": ("#9a9eb0", "rgba(59,64,88,0.03)"),
               "stop": (STOP_LINE, "rgba(163,19,43,0.03)"), "good": (GOOD_LINE, "rgba(29,107,64,0.03)")}
 
 # average glyph widths (px) per text class, used to warn before a label overflows
@@ -221,8 +221,8 @@ class Fig:
     def chip(self, x, y, text, kind="limit", anchor="start", **meta):
         """A free-standing chip: limit (amber), stop (red), good (green), info (grey). Returns its Box."""
         col, bg, ln = {"limit": (WARN, WARN_50, WARN_LINE), "stop": (STOP, STOP_50, STOP_LINE),
-                       "good": (GOOD, GOOD_50, GOOD_LINE), "info": (SOFT, "#f5f7f8", RULE),
-                       "accent": (PAPER, ACCENT, ACCENT), "agent": (TEAL_DEEP, TEAL_50, "#bde6f8")}[kind]
+                       "good": (GOOD, GOOD_50, GOOD_LINE), "info": (SOFT, "#f6f7f9", RULE),
+                       "accent": (PAPER, ACCENT, ACCENT), "agent": (TEAL_DEEP, TEAL_50, "#bfdde1")}[kind]
         w = len(text) * CW["lim"] + 14
         x0 = x if anchor == "start" else x - w if anchor == "end" else x - w / 2
         inner = (f'<rect x="{x0:.1f}" y="{y}" width="{w:.0f}" height="18" rx="3" fill="{bg}" stroke="{ln}" stroke-width="0.8"/>'
@@ -311,7 +311,7 @@ class Fig:
 
     def legend(self, y, items):
         """items: (kind, text) pairs. kinds: any node kind, 'limit', 'step', 'v:<verdict>', an arrow kind, 'dashed'."""
-        out = [f'<line x1="24" y1="{y - 14}" x2="{self.w - 24}" y2="{y - 14}" stroke="rgba(5,28,44,0.10)" stroke-width="0.8"/>',
+        out = [f'<line x1="24" y1="{y - 14}" x2="{self.w - 24}" y2="{y - 14}" stroke="rgba(22,26,51,0.10)" stroke-width="0.8"/>',
                f'<text class="zone" x="24" y="{y + 4}">KEY</text>']
         x = 72
         for kind, text in items:
@@ -344,9 +344,9 @@ class Fig:
         self.extra.append("".join(out))
 
     # ---- higher-level primitives ----------------------------------------------------------
-    TILE = {"G": (GOOD_50, GOOD), "A": (WARN_50, WARN), "R": (STOP_50, STOP), "N": ("#f5f7f8", MUTED),
+    TILE = {"G": (GOOD_50, GOOD), "A": (WARN_50, WARN), "R": (STOP_50, STOP), "N": ("#f6f7f9", MUTED),
             "B": (BLUE_50, ACCENT), "T": (TEAL_50, TEAL_DEEP),
-            "y": (GOOD_50, GOOD), "p": (WARN_50, WARN), "n": (STOP_50, STOP), "-": ("#f5f7f8", MUTED)}
+            "y": (GOOD_50, GOOD), "p": (WARN_50, WARN), "n": (STOP_50, STOP), "-": ("#f6f7f9", MUTED)}
     GLYPH = {"y": "✓", "p": "~", "n": "✕", "-": "–"}
 
     def bracket(self, x1, x2, y, text, kind="info", up=False, **meta):
@@ -406,7 +406,7 @@ class Fig:
                 if v is None:
                     continue
                 tone, _, txt = str(v).partition(":")
-                bg, fg = self.TILE.get(tone, ("#f5f7f8", MUTED))
+                bg, fg = self.TILE.get(tone, ("#f6f7f9", MUTED))
                 tx = x + row_w + j * cw
                 out.append(f'<rect x="{tx + 4}" y="{ry + 4}" width="{cw - 8}" height="{rh - 8}" rx="4" fill="{bg}"/>')
                 glyph = txt or self.GLYPH.get(tone, "")
@@ -424,7 +424,7 @@ class Fig:
         for i, (lid, label, kind) in enumerate(lanes):
             lx = x + i * lane_w
             fill = KINDS[kind][0] if kind in KINDS else PAPER
-            self.raw(f'<rect x="{lx}" y="{y}" width="{lane_w}" height="{head_h + len(steps) * row_h + 10}" fill="{"#f9fafb" if i % 2 else PAPER}"/>'
+            self.raw(f'<rect x="{lx}" y="{y}" width="{lane_w}" height="{head_h + len(steps) * row_h + 10}" fill="{"#fafbfc" if i % 2 else PAPER}"/>'
                      f'<rect x="{lx + 6}" y="{y + 4}" width="{lane_w - 12}" height="{head_h - 10}" rx="5" fill="{fill}" stroke="{KINDS.get(kind, KINDS["platform"])[1]}" stroke-width="1"/>'
                      f'<text class="nm" x="{lx + lane_w / 2}" y="{y + head_h / 2 + 3}" text-anchor="middle" style="font-size:13.5px">{esc(label)}</text>'
                      f'<line x1="{lx + lane_w / 2}" y1="{y + head_h}" x2="{lx + lane_w / 2}" y2="{y + head_h + len(steps) * row_h}" stroke="{RULE}" stroke-dasharray="2,4"/>', layer="zones")
@@ -590,7 +590,7 @@ class Fig:
         for i, it in enumerate(items):
             r, c = divmod(i, cols)
             ux, uy = x + c * (size + gap), y + r * (size + gap)
-            bg = {"G": GOOD_LINE, "B": "#c9d5ff", "A": WARN_LINE, "R": STOP_LINE, "T": "#bde6f8", "N": "#e2e6e9"}.get(it.get("tone", "N"), "#e2e6e9")
+            bg = {"G": GOOD_LINE, "B": "#c6c9ec", "A": WARN_LINE, "R": STOP_LINE, "T": "#bfdde1", "N": "#e3e5eb"}.get(it.get("tone", "N"), "#e3e5eb")
             fg = self.TILE.get(it.get("tone", "N"), ("", MUTED))[1]
             meta = {k: it[k] for k in ("id", "pick", "note", "layer", "view") if k in it}
             inner = f'<rect class="fk-box" x="{ux}" y="{uy}" width="{size}" height="{size}" rx="3" fill="{bg}" stroke="{fg}" stroke-width="{2.4 if it.get("ring") else 0.8}"/>'
@@ -614,7 +614,7 @@ class Fig:
             bw = (w - label_w - 50) * v / 100
             weight = ' font-weight="600"' if is_target else ""
             out.append(f'<text class="sub" x="{x}" y="{cy + bar_h - 3}" fill="{INK}"{weight}>{esc(label)}</text>'
-                       f'<rect x="{x + label_w}" y="{cy}" width="{w - label_w - 50}" height="{bar_h}" rx="3" fill="#f2f4f6"/>'
+                       f'<rect x="{x + label_w}" y="{cy}" width="{w - label_w - 50}" height="{bar_h}" rx="3" fill="#f2f3f7"/>'
                        f'<rect x="{x + label_w}" y="{cy}" width="{bw:.1f}" height="{bar_h}" rx="3" fill="{col}"/>'
                        f'<text class="lim" x="{x + label_w + bw + 6:.1f}" y="{cy + bar_h - 3}" fill="{col}">{v:g}{unit}</text>')
             self._fit(label, "sub", label_w - 8, "bar label")
@@ -630,15 +630,15 @@ class Fig:
             f'<marker id="{s}-{mk}-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="{col}"/></marker>'
             for col, mk in ARROWS.values())
         style = "".join(f"#{s} {rule}" for rule in (
-            ".nm{font-family:var(--sans,'Source Sans 3',Arial,sans-serif);font-weight:600;font-size:15px;fill:#051c2c}",
-            ".sub{font-family:var(--mono,'Source Code Pro',ui-monospace,monospace);font-size:11.5px;fill:#566470}",
+            ".nm{font-family:var(--sans,'Source Sans 3',Arial,sans-serif);font-weight:600;font-size:15px;fill:#161a33}",
+            ".sub{font-family:var(--mono,'Source Code Pro',ui-monospace,monospace);font-size:11.5px;fill:#5a5f75}",
             ".tag{font-family:var(--mono,'Source Code Pro',ui-monospace,monospace);font-size:9.5px;letter-spacing:.08em}",
             ".lbl{font-family:var(--mono,'Source Code Pro',ui-monospace,monospace);font-size:10.5px;letter-spacing:.06em}",
             ".lim{font-family:var(--mono,'Source Code Pro',ui-monospace,monospace);font-size:10.5px;font-weight:600}",
-            ".zone{font-family:var(--mono,'Source Code Pro',ui-monospace,monospace);font-size:10.5px;letter-spacing:.14em;fill:#59666f}",
-            ".leg{font-family:var(--sans,'Source Sans 3',Arial,sans-serif);font-size:12.5px;fill:#2e3e4b}",
-            ".call{font-family:var(--serif,'Source Serif 4',Georgia,serif);font-style:italic;font-size:16px;fill:#051c2c}",
-            ".big{font-family:var(--serif,'Source Serif 4',Georgia,serif);font-size:22px;fill:#051c2c}",
+            ".zone{font-family:var(--mono,'Source Code Pro',ui-monospace,monospace);font-size:10.5px;letter-spacing:.14em;fill:#5d6378}",
+            ".leg{font-family:var(--sans,'Source Sans 3',Arial,sans-serif);font-size:12.5px;fill:#3b4058}",
+            ".call{font-family:var(--serif,'Source Serif 4',Georgia,serif);font-style:italic;font-size:16px;fill:#161a33}",
+            ".big{font-family:var(--serif,'Source Serif 4',Georgia,serif);font-size:22px;fill:#161a33}",
             ".stepn{font-family:var(--sans,'Source Sans 3',Arial,sans-serif);font-weight:700;font-size:11.5px;fill:#fff}"))
         return (f'<svg id="{s}" class="fk" viewBox="0 0 {self.w} {self.h}" xmlns="http://www.w3.org/2000/svg" role="img" '
                 f'aria-labelledby="{s}-title {s}-desc"><title id="{s}-title">{esc(self.title)}</title>'

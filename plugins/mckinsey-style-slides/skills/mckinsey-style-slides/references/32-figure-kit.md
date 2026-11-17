@@ -28,8 +28,8 @@ Start from `templates/figure.py`; every type is drawn in
 | Call | Draws | Notes |
 |---|---|---|
 | `zone(x, y, w, h, label, style="dash"\|"solid", tone=neutral\|teal\|blue\|slate\|stop\|good)` | a container: platform, trust boundary, phase, the run | the label sits on the top edge |
-| `node(x, y, w, h, name, sub=, sub2=, tag=, kind=, limit=, verdict=, step=, focal=, pulse=)` | a box | `kind`: platform, agent (cyan), person (blue), code / store (slate), ext, candidate, gap (red dashed: to build), later (grey dashed), good. `limit` = an amber chip, red when it starts with ✕. `verdict` = chosen, option, later, people, not needed, to build, today, kept, dropped. `step=n` draws a blue number and joins step n. `focal` = the one box the figure is about. `pulse` = the one decision of the moment |
-| `chip(x, y, text, kind=limit\|stop\|good\|info\|accent\|agent, anchor=)` | a free chip | the cyan `agent` chip is the concrete case line ("Case: …") |
+| `node(x, y, w, h, name, sub=, sub2=, tag=, kind=, limit=, verdict=, step=, focal=, pulse=)` | a box | `kind`: platform, agent (teal), person (blue), code / store (slate), ext, candidate, gap (red dashed: to build), later (grey dashed), good. `limit` = an amber chip, red when it starts with ✕. `verdict` = chosen, option, later, people, not needed, to build, today, kept, dropped. `step=n` draws a blue number and joins step n. `focal` = the one box the figure is about. `pulse` = the one decision of the moment |
+| `chip(x, y, text, kind=limit\|stop\|good\|info\|accent\|agent, anchor=)` | a free chip | the teal `agent` chip is the concrete case line ("Case: …") |
 | `connect(a, b, kind=, dashed=, label=, via="h"\|"v", flow=)` | an arrow between two boxes, routed for you | straight when they face each other, else one elbow. `kind`: muted, accent (runs today), link, agent, stop (to build, output only), later, good. Labels in UPPERCASE verbs (STARTS, CALLS, OUTPUT ONLY). `flow=True`: a travelling dot, for the main path only |
 | `arrow(pts, …)` | an orthogonal polyline through points | for loop-backs and bends `connect` cannot guess |
 | `label(x, y, text, kind)` · `text(x, y, text, cls)` | free labels | `cls`: nm, sub, tag, lbl, lim, zone, leg, call (serif italic take-away), big |
@@ -84,7 +84,7 @@ working on both.
 
 - One figure, one claim: the title is the take-away, the caption says how to
   read it or what to keep.
-- Cyan is the agent, blue the person or decision, slate plain code; never use
+- Teal is the agent, blue the person or decision, slate plain code; never use
   colour for decoration.
 - Number only what runs today, in order. To build is red dashed with a TO BUILD
   pill; later is grey dashed with a LATER pill.
