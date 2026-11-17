@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-keep="studio-tour">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The studio tour · Company X interactive slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Source+Code+Pro:wght@400..700&display=swap" rel="stylesheet">
+<!-- @css -->
+<!-- Example: the studio presenting itself. Built with
+     python3 scripts/build.py examples/studio-tour.src.html examples/studio-tour.html
+     after python3 examples/figures-src/kit_gallery.py (the figures) and
+     python3 scripts/build_map.py examples/map-demo/map.yaml examples/map-demo/map.html (the map). -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to the deck</a>
+<header class="flowbar" data-flow-bar>
+  <button type="button" class="mapbtn" data-flow-rail-toggle aria-label="Map of the deck" aria-controls="rail">Map</button>
+  <a class="goto prev" data-flow-goto="prev"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg><span data-flow-prev-title></span></a>
+  <span class="bartitle" data-flow-title></span>
+  <a class="goto next" data-flow-goto="next"><span data-flow-next-title></span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></a>
+</header>
+
+<div class="shell">
+<aside id="rail" class="rail" data-flow-rail aria-label="Map of the deck">
+  <div class="railtop">
+    <p class="rail-kick">Company X · INTERACTIVE SLIDES</p>
+    <p class="rail-title"><a href="#opening">The studio,<br><em>a tour</em></a></p>
+  </div>
+  <nav aria-label="Start"><p class="route-part">Start</p>
+    <ol class="route"><li class="g" data-map="opening"><a href="#opening"><span class="stn">01</span><span class="nm">The idea in one minute</span></a></li>
+    <li class="g" data-map="choose"><a href="#choose"><span class="stn">02</span><span class="nm">The figure follows the question</span></a></li></ol>
+  </nav>
+  <nav aria-label="Figures"><p class="route-part">Figures that answer</p>
+    <ol class="route"><li class="g" data-map="layers"><a href="#layers"><span class="stn">03</span><span class="nm">One drawing, four readings</span></a></li>
+    <li class="g" data-map="beforeafter"><a href="#beforeafter"><span class="stn">04</span><span class="nm">Before and after, both in sight</span></a></li>
+    <li class="g" data-map="pick"><a href="#pick"><span class="stn">05</span><span class="nm">Point at one, see its detail</span></a></li></ol>
+  </nav>
+  <nav aria-label="Map"><p class="route-part">The whole system</p>
+    <ol class="route"><li class="g" data-map="map"><a href="#map"><span class="stn">06</span><span class="nm">Explore it on the map</span></a></li></ol>
+  </nav>
+  <nav aria-label="Workshop"><p class="route-part">Decide together</p>
+    <ol class="route"><li class="g" data-map="room"><a href="#room"><span class="stn">07</span><span class="nm">Settle the choices in the room</span></a></li>
+    <li class="g" data-map="ledger"><a href="#ledger"><span class="stn">08</span><span class="nm">Leave with the decisions</span></a></li></ol>
+  </nav>
+  <div style="padding:24px"><p class="figcap">← → turn the sheets. Every figure has an Enlarge button.</p><button type="button" data-print>Print this deck</button></div>
+</aside>
+
+<main id="main" class="main">
+<noscript><p class="note" style="max-width:1120px;margin:0 auto 20px">JavaScript is off. Every sheet is shown below; figures show complete.</p></noscript>
+
+<section class="sheet cover" data-section id="opening" data-flow-label="" data-flow-name="The idea in one minute" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body">
+    <p class="kick">Company X · INTERACTIVE SLIDES · EXAMPLE</p>
+    <h1><span>Choose the support</span> <em>from the reader's question.</em></h1>
+    <p class="lede">A sentence, a table, a figure, a figure the reader can play with, or a map of the whole system: the studio analyses the subject first, then builds the support each idea needs, in Company X's identity.</p>
+    <div class="reco"><p>Story first. Then one idea per sheet, and the figure the question asks for.</p></div>
+  </div>
+  <aside class="note motto"><span class="nlab">Keep one sentence in mind</span><p>The question picks the figure;</p><p>the reader picks the depth.</p></aside></div>
+</section>
+
+<section class="sheet gdoc" data-section id="choose" data-flow-label="" data-flow-name="The figure follows the question" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body">
+    <p class="kick">01 / THE CHOOSER</p>
+    <h2 class="title">The figure follows the question the reader has at that moment</h2>
+    <p class="lede">Most sheets need one figure or none. When a sentence or a table answers, use it.</p>
+  </div><aside class="note"><span class="nlab">Where the full list lives</span><p><code>references/31-figure-catalogue.md</code> lists every type with its question, encoding and engine.</p></aside></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <table class="compare tight"><thead><tr><th>The reader asks</th><th>Show</th><th>Interaction, only if it helps</th></tr></thead><tbody>
+      <tr><td>What runs on what, and in which order?</td><td>Architecture with a numbered path</td><td>steps · views today / target · focus</td></tr>
+      <tr><td>Which checks pass, and which does nobody run?</td><td>Gate chain with brackets</td><td>click-through</td></tr>
+      <tr><td>Who does what, over time?</td><td>Time-down lanes</td><td>none</td></tr>
+      <tr><td>Which option meets every criterion?</td><td>Scoring matrix, or a comparison on the map</td><td>none</td></tr>
+      <tr><td>How different is the new one?</td><td>Before / after, both kept in sight</td><td>a switch that dims, never hides</td></tr>
+      <tr><td>Where does one case sit among many?</td><td>Unit grid with a linked detail</td><td>hover or select</td></tr>
+      <tr><td>How does the whole system fit, from any angle?</td><td>A multi-dimension map</td><td>pivot, paths, focus, compare, coverage</td></tr>
+    </tbody></table>
+    <div class="links"><a class="maplink" href="figures/kit-gallery.html">See every figure type</a></div>
+    <p class="take">Pick the question first; the engine comes second.</p>
+  </div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="layers" data-flow-label="" data-flow-name="One drawing, four readings" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body">
+    <p class="kick">02 / AN INTERACTIVE FIGURE</p>
+    <h2 class="title">One drawing serves the overview, the detail, today and the target</h2>
+    <p class="lede">Switch the view, add the controls layer, raise the detail, walk the steps, or select a box to see only what it touches. On a phone, a narrower drawing takes over.</p>
+  </div><aside class="note"><span class="nlab">How it is made</span><p>Drawn once with <code>scripts/figkit.py</code>: each box says its step, view, layer and detail level. <code>references/33-interactive-figures.md</code>.</p></aside></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <!-- @include figures/kit-architecture.html -->
+    <p class="take">Interaction earns its place when it answers a second question without a second figure.</p>
+  </div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="beforeafter" data-flow-label="" data-flow-name="Before and after, both in sight" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body">
+    <p class="kick">03 / BEFORE AND AFTER</p>
+    <h2 class="title">Keep both screens in sight; the switch only dims the other</h2>
+    <p class="lede">Tabs hide one side; a comparison needs both. The same field values on both sides show parity.</p>
+  </div><aside class="note"><span class="nlab">From the Product X review</span><p>The legacy-versus-rebuilt set-piece the story brief asked for. Labels are illustrative here.</p></aside></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <div data-compare="b" class="figbox">
+      <div class="cmp-row">
+        <div data-side="a" data-label="Legacy" data-caption="Legacy: a dense table form; every rule is in the code behind it.">
+          <table class="compare tight"><caption>LEGACY SCREEN · illustrative</caption><tbody><tr><th>N° contrat</th><td>CLM-2481</td></tr><tr><th>Montant</th><td>8 200,00</td></tr><tr><th>Pièce d'identité</th><td>non fournie</td></tr><tr><th>Action</th><td>[Valider]</td></tr></tbody></table>
+        </div>
+        <p class="cmp-mid">rebuilt from the spec, not the code</p>
+        <div data-side="b" data-label="Rebuilt" data-caption="Rebuilt: the same fields, the same values, the rule made visible: above 8,000 € an identity check is required.">
+          <table class="compare tight"><caption>REBUILT SCREEN · illustrative</caption><tbody><tr><th>Contract</th><td>CLM-2481</td></tr><tr><th>Amount</th><td>8,200.00 €</td></tr><tr><th>Identity</th><td><span class="pill no">required above 8,000 €</span></td></tr><tr><th>Action</th><td><span class="pill decide">Request identity</span></td></tr></tbody></table>
+        </div>
+      </div>
+      <p data-compare-caption></p>
+    </div>
+    <p class="take">A comparison the reader can toggle is fairer than two sheets they must remember.</p>
+  </div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="pick" data-flow-label="" data-flow-name="Point at one, see its detail" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body">
+    <p class="kick">04 / DETAIL ON DEMAND</p>
+    <h2 class="title">Point at one unit and its profile follows, without leaving the sheet</h2>
+    <p class="lede">Only the ringed square is a real case; the rest is illustrative and says so. Hover, focus or select a square.</p>
+  </div><aside class="note"><span class="nlab">Real versus illustrative</span><p>Mark the real case in the figure and in its detail; never let invented units read as data.</p></aside></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <!-- @include figures/kit-units.html -->
+    <p class="take">Detail on demand keeps the overview honest and the detail one gesture away.</p>
+  </div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="map" data-flow-label="" data-flow-name="Explore it on the map" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body">
+    <p class="kick">05 / THE WHOLE SYSTEM</p>
+    <h2 class="title">When the system has more dimensions than a figure, give the reader the map</h2>
+    <p class="lede">Platforms across and roles down, or phases across and teams down: the reader chooses. A path tells one ticket through a phase; a selected box shows what it runs on, three levels deep.</p>
+  </div><aside class="note"><span class="nlab">Built from data</span><p><code>scripts/build_map.py map.yaml map.html</code>. The schema is in <code>references/34-maps.md</code>.</p></aside></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <dl class="deflist">
+      <div><dt>Follow a path</dt><dd>Blue numbers run today, grey dashed come later, red dashed must be built first.</dd></div>
+      <div><dt>Pivot</dt><dd>Any two dimensions become the axes; the others filter.</dd></div>
+      <div><dt>Compare</dt><dd>Options against the same criteria, with a verdict each, then back on the map.</dd></div>
+      <div><dt>Find the gaps</dt><dd>Coverage shows which values nothing covers.</dd></div>
+    </dl>
+    <div class="links"><a class="maplink" href="map-demo/map.html#path/code">Follow the Code path</a><a class="maplink" href="map-demo/map.html#map?x=phase&amp;y=team">Phases × teams</a><a class="maplink" href="map-demo/map.html#compare/loop-owner">Who owns the loop</a></div>
+    <p class="take">A map is for exploring; the deck still tells the story.</p>
+  </div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="room" data-flow-label="" data-flow-name="Settle the choices in the room" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body">
+    <p class="kick">06 / DECIDE TOGETHER</p>
+    <h2 class="title">Put the defaults on the table and let the room write its answer next to each</h2>
+    <div class="agenda"><span><b>Present</b>3 min</span><span><b>Discuss</b>8 min</span><span><b>Decide</b>4 min</span></div>
+  </div><aside class="note"><span class="nlab">What you type stays here</span><p>Notes are kept in this browser only, under this deck's name.</p></aside></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <div class="forgroup"><p class="q">What should start an agent's work, and where does it end?</p><p class="d"><b>Our default:</b> a Jira status starts it; a draft pull request ends it.</p></div>
+    <table class="compare tight choices" data-ledger="choices"><thead><tr><th>Choice</th><th>Our default</th><th>Other options</th><th>What would change it</th><th>The room says</th></tr></thead><tbody>
+      <tr><td><b>1 · Start</b><br><span class="gtag">per ticket</span></td><td><span class="pill chosen">chosen</span>Jira status</td><td>GitHub label, Teams message</td><td>Teams owning their own intake</td><td class="room"><input data-key="c1" placeholder="default"></td></tr>
+      <tr><td><b>2 · Loop</b><br><span class="gtag">days</span></td><td><span class="pill chosen">chosen</span>durable flow</td><td>a CI workflow per phase</td><td>no person waits inside a run</td><td class="room"><input data-key="c2" placeholder="default"></td></tr>
+      <tr><td><b>3 · End</b><br><span class="gtag">per change</span></td><td><span class="pill chosen">chosen</span>draft PR</td><td>comment only, merge</td><td>a trusted, low-risk repository</td><td class="room"><input data-key="c3" placeholder="default"></td></tr>
+    </tbody></table>
+    <p class="ledgertools"><span>Kept in this browser.</span><button type="button" data-ledger-copy="choices">Copy as Markdown</button><button type="button" data-ledger-clear="choices">Clear</button></p>
+    <h3 class="grouphead">Try a flow</h3>
+    <div class="compose" data-composer="flows">
+      <label>Start <select data-field="start"><option value="jira">Jira ticket</option><option value="github">GitHub issue</option><option value="teams">Teams message</option></select></label>
+      <label>Agent <select data-field="agent"><option value="claude">Claude Code</option><option value="copilot">Copilot coding agent</option></select></label>
+      <label>Exit <select data-field="exit"><option value="comment">a comment</option><option value="draft" selected>a draft PR</option><option value="prod">production</option></select></label>
+    </div>
+    <div class="verdictcard" data-composer-out="flows" aria-live="polite"></div>
+    <script type="application/json" data-composer-rules="flows">{
+      "labels": {"ok": "Exists today", "later": "Exists, once a piece is built", "no": "Not on our route"},
+      "rules": [
+        {"when": {"start": "jira", "agent": "claude", "exit": "draft"}, "verdict": "later", "title": "{start} → {agent} → {exit}",
+         "chain": [{"cap": "start", "text": "{start}"}, {"cap": "loop", "text": "flow gateway", "mark": "gap"}, {"cap": "agent", "text": "{agent}"}, {"cap": "writes", "text": "Writer App", "mark": "gap"}, {"cap": "exit", "text": "{exit}"}],
+         "needs": ["the flow gateway", "the Writer App and its write job"], "why": "The agent only reads; a separate writer opens the PR.",
+         "link": {"href": "map-demo/map.html#path/code", "label": "See it on the map"}},
+        {"when": {"start": "github", "agent": "copilot", "exit": "draft"}, "verdict": "ok", "title": "{start} → {agent} → {exit}",
+         "chain": [{"cap": "start", "text": "{start}"}, {"cap": "agent", "text": "{agent}"}, {"cap": "exit", "text": "{exit}"}],
+         "why": "Runs in GitHub's own loop, not Company X's: fine for low-risk repositories."},
+        {"when": {"start": "jira", "agent": "claude", "exit": "comment"}, "verdict": "ok", "title": "{start} → {agent} → {exit}",
+         "chain": [{"cap": "start", "text": "{start}"}, {"cap": "agent", "text": "{agent}"}, {"cap": "exit", "text": "a Jira comment"}],
+         "why": "A read-only step: nothing to write but the comment."},
+        {"when": {"exit": "prod"}, "verdict": "no", "title": "No agent ships to production",
+         "why": "Production is a promotion PR, approved by the release manager, synced by GitOps."}
+      ],
+      "none": {"title": "No route from {start} with {agent}", "why": "Pick one of the closest routes below."}
+    }</script>
+    <p class="take">Defaults on the table make a short meeting; a blank page makes a long one.</p>
+  </div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="ledger" data-flow-label="" data-flow-name="Leave with the decisions" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body">
+    <p class="kick">07 / THE LEDGER</p>
+    <h2 class="title">Close on who decided what, by when, never on a recap</h2>
+  </div><aside class="note"><span class="nlab">After the session</span><p>Copy the ledger as Markdown into the ticket or the minutes.</p></aside></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <table class="compare tight ledger" data-ledger="decisions"><thead><tr><th>#</th><th>Decision</th><th>Options</th><th>Taken</th><th>Owner</th><th>By when</th></tr></thead><tbody>
+      <tr><td>1</td><td>What starts the run</td><td>Jira status · GitHub label</td><td><input data-key="d1t" placeholder="…"></td><td><input data-key="d1o" placeholder="…"></td><td><input data-key="d1w" placeholder="…"></td></tr>
+      <tr><td>2</td><td>Who owns the loop</td><td>durable flow · CI workflow</td><td><input data-key="d2t" placeholder="…"></td><td><input data-key="d2o" placeholder="…"></td><td><input data-key="d2w" placeholder="…"></td></tr>
+      <tr><td>3</td><td>Where it ends</td><td>comment · draft PR</td><td><input data-key="d3t" placeholder="…"></td><td><input data-key="d3o" placeholder="…"></td><td><input data-key="d3w" placeholder="…"></td></tr>
+    </tbody></table>
+    <div class="parking" data-ledger="parking"><p class="gtag">Parking lot · what we will not settle today</p><textarea data-key="parking" aria-label="Parking lot"></textarea></div>
+    <p class="ledgertools"><button type="button" data-ledger-copy="decisions">Copy as Markdown</button><button type="button" data-ledger-print>Print this sheet</button><button type="button" data-ledger-clear="decisions">Clear</button></p>
+    <div class="ask"><dl class="ask-in"><dt>Who decides</dt><dd>The product owner, with the platform lead</dd><dt>The question</dt><dd class="q">Do we build the gateway and the Writer App first?</dd><dt>A yes starts</dt><dd>A six-week proof on one repository.</dd><dt>A no means</dt><dd>Agents stay on comments until the writer exists.</dd></dl></div>
+    <p class="take" style="margin-top:28px">The question picks the figure; the reader picks the depth.</p>
+  </div></div>
+</section>
+</main>
+</div>
+<script type="application/json" id="hg-vars">{}</script>
+<!-- @js -->
+</body>
+</html>

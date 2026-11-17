@@ -1,0 +1,106 @@
+# mckinsey-style-slides
+
+Turns a subject into McKinsey-style interactive slides, in Company X's identity. It analyses
+the idea first (storymap, story brief, storyline), then builds what each idea
+needs:
+
+- a **guided deck**: one self-contained HTML file of sheets shown one at a
+  time, with a map, a progress bar, document and step sheets, a margin column,
+  decisions, take-aways and an A4 print mode (16:9 slides only on request);
+- **figures**: about fifty types chosen by the reader's question, drawn by a
+  built-in engine, a Python figure kit or diagram-design in the brand profile;
+- **interactive figures**: steps, views (today / target, before / after),
+  layers, detail levels, focus on one box, detail on demand, enlarge, and a
+  narrow drawing for phones;
+- **explorable maps**: a system along several dimensions, where the reader
+  picks the axes, follows numbered paths, compares options and finds gaps;
+- **workshop decks**: agendas, choice points with a column for the room, a
+  composer that says whether a proposed flow exists, and a decision ledger.
+
+It brings together a deck method (reverse-engineered from an interactive
+hands-on guide and an experience report on an application migration), the
+figures, discussion guide and map of an architecture atlas, and the
+interactive patterns of the migration decks and a storyteller kit.
+
+## Install
+
+```
+/plugin marketplace add OM-EL/mckinsey-style-interactive-slides
+/plugin install mckinsey-style-slides@mckinsey-style-slides
+```
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `/mckinsey-style-slides:deck <subject>` | all seven phases, end to end |
+| `/mckinsey-style-slides:deck-analyse <subject>` | storymap and story brief |
+| `/mckinsey-style-slides:deck-outline <subject or brief>` | brief, outline and figure plan |
+| `/mckinsey-style-slides:deck-figure <what to show>` | one figure, static or interactive |
+| `/mckinsey-style-slides:deck-map <system>` | an explorable map from data |
+| `/mckinsey-style-slides:deck-build <outline.md>` | copy, build, check |
+| `/mckinsey-style-slides:deck-check <deck.html or map.html>` | review against the checklist |
+
+The skill also triggers on its own when you ask for McKinsey-style or Company X slides, a deck, a
+workshop guide, a briefing, a diagram or a stack map.
+
+## Layout
+
+```
+skills/mckinsey-style-slides/
+  SKILL.md                    the method, the deliverables, the phases
+  references/                 00 reverse-engineering · 10 analyse · 20 storyline · 25 story brief
+                              30 figures · 31 figure catalogue · 32 figure kit · 33 interactive figures
+                              34 maps · 35 figures in documents · 40 voice · 50 identity
+                              60 components · 70 runtime · 90 checklist
+  assets/studio-deck.css|.js     the deck: tokens, components, flow, present mode, print
+  assets/studio-figure.css|.js   interactive figures: steps, views, layers, detail, focus, enlarge,
+                              before/after, detail on demand, narrow drawings
+  assets/studio-workshop.js      kept inputs, the decision ledger, the composer
+  assets/studio-map.*            the explorable map: page, styles, runtime
+  scripts/build.py            deck source → one self-contained HTML file
+  scripts/check.py            structural checks of a deck
+  scripts/diagram.py          JSON → the ten built-in figure types
+  scripts/figkit.py           Python figure kit (architecture, matrices, lanes, rulers, …)
+  scripts/build_map.py        YAML or JSON → an explorable map, with validation
+  scripts/embed_figure.py     a diagram-design figure → a deck figure
+  scripts/setup_diagram_design.py   the brand profile for diagram-design
+  scripts/shoot.py            screenshots at desk and phone widths, to look at the result
+  templates/                  storymap, story brief, outline, deck source, figure.py, map.yaml
+  examples/                   identity-tour, studio-tour, migration-review, decision-demo, claims-demo,
+                              four-day-week (every artefact), figures/kit-gallery.html, map-demo/
+```
+
+## Try it
+
+```bash
+cd skills/mckinsey-style-slides
+python3 examples/figures-src/kit_gallery.py                            # every kit figure type
+python3 scripts/build_map.py examples/map-demo/map.yaml examples/map-demo/map.html
+python3 scripts/build.py examples/studio-tour.src.html examples/studio-tour.html
+python3 scripts/check.py examples/studio-tour.html
+open examples/studio-tour.html        # arrows to move; every figure has an Enlarge button
+open "examples/map-demo/map.html#path/code"
+```
+
+## Requirements
+
+Python 3.9+ (standard library; PyYAML only to read YAML maps, JSON works
+without it). Google Chrome or Chromium for `shoot.py`. Fonts load from Google
+Fonts and fall back to Georgia and Arial offline; Publico is used only where
+it is installed under licence. diagram-design
+(<https://github.com/cathrynlavery/diagram-design>, MIT) is optional: the
+built-in engine and the figure kit work without it.
+
+## Name
+
+Not affiliated with or endorsed by McKinsey & Company. "McKinsey-style"
+describes the storytelling method the skill follows: answer first, MECE
+groupings, one message per slide.
+
+## Content notes
+
+Every example is anonymised or fictional: the migration review (in French)
+tells the case of Product X at Company Y; the map demo and the figure gallery
+are illustrative architectures of Company X; the four-day-week case is
+invented. No company, team or product is named.

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims triage with an AI assistant · the hands-on, step by step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Source+Code+Pro:wght@400..700&display=swap" rel="stylesheet">
+<!-- @css -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5"/></filter>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.72" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+</defs></svg>
+<a class="skip" href="#main">Skip to the guide</a>
+
+<header class="flowbar" data-flow-bar>
+  <button type="button" class="mapbtn" data-flow-rail-toggle aria-label="Map of the steps" aria-controls="rail">Map</button>
+  <a class="goto prev" data-flow-goto="prev"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg><span data-flow-prev-title></span></a>
+  <span class="bartitle" data-flow-title></span>
+  <ol data-flow-chain="1" aria-label="The claim chain">
+    <li data-chain="artifact" data-map="p1.0"><a href="#p1.0">Notice</a></li>
+    <li data-chain="artifact" data-map="p1.1"><a href="#p1.1">Evidence</a></li>
+    <li data-chain="gate" data-map-gate="1"><a href="#p1.1.c" aria-label="Gate 1">1</a></li>
+    <li data-chain="artifact" data-map="p1.2"><a href="#p1.2">Estimate</a></li>
+    <li data-chain="gate" data-map-gate="2"><a href="#p1.2" aria-label="Gate 2">2</a></li>
+    <li data-chain="artifact" data-map="p1.3"><a href="#p1.3">Payout</a></li>
+  </ol>
+  <a class="goto next" data-flow-goto="next"><span data-flow-next-title></span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></a>
+</header>
+
+<div class="shell">
+<aside id="rail" class="rail" data-flow-rail aria-label="Map of the guide">
+  <div class="railtop">
+    <p class="rail-kick">Company X · Claims academy</p>
+    <p class="rail-title"><a href="#opening">Claims triage,<br><em>step by step</em></a></p>
+    <p class="tally"><b data-progress-text>0 of 4</b> checkpoints</p>
+  </div>
+  <nav aria-label="Start"><p class="route-part">Start</p>
+    <ol class="route"><li class="g" data-map="opening"><a href="#opening"><span class="stn"></span><span class="nm">The idea in one minute</span></a></li></ol>
+  </nav>
+  <nav aria-label="Part 1"><p class="route-part">Part 1 · A motor claim</p>
+    <ol class="route">
+      <li data-map="p1.0"><a href="#p1.0"><span class="stn">0</span><span class="nm">Read the first notice</span><span class="tags"><span class="mins">3 min</span></span></a></li>
+      <li data-map="p1.1"><a href="#p1.1"><span class="stn">1</span><span class="nm">Collect the evidence, then decide</span><span class="tags"><span class="gdot" data-map-gate="1">1</span><span class="mins long">12 min</span></span></a>
+        <ol class="railmoves" data-flow-moves="p1.1">
+          <li data-flow-move="p1.1.a" data-kind="do"><a href="#p1.1.a"><b>a</b><span>Ask the assistant for the file</span></a></li>
+          <li data-flow-move="p1.1.b" data-kind="read"><a href="#p1.1.b"><b>b</b><span>Read what the rules engine says</span></a></li>
+          <li data-flow-move="p1.1.c" data-kind="gate"><a href="#p1.1.c"><b>c</b><span>Accept the claim</span></a></li>
+        </ol></li>
+      <li data-map="p1.2"><a href="#p1.2"><span class="stn">2</span><span class="nm">Estimate the damage</span><span class="tags"><span class="gdot" data-map-gate="2">2</span><span class="mins">8 min</span></span></a></li>
+      <li data-map="p1.3"><a href="#p1.3"><span class="stn">3</span><span class="nm">Order the payout</span><span class="tags"><span class="mins">4 min</span></span></a></li>
+    </ol>
+  </nav>
+  <nav aria-label="After"><p class="route-part">After</p>
+    <ol class="route"><li class="g" data-map="closing"><a href="#closing"><span class="stn"></span><span class="nm">What you have seen, and what this guide leaves out</span></a></li><li class="g" data-map="glossary"><a href="#glossary"><span class="stn"></span><span class="nm">Glossary</span></a></li></ol>
+  </nav>
+  <ul class="raillegend">
+    <li><span class="mins">8 min</span>: the time to allow, reading included.</li>
+    <li><span class="mins long">12 min</span>: includes a wait while the assistant works.</li>
+    <li><span class="gdot">1</span>: a gate that you sign.</li>
+  </ul>
+  <details class="values"><summary>My values<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary>
+    <div class="field small" data-field="claim"><label><span class="flab">The claim number</span><span class="inkline"><input class="m" data-value-input="claim" type="text" autocomplete="off" spellcheck="false" placeholder="&lt;claim&gt;" aria-invalid="false"><button type="button" class="clear" data-value-clear="claim" hidden aria-label="Clear the claim number">Clear</button></span></label><span class="fmsg" data-value-msg hidden></span><p class="how">Printed on the first notice, as <code class="nb">MC-</code> and six digits.</p></div>
+    <div class="field small sigfield" data-field="handler"><label><span class="flab">Your signature</span><span class="inkline"><input class="sig" data-value-input="handler" type="text" autocomplete="off" spellcheck="false" placeholder="&lt;your-name&gt;" aria-invalid="false"><button type="button" class="clear" data-value-clear="handler" hidden aria-label="Clear your signature">Clear</button></span></label><span class="fmsg" data-value-msg hidden></span><p class="how">Letters, digits, dot or dash. No space.</p></div>
+  </details>
+  <div class="railtools">
+    <label class="switch"><input type="checkbox" data-open-all><i></i><span>Open all hints<small>to print, or to read without typing</small></span></label>
+    <div class="two"><button type="button" class="linkbtn" data-print>Print</button><button type="button" class="linkbtn" data-reset>Clear my ticks and values</button></div>
+  </div>
+</aside>
+
+<main id="main" class="main">
+
+<!-- ============ COVER ============ -->
+<section class="sheet cover" data-section id="opening" data-flow-label="" data-flow-name="The idea in one minute" data-part="">
+  <div class="row head">
+    <div class="gut"></div>
+    <div class="body">
+      <p class="kick">Company X · Claims academy</p>
+      <h1><span>Claims triage,</span> <em>step by step</em></h1>
+      <p class="lede">An AI assistant now prepares every motor claim file: it reads the notice, gathers the evidence and drafts an estimate. This hands-on walks one real-looking claim from the first notice to the payout, and shows where a handler still decides.</p>
+      <div class="facts">
+        <div><b>4</b><span>steps, in one story</span></div>
+        <div><b>11</b><span>moves, one at a time</span></div>
+        <div><b>2</b><span>gates, signed by you</span></div>
+      </div>
+    </div>
+    <aside class="note motto">
+      <span class="nlab">Keep one sentence in mind</span>
+      <p>The assistant prepares the file.</p>
+      <p>A handler decides the money.</p>
+      <svg class="swash" viewBox="0 0 150 10" aria-hidden="true"><path d="M2 6c30-5 60 3 90-1s40-2 56 1"/></svg>
+      <svg class="stamp coverstamp" viewBox="0 0 176 176" aria-hidden="true"><defs><path id="st-cover-a" d="M32.5 68A59 59 0 0 1 143.5 68"/><path id="st-cover-b" d="M22.5 110A69 69 0 0 0 153.5 110"/></defs><g filter="url(#ink)"><circle cx="88" cy="88" r="83" fill="none" stroke-width="4"/><circle cx="88" cy="88" r="76" fill="none" stroke-width="1.5"/><circle cx="88" cy="88" r="52" fill="none" stroke-width="1.5"/><text font-size="11" text-anchor="middle"><textPath href="#st-cover-a" startOffset="50%">A HANDLER DECIDES</textPath></text><text font-size="11" text-anchor="middle"><textPath href="#st-cover-b" startOffset="50%">AND SIGNS</textPath></text><text x="88" y="84" text-anchor="middle" font-size="34" class="big">2</text><text x="88" y="106" text-anchor="middle" font-size="11">GATES</text></g></svg>
+    </aside>
+  </div>
+  <div class="row gblk"><div class="gut"></div><div class="body">
+    <p class="gp">You follow one story: Ms Keller’s car was hit in a car park in Geneva. The notice arrives on a Monday morning. By Wednesday the money should be on her account.</p>
+  </div></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <!-- @include figures/cover-flow.html -->
+  </div></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <p class="gp">Three actors do everything. This guide colours them the same way everywhere.</p>
+    <div class="actors">
+      <div class="actor person"><h4><i class="gl person"></i>A handler decides</h4><p>Accepts a claim, approves an estimate, releases a payout. These moments are the gates.</p></div>
+      <div class="actor agent"><h4><i class="gl agent"></i>The assistant works</h4><p>Reads the notice, asks for missing documents, drafts the estimate. It uses judgement, so it can be wrong.</p></div>
+      <div class="actor code"><h4><i class="gl code"></i>The rules engine checks</h4><p>Coverage, limits, duplicates. No AI inside: same input, same answer, every time.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<article class="sheet step" data-step="p1.0" id="p1.0" data-flow-label="Part 1 · step 0" data-flow-name="Read the first notice" data-part="1" style="--sn:'0'">
+<header class="row head"><div class="gut"><span class="bignum" aria-hidden="true">0</span></div><div class="body">
+<p class="eyebrow"><span>Part 1</span><span>A motor claim</span><span>Step 0</span></p><h2 class="title">Read the first notice</h2>
+<div class="chips"><span class="chip person">You</span><span class="chip code">claims portal</span></div><div class="why"><h3 class="lab">Why this step</h3><p>Every claim starts as a <strong>first notice of loss</strong>: what the customer told us, in their words. Nothing is decided yet. Before any assistant touches it, you read it the way a handler always has, so that you can judge what the assistant does with it later.</p></div></div>
+<aside class="note fieldcard"><div><span class="nlab">Allow</span><p class="big">1 to 3 min</p><p class="meas">No waiting.</p></div><div class="here"><span class="tag">Where you are</span><b>Stage 1 of 4: Notice</b><span>The customer’s words, unchanged.</span></div></aside></header>
+<div class="moves">
+<details class="move k-do" data-move="p1.0.a" id="p1.0.a" data-kind="do">
+<summary class="move-head"><span class="mv-l" aria-hidden="true">a</span><span class="mv-line"><span class="tab">Your move</span><h3 class="mv-title">Open the claim in the portal</h3><span class="mv-state" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><span class="mv-meta"><span class="mm"><i class="nlab">Where</i><span class="where browser">Claims portal</span></span></span></summary>
+<div class="move-body">
+<div class="sub first"><div class="subbody"><div class="task do"><div class="task-in"><p class="more">Find Ms Keller’s claim in the training tenant and open its notice. Note the claim number under My values: every later command uses it.</p></div><div class="flaps" data-hints><div class="flap" style="order:2"><p class="flap-head"><span class="flap-n">1</span><span class="flap-t">Nudge</span></p><div class="flap-body" data-hint data-hint-ask="Show a nudge" hidden><p>Claims are listed newest first. The training tenant shows only test claims.</p></div></div><div class="flap" style="order:4"><p class="flap-head"><span class="flap-n">2</span><span class="flap-t">Exact text</span></p><div class="flap-body" data-hint data-hint-ask="Show the clicks" hidden><ol class="clickpath"><li><code>Claims</code></li><li><code>Training tenant</code></li><li><code>Keller, R.</code></li></ol><p class="sayline">The claim number is at the top of the notice, as <code>MC-</code> and six digits.</p></div></div><button type="button" class="flap-open" data-hint-next hidden><span class="pill"><span data-hint-label>Show a nudge</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></button></div></div></div></div>
+<div class="sub footsub"><div class="subbody"><div class="mfoot" data-flow-foot><div class="footbtns"><button type="button" class="donebtn" data-flow-done="p1.0.a"><span data-flow-done-label>Done, next move</span></button></div></div></div></div>
+</div>
+</details>
+<details class="move k-read" data-move="p1.0.b" id="p1.0.b" data-kind="read">
+<summary class="move-head"><span class="mv-l" aria-hidden="true">b</span><span class="mv-line"><span class="tab">Look</span><h3 class="mv-title">Find what the notice does not say</h3><span class="mv-state" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><span class="mv-meta"><span class="mm"><i class="nlab">Where</i><span class="where browser">Claims portal</span></span></span></summary>
+<div class="move-body">
+<div class="sub first"><div class="subbody"><div class="task read"><div class="task-in"><p class="more">Read the notice once. List the facts it states and the facts it leaves out: who, when, where, how much, and with which proof.</p></div><div class="flaps" data-hints><div class="flap" style="order:2"><p class="flap-head"><span class="flap-n">1</span><span class="flap-t">Nudge</span></p><div class="flap-body" data-hint data-hint-ask="Show a nudge" hidden><p>Look for a date, a place, an amount and any document. One of the four is missing.</p></div></div><button type="button" class="flap-open" data-hint-next hidden><span class="pill"><span data-hint-label>Show a nudge</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></button></div></div></div></div>
+<div class="sub footsub"><div class="subbody"><div class="mfoot" data-flow-foot><label class="tick check"><input type="checkbox" data-check="p1.0.b"><svg class="tickbox" viewBox="0 0 40 40" aria-hidden="true"><path class="bx" d="M5.5 6.2c9.6-1 19.4-1.1 29-.4.7 9.5.8 19 .2 28.6-9.7.8-19.5.7-29.2.1C4.8 25 4.9 15.6 5.5 6.2z"/><path class="ck" d="M10 21.5l7.5 8C22 19 28 10.5 37.5 3"/></svg><span><small>Checkpoint</small>The claim is open and its number is under My values</span></label><div class="footbtns"><button type="button" class="donebtn" data-flow-done="p1.0.b"><span data-flow-done-label>Yes, end of the step</span></button></div></div></div></div>
+</div>
+</details>
+</div>
+<footer class="row finale-row"><div class="gut"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V4.5"/><path d="M8 5.5c5-2.6 8 2.6 16 0v11c-8 2.6-11-2.6-16 0z"/></svg></div><div class="body"><div class="finale"><h3 class="lab">Take this with you</h3><p class="take">A claim starts as words. Before anyone helps, a handler knows what the words say and what they leave out.</p><ol class="progress-chain" aria-label="Where the claim stands after this step"><li><span class="art now">Notice</span></li><li><span class="art todo">Evidence</span></li><li><span class="gt" data-map-gate="1">1</span></li><li><span class="art todo">Estimate</span></li><li><span class="gt" data-map-gate="2">2</span></li><li><span class="art todo">Payout</span></li></ol><p class="nextlink">Next: <a href="#p1.1">step 1, Collect the evidence, then decide</a></p></div></div></footer>
+</article>
+<!-- ============ STEP 1.1 ============ -->
+<article class="sheet step" data-step="p1.1" id="p1.1" data-flow-label="Part 1 · step 1" data-flow-name="Collect the evidence, then decide" data-part="1" style="--sn:'1'">
+  <div class="partcard">
+    <p class="kick">Part 1 · A motor claim</p>
+    <h2>From notice to payout</h2>
+    <p class="lede">One notice from a customer becomes a claim file, an accepted claim, an estimate and a payout order.</p>
+    <!-- @include figures/part1-flow.html -->
+  </div>
+
+  <header class="row head">
+    <div class="gut"><span class="bignum" aria-hidden="true">1</span></div>
+    <div class="body">
+      <p class="eyebrow"><span>Part 1</span><span>A motor claim</span><span>Step 1</span></p>
+      <h2 class="title">Collect the evidence, then decide</h2>
+      <div class="chips"><span class="chip agent">Assistant drafts</span><span class="chip code">coverage-check</span><span class="chip person">Gate 1</span></div>
+      <div class="why">
+        <h3 class="lab">Why this step</h3>
+        <p>The notice is in. Before anyone talks about money, the <strong>claim file</strong> must hold the facts: the policy, the photos, the police report. The assistant gathers them and the rules engine checks the coverage. Then you, the handler, decide whether the claim is accepted.</p>
+      </div>
+      <div class="striprow">
+        <h3 class="lab">The rhythm of this step, in our run</h3>
+        <div data-flow-strip style="--t:150" role="img" aria-label="You type, the assistant works 1:32, you read, the assistant works 0:41, you sign"><i data-who="you"><span>type</span></i><i data-who="claude" style="--s:92"><span>1:32</span></i><i data-who="you"><span>read</span></i><i data-who="claude" style="--s:41"><span>0:41</span></i><i data-who="you"><span>sign</span></i></div>
+        <p class="flow-strip-key"><span data-who="you">your hands (not to scale)</span> <span data-who="claude">the assistant works, in our run</span></p>
+      </div>
+    </div>
+    <aside class="note fieldcard">
+      <div><span class="nlab">Allow</span><p class="big">about 12 min</p><p class="meas">The assistant works <b>2:13</b> of it.</p></div>
+      <details class="basis"><summary>How we know<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><p>Measured on 3 test claims in the training tenant. The estimate includes the reading.</p></details>
+      <div class="here"><span class="tag">Where you are</span><b>Stage 2 of 4: Evidence</b><span>The assistant builds the file. A handler accepts it at gate&nbsp;1.</span></div>
+    </aside>
+  </header>
+
+  <div class="row chiprow"><div class="gut"></div><div class="body">
+    <nav class="movelist" data-flow-chips="p1.1" aria-label="The moves of this step"><a class="k-do" data-flow-move="p1.1.a" data-kind="do" href="#p1.1.a"><b>a</b>Ask the assistant for the file</a><a class="k-read" data-flow-move="p1.1.b" data-kind="read" href="#p1.1.b"><b>b</b>Read what the rules engine says</a><a class="k-gate" data-flow-move="p1.1.c" data-kind="gate" href="#p1.1.c"><b>c</b>Accept the claim</a></nav>
+    <span class="steptools"><button type="button" class="linkbtn unfold" data-flow-unfold="p1.1" aria-pressed="false"><span data-flow-unfold-label>Unfold all</span></button></span>
+  </div></div>
+
+  <div class="moves">
+
+  <!-- move a: DO -->
+  <details class="move k-do" data-move="p1.1.a" id="p1.1.a" data-kind="do">
+    <summary class="move-head"><span class="mv-l" aria-hidden="true">a</span><span class="mv-line"><span class="tab">Your move</span><h3 class="mv-title">Ask the assistant for the file</h3><span class="mv-state" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><span class="mv-meta"><span class="mm"><i class="nlab">Where</i><span class="where claude">Claims assistant</span></span><span class="mm as"><i class="nlab">You are</i><span class="hat ask">The handler</span></span></span></summary>
+    <div class="move-body">
+      <div class="sub first"><div class="subbody"><div class="task do">
+        <div class="task-in"><p class="more">Open the claim in the assistant and ask it to build the claim file. Say which claim, and nothing about the outcome: the file states facts, not a decision.</p></div>
+        <div class="flaps" data-hints>
+          <div class="flap" style="order:2"><p class="flap-head"><span class="flap-n">1</span><span class="flap-t">Nudge</span></p>
+            <div class="flap-body" data-hint data-hint-ask="Show a nudge" hidden><p>Each stage starts with a slash command. The one for this stage is named after what it produces.</p></div></div>
+          <div class="flap" style="order:4"><p class="flap-head"><span class="flap-n">2</span><span class="flap-t">Exact text</span></p>
+            <div class="flap-body" data-hint data-hint-ask="Show the exact text" hidden>
+              <figure class="paste claude"><figcaption><span>Paste in the claims assistant</span><button type="button" class="copy" data-copy="p1.1.file" title="Copy"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="3.6" y="3.6" width="7" height="7" rx="1"/><path d="M1.4 8.2V2.2a.8.8 0 01.8-.8h6"/></svg><span data-copy-label>Copy</span></button></figcaption>
+                <pre tabindex="0"><code data-cmd="p1.1.file"><span class="tk">/claim-file</span> <span class="tk"><span class="v" data-v="claim" data-ph="&lt;claim&gt;">&lt;claim&gt;</span></span></code></pre></figure>
+              <p class="sayline">The claim number ties every document of this claim together. Fill it in under My values and the command fills itself.</p>
+            </div></div>
+          <button type="button" class="flap-open" data-hint-next hidden><span class="pill"><span data-hint-label>Show a nudge</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></button>
+        </div>
+      </div></div></div>
+      <div class="sub"><div class="subbody">
+        <h4 class="lab"><span class="labico"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="fp" cx="7" cy="8" r="3.6"/><circle cx="7" cy="8" r="3.6"/><path class="f" d="M16 12.4l4.2 4.2-4.2 4.2-4.2-4.2z"/><path d="M16 12.4l4.2 4.2-4.2 4.2-4.2-4.2z"/><rect x="21.4" y="21.4" width="7" height="7" fill="currentColor" stroke="none"/><path d="M10.4 10.2l2.6 3M19.2 19.6l2 1.8"/></svg></span>Who does what</h4>
+        <ol class="stave l4">
+          <li class="stave-h" aria-hidden="true"><span class="cols"><i>You</i><i>Assistant</i><i>Rules<br>engine</i><i>Things</i></span></li>
+          <li><span class="cols c0" aria-hidden="true"><b class="gl person"></b></span><span class="tx"><em class="person">You</em> type the command and the claim number</span></li>
+          <li><span class="cols c1" aria-hidden="true"><b class="gl agent"></b></span><span class="tx"><em class="agent">Assistant</em> reads the notice, the policy and the photos</span></li>
+          <li><span class="cols c2" aria-hidden="true"><b class="gl code"></b></span><span class="tx"><em class="code">Rules engine</em> <code class="nb">coverage-check</code> confirms the policy was active on the day</span></li>
+          <li><span class="cols c3" aria-hidden="true"><b class="gl file"></b></span><span class="tx"><em class="file">File</em> <code class="nb">claim.json</code> is saved, with a status of “pending”</span></li>
+        </ol>
+      </div></div>
+      <div class="sub"><div class="subbody">
+        <h4 class="lab"><span class="labico"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M6 12h16v7a7 7 0 01-7 7h-2a7 7 0 01-7-7z"/><path d="M6 12h16v7a7 7 0 01-7 7h-2a7 7 0 01-7-7z"/><path d="M22 14h2.4a3.1 3.1 0 010 6.2H22M10.5 8.4c-1.4-1.6 1.4-2.4 0-4.2M15.5 8.4c-1.4-1.6 1.4-2.4 0-4.2M4 29h20"/></svg></span>While you wait</h4>
+        <aside class="wait" data-flow-wait="p1.1.a" data-ref="92">
+          <h5>1:32 in our run. Nobody needed you.</h5>
+          <div class="wait-clock"><div data-flow-dial><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="dial-track" cx="50" cy="50" r="44" fill="none"/><circle class="dial-ring" data-flow-ring cx="50" cy="50" r="44" fill="none" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 50 50)"/></svg><output data-flow-clock>0:00</output><small>ours: 1:32</small></div>
+            <button type="button" class="flow-wait-start" data-flow-wait-start><span data-flow-wait-label>Start the clock</span></button></div>
+          <div class="wait-text"><p>The assistant reads three documents and asks the rules engine one question. Meanwhile, look at the photos in the claim yourself: what would you check first?</p>
+          </div>
+          <!-- @include figures/step1-time.html -->
+        </aside>
+      </div></div>
+      <details class="fold compare"><summary><span class="labico"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M3 16s4.8-8 13-8 13 8 13 8-4.8 8-13 8S3 16 3 16z"/><path d="M3 16s4.8-8 13-8 13 8 13 8-4.8 8-13 8S3 16 3 16z"/><circle cx="16" cy="16" r="4.2" fill="#fff"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/></svg></span><b>Compare with our run</b><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary>
+        <div class="fold-body"><figure class="see see-claude"><div class="see-main"><figcaption>How the assistant ends its answer</figcaption>
+          <div class="screen claude"><div class="screen-bar"><b>The assistant’s own words</b><span>yours may differ</span></div>
+          <pre tabindex="0"><code><span class="ln">● Claim file built for <span class="rv" data-v="claim" data-run="MC-204817">MC-204817</span>: notice, policy, 4 photos.</span><span class="ln cut" aria-label="lines left out">· · ·</span><span class="ln">Missing: the police report. I asked the customer for it.</span><span class="ln">GATE 1: a handler accepts the claim, or closes it.</span></code></pre></div></div>
+          <p class="note subnote">The last line comes from the claims platform, not from the assistant. It names who decides next.</p></figure></div>
+      </details>
+      <div class="sub footsub"><div class="subbody"><div class="mfoot" data-flow-foot><div class="footbtns"><button type="button" class="donebtn" data-flow-done="p1.1.a"><span data-flow-done-label>Done, next move</span></button></div></div></div></div>
+    </div>
+  </details>
+
+  <!-- move b: READ -->
+  <details class="move k-read" data-move="p1.1.b" id="p1.1.b" data-kind="read">
+    <summary class="move-head"><span class="mv-l" aria-hidden="true">b</span><span class="mv-line"><span class="tab">Look</span><h3 class="mv-title">Read what the rules engine says</h3><span class="mv-state" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><span class="mv-meta"><span class="mm"><i class="nlab">Where</i><span class="where browser">Claims portal</span></span></span></summary>
+    <div class="move-body">
+      <div class="sub first"><div class="subbody"><div class="task read"><div class="task-in"><p class="more">Open the coverage panel of the claim. Find the one line that a person could not argue with, and the one line that still needs a person.</p></div></div></div></div>
+      <details class="fold compare"><summary><span class="labico"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M3 16s4.8-8 13-8 13 8 13 8-4.8 8-13 8S3 16 3 16z"/><path d="M3 16s4.8-8 13-8 13 8 13 8-4.8 8-13 8S3 16 3 16z"/><circle cx="16" cy="16" r="4.2" fill="#fff"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/></svg></span><b>Compare with our run</b><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary>
+        <div class="fold-body"><figure class="see see-code"><div class="see-main"><figcaption>The coverage panel</figcaption>
+          <div class="screen code"><div class="screen-bar"><b>Rules engine</b><span>same on your screen, but for the dotted words</span></div>
+          <pre tabindex="0"><code><span class="ln">policy   <span class="rv">AU-7731-02</span>   active on <span class="rv">2026-10-19</span>    PASS</span><span class="ln">product  motor comprehensive              PASS</span><span class="ln">excess   CHF 500                          INFO</span><span class="ln">fraud    score 0.12 (threshold 0.60)      PASS</span></code></pre></div></div>
+          <p class="note subnote">PASS lines are facts that plain rules computed. The excess is information: whether it applies is the handler’s call.</p></figure></div>
+      </details>
+      <div class="sub trapsub"><div class="subbody">
+        <h4 class="lab"><span class="labico"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="fw" d="M8 5.5h15l3.6 3.5-3.6 3.5H8z"/><path d="M8 5.5h15l3.6 3.5-3.6 3.5H8zM24 15.5H9L5.4 19 9 22.5h15zM16 3v2.5M16 12.5v3M16 22.5V29M11.5 29h9"/></svg></span>If it goes differently</h4>
+        <div class="trouble">
+          <details class="tr"><summary><span>The fraud line says REVIEW</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><div class="tr-body">The score passed the threshold. The claim goes to the fraud desk, and this guide stops here for that claim. Pick another test claim and start again at move a.</div></details>
+          <details class="tr"><summary><span>The policy line is missing</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><div class="tr-body">The rules engine runs after the assistant has saved the file. Reload the panel after a few seconds.</div></details>
+        </div>
+      </div></div>
+      <div class="sub footsub"><div class="subbody"><div class="mfoot" data-flow-foot><div class="footbtns"><button type="button" class="donebtn" data-flow-done="p1.1.b"><span data-flow-done-label>Done, next move</span></button></div></div></div></div>
+    </div>
+  </details>
+
+  <!-- move c: GATE -->
+  <details class="move k-gate" data-move="p1.1.c" id="p1.1.c" data-kind="gate">
+    <summary class="move-head"><span class="mv-l" aria-hidden="true">c</span><span class="mv-line"><span class="tab">Gate 1</span><h3 class="mv-title">Accept the claim</h3><span class="mv-state" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><span class="mv-meta"><span class="mm"><i class="nlab">Where</i><span class="where claude">Claims assistant</span></span><span class="mm as"><i class="nlab">You are</i><span class="hat decide">The handler</span></span></span></summary>
+    <div class="move-body">
+      <div class="sub widesub first"><div class="subbody"><div class="gate"><div class="gate-in">
+        <p class="gate-kick"><span>Gate 1 of 2</span><span>a person decides, and signs</span></p>
+        <div class="stampslot"><div class="ghost">your<br>stamp<br>here</div>
+          <svg class="stamp" viewBox="0 0 176 176" aria-hidden="true"><defs><path id="st-g1-a" d="M32.5 68A59 59 0 0 1 143.5 68"/><path id="st-g1-b" d="M22.5 110A69 69 0 0 0 153.5 110"/></defs><g filter="url(#ink)"><circle cx="88" cy="88" r="83" fill="none" stroke-width="4"/><circle cx="88" cy="88" r="76" fill="none" stroke-width="1.5"/><circle cx="88" cy="88" r="52" fill="none" stroke-width="1.5"/><text font-size="11" text-anchor="middle"><textPath href="#st-g1-a" startOffset="50%">CLAIMS HANDLER</textPath></text><text font-size="11" text-anchor="middle"><textPath href="#st-g1-b" startOffset="50%">GATE 1 OF 2</textPath></text><rect x="1" y="66" width="174" height="44" fill="#fff" stroke-width="3"/><text x="88" y="82" text-anchor="middle" font-size="9.5">SIGNED BY</text><text x="88" y="101" text-anchor="middle" font-size="15" class="nm">@<tspan data-value-show="handler">—</tspan></text></g></svg></div>
+        <dl>
+          <dt>Who signs</dt><dd class="signer">The claims handler</dd>
+          <dt>The question</dt><dd class="q">Is this claim covered, and is the file complete enough to estimate?</dd>
+          <dt>Your move</dt><dd>If yes, accept it in the assistant with your signature. If not, close it with a reason. Either way, the decision is yours, not the assistant’s.</dd>
+          <dt>Where</dt><dd><span class="where claude">Claims assistant</span></dd>
+          <dt>You are</dt><dd><span class="hat decide">The claims handler</span></dd>
+        </dl>
+        <div class="signrow">
+          <div class="field" data-field="claim"><label><span class="flab">The claim number</span><span class="inkline"><input class="m" data-value-input="claim" type="text" autocomplete="off" spellcheck="false" placeholder="&lt;claim&gt;" aria-invalid="false"><button type="button" class="clear" data-value-clear="claim" hidden aria-label="Clear the claim number">Clear</button></span></label><span class="fmsg" data-value-msg hidden></span><p class="how">Printed on the first notice, as <code class="nb">MC-</code> and six digits.</p></div>
+          <div class="field sigfield" data-field="handler"><label><span class="flab">Your signature</span><span class="inkline"><input class="sig" data-value-input="handler" type="text" autocomplete="off" spellcheck="false" placeholder="&lt;your-name&gt;" aria-invalid="false"><button type="button" class="clear" data-value-clear="handler" hidden aria-label="Clear your signature">Clear</button></span></label><span class="fmsg" data-value-msg hidden></span><p class="how">The name you sign with. Letters, digits, dot or dash.</p></div>
+        </div>
+        <div class="task"><div class="flaps" data-hints>
+          <div class="flap" style="order:2"><p class="flap-head"><span class="flap-n">1</span><span class="flap-t">Exact text</span></p>
+            <div class="flap-body" data-hint data-hint-ask="Show the exact text" hidden>
+              <figure class="paste claude"><figcaption><span>Paste in the claims assistant</span><button type="button" class="copy" data-copy="p1.1.gate1" title="Copy"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="3.6" y="3.6" width="7" height="7" rx="1"/><path d="M1.4 8.2V2.2a.8.8 0 01.8-.8h6"/></svg><span data-copy-label>Copy</span></button></figcaption>
+                <pre tabindex="0"><code data-cmd="p1.1.gate1">/accept <span class="tk"><span class="v" data-v="claim" data-ph="&lt;claim&gt;">&lt;claim&gt;</span></span> <span class="tk">--by <span class="v" data-v="handler" data-ph="&lt;your-name&gt;">&lt;your-name&gt;</span></span></code></pre></figure>
+              <p class="sayline">Your decision, the claim, your signature. The platform records the three in the claim’s history.</p>
+            </div></div>
+          <button type="button" class="flap-open" data-hint-next hidden><span class="pill"><span data-hint-label>Show the exact text</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></button>
+        </div></div>
+        <div class="gate-foot" data-flow-foot><label class="stampbtn check"><input type="checkbox" data-check="p1.1.c" data-gate="1"><span>Gate&nbsp;1: I accepted the claim</span></label><p>The stamp is your bookmark in this guide. The real signature is the entry in the claim’s history.</p></div>
+      </div></div></div></div>
+    </div>
+  </details>
+
+  </div>
+
+  <footer class="row finale-row">
+    <div class="gut"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V4.5"/><path class="f" d="M8 5.5c5-2.6 8 2.6 16 0v11c-8 2.6-11-2.6-16 0z"/><path d="M8 5.5c5-2.6 8 2.6 16 0v11c-8 2.6-11-2.6-16 0z"/></svg></div>
+    <div class="body"><div class="finale">
+      <h3 class="lab">Take this with you</h3>
+      <p class="take">The assistant built the file and the rules checked it. Then the claim waited. A handler decided, and signed.</p>
+      <ol class="progress-chain" aria-label="Where the claim stands after this step">
+        <li><span class="art done">Notice</span></li>
+        <li><span class="art now">Evidence</span></li>
+        <li><span class="gt" data-map-gate="1">1</span></li>
+        <li><span class="art todo">Estimate</span></li>
+        <li><span class="gt" data-map-gate="2">2</span></li>
+        <li><span class="art todo">Payout</span></li>
+      </ol>
+      <p class="nextlink">Next: <a href="#p1.2">step 2, Estimate the damage</a></p>
+    </div></div>
+  </footer>
+</article><article class="sheet step" data-step="p1.2" id="p1.2" data-flow-label="Part 1 · step 2" data-flow-name="Estimate the damage" data-part="1" style="--sn:'2'">
+<header class="row head"><div class="gut"><span class="bignum" aria-hidden="true">2</span></div><div class="body">
+<p class="eyebrow"><span>Part 1</span><span>A motor claim</span><span>Step 2</span></p><h2 class="title">Estimate the damage</h2>
+<div class="chips"><span class="chip agent">Assistant drafts</span><span class="chip code">price-catalogue</span><span class="chip person">Gate 2</span></div><div class="why"><h3 class="lab">Why this step</h3><p>The claim is accepted, so the money question can start. The assistant drafts an <strong>estimate</strong>: parts and labour, priced from the repairer’s quote and the catalogue. You check the lines that the rules engine could not price, then approve or send it back.</p></div></div>
+<aside class="note fieldcard"><div><span class="nlab">Allow</span><p class="big">about 8 min</p><p class="meas">The assistant works <b>0:58</b> of it.</p></div><div class="here"><span class="tag">Where you are</span><b>Stage 3 of 4: Estimate</b><span>Drafted by the assistant, approved by a handler at gate&nbsp;2.</span></div></aside></header>
+<div class="moves">
+<details class="move k-do" data-move="p1.2.a" id="p1.2.a" data-kind="do">
+<summary class="move-head"><span class="mv-l" aria-hidden="true">a</span><span class="mv-line"><span class="tab">Your move</span><h3 class="mv-title">Ask for the estimate</h3><span class="mv-state" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><span class="mv-meta"><span class="mm"><i class="nlab">Where</i><span class="where claude">Claims assistant</span></span></span></summary>
+<div class="move-body">
+<div class="sub first"><div class="subbody"><div class="task do"><div class="task-in"><p class="more">Ask the assistant to draft the estimate for this claim from the repairer’s quote.</p></div><div class="flaps" data-hints><div class="flap" style="order:2"><p class="flap-head"><span class="flap-n">1</span><span class="flap-t">Exact text</span></p><div class="flap-body" data-hint data-hint-ask="Show the exact text" hidden><figure class="paste claude"><figcaption><span>Paste in the claims assistant</span><button type="button" class="copy" data-copy="p1.2.est" title="Copy"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="3.6" y="3.6" width="7" height="7" rx="1"/><path d="M1.4 8.2V2.2a.8.8 0 01.8-.8h6"/></svg><span data-copy-label>Copy</span></button></figcaption><pre tabindex="0"><code data-cmd="p1.2.est"><span class="tk">/estimate</span> <span class="tk"><span class="v" data-v="claim" data-ph="&lt;claim&gt;">&lt;claim&gt;</span></span></code></pre></figure><p class="sayline">The assistant reads the quote, the photos and the catalogue. It never approves its own estimate.</p></div></div><button type="button" class="flap-open" data-hint-next hidden><span class="pill"><span data-hint-label>Show the exact text</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></button></div></div></div></div>
+<div class="sub footsub"><div class="subbody"><div class="mfoot" data-flow-foot><div class="footbtns"><button type="button" class="donebtn" data-flow-done="p1.2.a"><span data-flow-done-label>Done, next move</span></button></div></div></div></div>
+</div>
+</details>
+<details class="move k-read" data-move="p1.2.b" id="p1.2.b" data-kind="read">
+<summary class="move-head"><span class="mv-l" aria-hidden="true">b</span><span class="mv-line"><span class="tab">Look</span><h3 class="mv-title">Read the lines marked “check”</h3><span class="mv-state" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><span class="mv-meta"><span class="mm"><i class="nlab">Where</i><span class="where browser">Claims portal</span></span></span></summary>
+<div class="move-body">
+<div class="sub first"><div class="subbody"><div class="task read"><div class="task-in"><p class="more">Open the draft. The rules engine priced most lines. Find the ones it marked <em>check</em> and decide whether each is plausible for this damage.</p></div></div></div></div>
+<div class="sub trapsub"><div class="subbody"><h4 class="lab"><span class="labico"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5.5h15l3.6 3.5-3.6 3.5H8zM24 15.5H9L5.4 19 9 22.5h15zM16 3v2.5M16 12.5v3M16 22.5V29M11.5 29h9"/></svg></span>If it goes differently</h4><div class="trouble"><details class="tr"><summary><span>A line has no price at all</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><div class="tr-body">The part is not in the catalogue. Ask the repairer for the part number, then rerun the estimate.</div></details><details class="tr"><summary><span>The total is above CHF 2,000</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><div class="tr-body">The claim leaves the fast track. A senior handler approves it; this guide stops here for that claim.</div></details></div></div></div>
+<div class="sub footsub"><div class="subbody"><div class="mfoot" data-flow-foot><div class="footbtns"><button type="button" class="donebtn" data-flow-done="p1.2.b"><span data-flow-done-label>Done, end of the step</span></button></div></div></div></div>
+</div>
+</details>
+</div>
+<footer class="row finale-row"><div class="gut"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V4.5"/><path d="M8 5.5c5-2.6 8 2.6 16 0v11c-8 2.6-11-2.6-16 0z"/></svg></div><div class="body"><div class="finale"><h3 class="lab">Take this with you</h3><p class="take">The assistant priced the routine lines; the rules flagged the rest. A handler decided what the damage is worth.</p><ol class="progress-chain" aria-label="Where the claim stands after this step"><li><span class="art done">Notice</span></li><li><span class="art done">Evidence</span></li><li><span class="gt" data-map-gate="1">1</span></li><li><span class="art now">Estimate</span></li><li><span class="gt" data-map-gate="2">2</span></li><li><span class="art todo">Payout</span></li></ol><p class="nextlink">Next: <a href="#p1.3">step 3, Order the payout</a></p></div></div></footer>
+</article>
+<article class="sheet step" data-step="p1.3" id="p1.3" data-flow-label="Part 1 · step 3" data-flow-name="Order the payout" data-part="1" style="--sn:'3'">
+<header class="row head"><div class="gut"><span class="bignum" aria-hidden="true">3</span></div><div class="body">
+<p class="eyebrow"><span>Part 1</span><span>A motor claim</span><span>Step 3</span></p><h2 class="title">Order the payout</h2>
+<div class="chips"><span class="chip person">You</span><span class="chip code">payments</span></div><div class="why"><h3 class="lab">Why this step</h3><p>The estimate is approved, so the money can move. The payout order is the only document in this story that leaves Company X. The assistant prepares it; the payments system checks the account; you release it.</p></div></div>
+<aside class="note fieldcard"><div><span class="nlab">Allow</span><p class="big">about 4 min</p><p class="meas">Plain code runs <b>0:05</b> of it.</p></div><div class="here"><span class="tag">Where you are</span><b>Stage 4 of 4: Payout</b><span>Released by a handler, checked by the payments system.</span></div></aside></header>
+<div class="moves">
+<details class="move k-do" data-move="p1.3.a" id="p1.3.a" data-kind="do">
+<summary class="move-head"><span class="mv-l" aria-hidden="true">a</span><span class="mv-line"><span class="tab">Your move</span><h3 class="mv-title">Prepare and release the payout</h3><span class="mv-state" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span><span class="mv-meta"><span class="mm"><i class="nlab">Where</i><span class="where browser">Claims portal</span></span></span></summary>
+<div class="move-body">
+<div class="sub first"><div class="subbody"><div class="task do"><div class="task-in"><p class="more">Open the payout tab, check the account holder against the policy, then release the amount of the approved estimate minus the excess.</p></div><div class="flaps" data-hints><div class="flap" style="order:2"><p class="flap-head"><span class="flap-n">1</span><span class="flap-t">Nudge</span></p><div class="flap-body" data-hint data-hint-ask="Show a nudge" hidden><p>The excess is on the coverage panel you read in step 1.</p></div></div><button type="button" class="flap-open" data-hint-next hidden><span class="pill"><span data-hint-label>Show a nudge</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></span></button></div></div></div></div>
+<div class="sub footsub"><div class="subbody"><div class="mfoot" data-flow-foot><label class="tick check"><input type="checkbox" data-check="p1.3.a"><svg class="tickbox" viewBox="0 0 40 40" aria-hidden="true"><path class="bx" d="M5.5 6.2c9.6-1 19.4-1.1 29-.4.7 9.5.8 19 .2 28.6-9.7.8-19.5.7-29.2.1C4.8 25 4.9 15.6 5.5 6.2z"/><path class="ck" d="M10 21.5l7.5 8C22 19 28 10.5 37.5 3"/></svg><span><small>Checkpoint</small>The payout is released</span></label><div class="footbtns"><button type="button" class="donebtn" data-flow-done="p1.3.a"><span data-flow-done-label>Yes, end of the step</span></button></div></div></div></div>
+</div>
+</details>
+</div>
+<footer class="row finale-row"><div class="gut"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 28V4.5"/><path d="M8 5.5c5-2.6 8 2.6 16 0v11c-8 2.6-11-2.6-16 0z"/></svg></div><div class="body"><div class="finale"><h3 class="lab">Take this with you</h3><p class="take">The assistant prepared every document. A handler decided each time money or coverage was at stake.</p><ol class="progress-chain" aria-label="Where the claim stands after this step"><li><span class="art done">Notice</span></li><li><span class="art done">Evidence</span></li><li><span class="gt" data-map-gate="1">1</span></li><li><span class="art done">Estimate</span></li><li><span class="gt" data-map-gate="2">2</span></li><li><span class="art now">Payout</span></li></ol><p class="nextlink">Next: <a href="#closing">What you have seen, and what this guide leaves out</a></p></div></div></footer>
+</article>
+
+<!-- ============ CLOSING ============ -->
+<section class="sheet gdoc endmatter" data-section id="closing" data-flow-label="" data-flow-name="What you have seen, and what this guide leaves out" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body"><p class="kick">After</p><h2 class="title">What you have seen, and what this guide leaves out</h2></div></div>
+  <div class="row gblk"><div class="gut"></div><div class="body"><p class="lede">One notice became a claim file, an accepted claim, an estimate and a payout. The assistant prepared each document. You decided twice.</p></div></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <h3 class="h-sub">What the assistant does not guarantee, and what was seen</h3>
+    <table><thead><tr><th>What</th><th>What was seen</th><th>Step</th></tr></thead><tbody>
+      <tr><td><b>A complete file is not a true file</b></td><td>The assistant collects documents; it does not prove them. In 1 test claim of 3 a photo came from an older claim. The rules engine did not catch it: no rule compares photos.</td><td>1</td></tr>
+      <tr><td><b>A signature is a name that you type</b></td><td>Any plain name passes in the training tenant. In production, the gate uses your single sign-on identity.</td><td>1, 2</td></tr>
+      <tr><td><b>“Check” lines depend on the catalogue</b></td><td>A part missing from the catalogue is flagged, but a wrongly priced part in it is not. Known from the rules, not tried.</td><td>2</td></tr>
+    </tbody></table>
+  </div></div>
+  <div class="row gblk"><div class="gut"></div><div class="body">
+    <h3 class="h-sub">What this guide leaves out</h3>
+    <dl class="deflist"><div><dt>Claims above CHF 2,000</dt><dd>They leave the fast track at step 2. A senior handler approves them.</dd></div><div><dt>Suspected fraud</dt><dd>A fraud score above the threshold sends the claim to the fraud desk at step 1.</dd></div></dl>
+    <p class="take" style="margin-top:36px">The assistant prepares the file. A handler decides the money.</p>
+  </div></div>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section class="sheet gdoc endmatter" data-section id="glossary" data-flow-label="" data-flow-name="Glossary" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body"><p class="kick">After</p><h2 class="title">Glossary</h2></div></div>
+  <div class="row gblk"><div class="gut"></div><div class="body"><dl class="deflist">
+    <div><dt>first notice of loss</dt><dd>What the customer reports first, in their own words. Nothing is decided at this point.</dd></div>
+    <div><dt>claim file</dt><dd>Everything the claim needs before a decision: notice, policy, photos, reports.</dd></div>
+    <div><dt>gate</dt><dd>A point where a named handler decides whether the claim goes on. This guide has 2.</dd></div>
+    <div><dt>rules engine</dt><dd>Checks with no AI inside: coverage, limits, duplicates. Same input, same answer. <small>Also called: business rules</small></dd></div>
+    <div><dt>excess</dt><dd>The part of the damage the customer pays. It is subtracted from the payout. <small>Also called: deductible</small></dd></div>
+  </dl></div></div>
+</section>
+
+
+</main>
+</div>
+
+<script type="application/json" id="hg-vars">{"claim":{"label":"the claim number","ph":"<claim>","rule":"^MC-\\d{6}$","why":"Write it as MC- and six digits, as on the notice."},"handler":{"label":"your signature","ph":"<your-name>","rule":"^[A-Za-z0-9._-]+$","why":"Letters, digits, dot, dash or underscore. No space.","strip":"^@"}}</script>
+<!-- @js -->
+</body>
+</html>

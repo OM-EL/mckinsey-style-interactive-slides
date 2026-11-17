@@ -1,0 +1,25 @@
+{
+  "name": "mckinsey-style-slides",
+  "description": "Turn an idea into McKinsey-style interactive slides in Company X's identity. Analyse the idea, write the story brief, choose the figure for each question, then build a guided interactive deck, static and interactive figures, or a multi-dimension explorable map, in Company X's identity, as one self-contained HTML file, checked before it is handed over.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Company X"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "slides",
+    "mckinsey-style",
+    "consulting",
+    "presentation",
+    "deck",
+    "storytelling",
+    "diagram",
+    "interactive",
+    "map",
+    "workshop",
+    "brand"
+  ],
+  "skills": [
+    "./skills/mckinsey-style-slides"
+  ]
+}

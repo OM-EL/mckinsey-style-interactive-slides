@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extend the claims assistant to all motor claims · decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Source+Code+Pro:wght@400..700&display=swap" rel="stylesheet">
+<!-- @css -->
+</head>
+<body>
+<!-- Archetype C, decision proposal: answer first, document sheets only.
+     No moves, no hints, no clocks, no stamps: the subject has one decision, asked on the last sheet. -->
+<a class="skip" href="#main">Skip to the deck</a>
+<header class="flowbar" data-flow-bar>
+  <button type="button" class="mapbtn" data-flow-rail-toggle aria-label="Map of the deck" aria-controls="rail">Map</button>
+  <a class="goto prev" data-flow-goto="prev"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg><span data-flow-prev-title></span></a>
+  <span class="bartitle" data-flow-title></span>
+  <a class="goto next" data-flow-goto="next"><span data-flow-next-title></span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></a>
+</header>
+<div class="shell">
+<aside id="rail" class="rail" data-flow-rail aria-label="Map of the deck">
+  <div class="railtop"><p class="rail-kick">Company X · Claims steering committee</p><p class="rail-title"><a href="#reco">The claims assistant,<br><em>for every motor claim</em></a></p></div>
+  <nav aria-label="The decision"><p class="route-part">The decision</p><ol class="route">
+    <li class="g" data-map="reco"><a href="#reco"><span class="stn"></span><span class="nm">The recommendation</span></a></li>
+    <li class="g" data-map="today"><a href="#today"><span class="stn"></span><span class="nm">What the pilot showed</span></a></li>
+    <li class="g" data-map="where"><a href="#where"><span class="stn"></span><span class="nm">Where it pays off</span></a></li>
+    <li class="g" data-map="options"><a href="#options"><span class="stn"></span><span class="nm">Three options</span></a></li>
+    <li class="g" data-map="risks"><a href="#risks"><span class="stn"></span><span class="nm">What protects the payout</span></a></li>
+    <li class="g" data-map="ask"><a href="#ask"><span class="stn"></span><span class="nm">The decision we ask for</span></a></li>
+  </ol></nav>
+</aside>
+<main id="main" class="main">
+
+<section class="sheet cover" data-section id="reco" data-flow-label="" data-flow-name="The recommendation" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body">
+    <p class="kick">Claims steering committee · June</p>
+    <h1><span>Extend the assistant</span> <em>to every motor claim</em></h1>
+    <p class="lede">The three-month pilot cut the time to first contact from 26 to 4 hours, with no rise in reopened claims. We recommend extending it to all motor claims under CHF 2,000, with the handler’s signature kept at both decisions.</p>
+    <div class="reco"><ul>
+      <li>Customers hear from us the same day instead of the next.</li>
+      <li>Handlers spend their time deciding, not collecting documents.</li>
+      <li>Every payout still carries a handler’s signature.</li>
+    </ul></div>
+  </div>
+  <aside class="note motto"><span class="nlab">Keep one sentence in mind</span><p>The assistant prepares the file.</p><p>A handler decides the money.</p></aside>
+  </div>
+</section>
+
+<section class="sheet gdoc" data-section id="today" data-flow-label="" data-flow-name="What the pilot showed" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body"><p class="kick">Situation</p><h2 class="title">Customers now hear from us the same day</h2></div></div>
+  <div class="row gblk"><div class="gut"></div><div class="body">
+    <div class="facts" style="margin-top:0"><div><b>4 h</b><span>to first contact, down from 26</span></div><div><b>1,200</b><span>pilot claims, 2 cantons</span></div><div><b>1.5%</b><span>reopened, same as before</span></div></div>
+  </div></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body"><!-- @include figures/dec-bars.html --></div></div>
+  <div class="row gblk"><div class="gut"></div><div class="body"><p class="take">So the gain is in waiting time, not in decisions: handlers decide as before, sooner.</p></div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="where" data-flow-label="" data-flow-name="Where it pays off" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body"><p class="kick">Complication</p><h2 class="title">Motor collisions are where it pays off</h2><p class="lede" style="margin-top:6px">They are frequent and each one needs judgement. That is the quadrant where preparing the file saves the most handler time.</p></div></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body"><!-- @include figures/dec-matrix.html --></div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="options" data-flow-label="" data-flow-name="Three options" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body"><p class="kick">Options</p><h2 class="title">Option B keeps the gain and the control</h2></div></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <table class="compare"><thead><tr><th>Criterion</th><th>A · Stop the pilot</th><th class="rec">B · Extend, handler signs</th><th>C · Extend, auto-approve small claims</th></tr></thead><tbody>
+      <tr><td>Time to first contact</td><td>26 h</td><td class="rec">4 h</td><td>4 h</td></tr>
+      <tr><td>Who decides the payout</td><td>a handler</td><td class="rec">a handler</td><td>rules, under CHF 500</td></tr>
+      <tr><td>Change for handlers</td><td>none</td><td class="rec">training, 2 hours</td><td>training, new controls</td></tr>
+      <tr><td>Evidence we have</td><td>today’s process</td><td class="rec">3-month pilot, 1,200 claims</td><td>none: not piloted</td></tr>
+    </tbody></table>
+    <p class="figcap">Option C may come later. It needs its own pilot, because it removes a human decision.</p>
+  </div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="risks" data-flow-label="" data-flow-name="What protects the payout" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body"><p class="kick">Risks and limits</p><h2 class="title">The assistant sits under two layers it cannot change</h2></div></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body"><!-- @include figures/dec-stack.html --></div></div>
+  <div class="row gblk"><div class="gut"></div><div class="body">
+    <h3 class="h-sub">What the pilot did not show</h3>
+    <dl class="deflist"><div><dt>Claims above CHF 2,000</dt><dd>Not in the pilot. They stay with today’s process.</dd></div><div><dt>Peak weeks</dt><dd>The pilot had no storm season. Load in a peak week is not known yet.</dd></div></dl>
+  </div></div>
+</section>
+
+<section class="sheet gdoc" data-section id="ask" data-flow-label="" data-flow-name="The decision we ask for" data-part="">
+  <div class="row head"><div class="gut"></div><div class="body"><p class="kick">The decision</p><h2 class="title">The decision we ask for today</h2></div></div>
+  <div class="row gblk wide"><div class="gut"></div><div class="body">
+    <div class="ask"><dl class="ask-in">
+      <dt>Who decides</dt><dd><b>The claims steering committee</b></dd>
+      <dt>The question</dt><dd class="q">Do we extend the assistant to all motor claims under CHF 2,000, with option B?</dd>
+      <dt>A yes starts</dt><dd>Handler training in July, roll-out by canton from August, a review of reopened claims after 3 months.</dd>
+      <dt>A no means</dt><dd>The pilot stops at the end of June. Pilot claims go back to today’s process.</dd>
+    </dl></div>
+    <p class="take" style="margin-top:36px">The assistant prepares the file. A handler decides the money.</p>
+  </div></div>
+</section>
+
+</main>
+</div>
+<script type="application/json" id="hg-vars">{}</script>
+<!-- @js -->
+</body>
+</html>

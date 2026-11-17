@@ -1,0 +1,187 @@
+# A condensed, illustrative map: an agentic SDLC on Company X's stack.
+# Condensed from the architecture atlas (analysis of 2026-10-29); simplified for the example.
+# Build: python3 scripts/build_map.py examples/map-demo/map.yaml examples/map-demo/map.html
+meta:
+  eyebrow: "Map · Company X · illustrative"
+  title: "An agentic SDLC on the stack Company X has"
+  lede: >-
+    Platforms across, roles down. Pick a **path** to follow one ticket through a phase, select a box
+    to see what it runs on and what it calls, or lay the map out by **phase** or **team** instead.
+  about: >-
+    Read a path with three marks: a **blue number** runs today, a **grey dashed** number comes later
+    (the path works without it), a **red dashed** number must be built before production. A box with a
+    red ring and GAP runs, with a gap to close. Dotted boxes sit around the path.
+  guide: "../studio-tour.html"
+
+dimensions:
+  - id: platform
+    label: Platform
+    values:
+      - {id: jira, label: Jira, group: Work tracking}
+      - {id: github, label: GitHub (GHES), group: Code, note: "Company X's GitHub Enterprise Server; GitHub-hosted runners are not available on GHES."}
+      - {id: openshift, label: OpenShift, group: Run}
+      - {id: temporal, label: Temporal, group: Run, status: candidate, note: "Self-hosted on OpenShift, or Temporal Cloud in Frankfurt."}
+      - {id: aws, label: AWS Bedrock, group: Models, note: "eu-central-1, eu.* inference profiles."}
+      - {id: observability, label: Observability, group: Run}
+  - id: role
+    label: Role
+    values:
+      - {id: start, label: What starts it, group: The run}
+      - {id: loop, label: What owns the loop, group: The run}
+      - {id: agent, label: The agent step, group: The run}
+      - {id: runner, label: Where it runs, group: The run}
+      - {id: model, label: Model route, group: The run}
+      - {id: write, label: Who writes, group: Controls}
+      - {id: identity, label: Identity, group: Controls}
+      - {id: trace, label: Tracing, group: Controls}
+      - {id: decide, label: Who decides, group: People}
+  - id: phase
+    label: SDLC phase
+    values: [{id: intake, label: Intake}, {id: design, label: Design}, {id: code, label: Code}, {id: review, label: Review}, {id: test, label: Test}, {id: release, label: Release}, {id: operate, label: Operate}]
+  - id: team
+    label: Owning team
+    values: [{id: product, label: Product team}, {id: platform-team, label: Platform team}, {id: security, label: Security}, {id: vendor, label: Vendor}]
+
+kinds:
+  route: "Model route"
+
+relation_types:
+  triggers: {label: triggers, tone: accent}
+  starts: {label: starts, tone: accent}
+  runs-on: {label: runs on, tone: muted, chain: true}
+  calls-model: {label: calls model via, tone: agent, chain: true}
+  writes: {label: writes, tone: link}
+  reads: {label: reads, style: dashed, tone: muted, draw: false}
+  traces: {label: traces to, style: dotted, tone: muted}
+  approves: {label: approves, tone: accent}
+  identity: {label: gets identity from, style: dashed, tone: muted, chain: true}
+
+nodes:
+  - {id: jira-status, name: Status change, sub: "In progress, In review", kind: code, at: {platform: jira, role: start, phase: [intake, code, review], team: product}, note: "Statuses are the flow state the team already uses."}
+  - {id: jira-ticket, name: The ticket, sub: "CLM-2481", kind: store, at: {platform: jira, role: start, phase: intake, team: product}}
+  - {id: product-owner, name: Product owner, sub: accepts the scope, kind: person, at: {platform: jira, role: decide, phase: [intake, design], team: product}}
+  - {id: gh-issue, name: Issue or label, sub: "@mention, label", kind: code, at: {platform: github, role: start, phase: [intake, code], team: product}}
+  - {id: actions, name: GitHub Actions, sub: workflow per phase, kind: code, at: {platform: github, role: loop, phase: [code, test, release], team: platform-team}, limits: ["no human wait inside a run", "job max 6 h on self-hosted"], note: "Runs a job; does not wait days for a person."}
+  - {id: gh-aw, name: gh-aw, sub: agentic workflows, kind: code, status: option, at: {platform: github, role: loop, phase: [code, review], team: vendor}, limits: ["one agent job per run", "no self-dispatch"]}
+  - {id: copilot-agent, name: Copilot coding agent, sub: assigned an issue, kind: agent, status: option, at: {platform: github, role: agent, phase: code, team: vendor}, note: "Lands in GitHub's own loop, not Company X's."}
+  - {id: pr, name: Draft pull request, sub: the hand-off to people, kind: store, at: {platform: github, role: write, phase: [code, review], team: product}}
+  - {id: reviewer, name: Code owner, sub: reviews and merges, kind: person, at: {platform: github, role: decide, phase: [review, release], team: product}, note: "Approves under their own login."}
+  - {id: writer-app, name: Writer App, sub: separate GitHub App, kind: code, status: build, at: {platform: github, role: write, phase: [code, review], team: platform-team}, note: "The agent only reads; a separate job writes with this App's token."}
+  - {id: required-checks, name: Required checks, sub: branch protection, kind: code, at: {platform: github, role: decide, phase: [test, release], team: platform-team}}
+  - {id: gateway, name: Flow gateway, sub: "webhook → signal-with-start", kind: code, status: build, at: {platform: openshift, role: start, phase: [intake, code, review], team: platform-team}}
+  - {id: temporal-wf, name: Ticket workflow, sub: one per ticket, kind: code, status: later, at: {platform: temporal, role: loop, phase: [intake, design, code, review, test, release], team: platform-team}, note: "Waits days for a person; retries; a child workflow per phase."}
+  - {id: temporal-worker, name: Temporal worker, sub: runs activities, kind: code, status: later, in: temporal-wf, at: {platform: temporal, role: loop}}
+  - {id: claude-code, name: Claude Code, sub: "headless, one step", kind: agent, at: {platform: openshift, role: agent, phase: [design, code, review, test], team: platform-team}, limits: ["the model decides sub-agents", "agent teams do not run headless"], note: "One bounded step: fresh pod, fresh context, max turns."}
+  - {id: skills, name: Phase skill, sub: one per phase, kind: store, in: claude-code, at: {platform: openshift, role: agent, phase: [design, code, review, test], team: product}}
+  - {id: arc, name: ARC runner, sub: ephemeral pod, kind: platform, at: {platform: openshift, role: runner, phase: [code, test, release], team: platform-team}}
+  - {id: kata, name: Kata sandbox, sub: own VM per pod, kind: platform, in: arc, at: {platform: openshift, role: runner, team: platform-team}}
+  - {id: egress, name: Egress proxy, sub: allow-list, kind: code, status: build, at: {platform: openshift, role: runner, phase: [code, test], team: security}}
+  - {id: bedrock, name: Bedrock eu.*, sub: eu-central-1, kind: route, at: {platform: aws, role: model, phase: [design, code, review, test], team: vendor}, limits: ["quota per account and region"]}
+  - {id: claude-model, name: Claude Sonnet / Opus, sub: by phase, kind: agent, in: bedrock, at: {platform: aws, role: model}}
+  - {id: irsa, name: Pod IAM role, sub: IRSA / Roles Anywhere, kind: code, at: {platform: aws, role: identity, phase: [code, review, test], team: security}}
+  - {id: spire, name: SPIRE, sub: workload identity, kind: code, status: later, at: {platform: openshift, role: identity, team: security}}
+  - {id: otel, name: OTel Collector, sub: TRACEPARENT injected, kind: code, status: build, at: {platform: observability, role: trace, phase: [code, review, test], team: platform-team}}
+  - {id: langfuse, name: Langfuse, sub: self-hosted, kind: platform, status: later, at: {platform: observability, role: trace, team: platform-team}}
+  - {id: langgraph, name: LangGraph, sub: graph runtime, kind: code, status: not-needed, at: {platform: openshift, role: loop, team: vendor}, note: "Queue, cron and resume sit behind the Enterprise Agent Server licence."}
+  - {id: release-manager, name: Release manager, sub: promotes to prod, kind: person, at: {platform: github, role: decide, phase: release, team: product}}
+  - {id: gitops, name: GitOps sync, sub: Argo CD, kind: code, at: {platform: openshift, role: write, phase: release, team: platform-team}}
+  - {id: alerts, name: Alert to ticket, sub: read-only agent, kind: agent, status: later, at: {platform: observability, role: start, phase: operate, team: platform-team}}
+
+relations:
+  - {from: jira-status, to: actions, type: triggers, label: "via Jira automation"}
+  - {from: jira-status, to: gateway, type: triggers, label: webhook}
+  - {from: gh-issue, to: actions, type: triggers}
+  - {from: gh-issue, to: copilot-agent, type: starts, label: assign}
+  - {from: gateway, to: temporal-wf, type: starts, label: signal-with-start}
+  - {from: temporal-wf, to: claude-code, type: starts, label: activity}
+  - {from: actions, to: claude-code, type: starts, label: step}
+  - {from: gh-aw, to: actions, type: runs-on}
+  - {from: claude-code, to: arc, type: runs-on}
+  - {from: temporal-worker, to: arc, type: runs-on}
+  - {from: arc, to: egress, type: runs-on, label: "all traffic out"}
+  - {from: claude-code, to: bedrock, type: calls-model}
+  - {from: bedrock, to: claude-model, type: calls-model}
+  - {from: arc, to: irsa, type: identity}
+  - {from: arc, to: spire, type: identity}
+  - {from: claude-code, to: jira-ticket, type: reads}
+  - {from: claude-code, to: writer-app, type: writes, label: "typed result"}
+  - {from: writer-app, to: pr, type: writes, label: "branch + draft PR"}
+  - {from: copilot-agent, to: pr, type: writes}
+  - {from: pr, to: reviewer, type: approves, label: review}
+  - {from: required-checks, to: pr, type: approves}
+  - {from: reviewer, to: release-manager, type: approves, label: "merged"}
+  - {from: release-manager, to: gitops, type: approves, label: "promotion PR"}
+  - {from: claude-code, to: otel, type: traces}
+  - {from: otel, to: langfuse, type: traces}
+  - {from: alerts, to: jira-ticket, type: writes, label: "opens a ticket"}
+  - {from: product-owner, to: jira-ticket, type: approves, label: "accepts scope"}
+  - {from: langgraph, to: claude-code, type: starts}
+
+paths:
+  - id: code
+    group: Phases
+    title: "Code: a ticket becomes a draft pull request"
+    lede: "The status moves; one bounded agent step writes a branch; a separate writer opens the draft PR; a code owner decides."
+    facts: {Trigger: "Jira status *In progress*", Skill: "code.skill", Model: "Sonnet on Bedrock eu.*", "Who decides": "the code owner"}
+    sheet: map
+    steps:
+      - {node: jira-status, text: "The ticket moves to In progress."}
+      - {node: gateway, mark: build, text: "A small gateway turns the webhook into a signal-with-start."}
+      - {node: temporal-wf, mark: later, text: "One durable workflow per ticket: waits, retries, a child per phase."}
+      - {node: actions, text: "Today a workflow per phase starts the agent step.", gap: "cannot wait days for a person"}
+      - {node: claude-code, text: "Claude Code runs headless, one bounded step, in a fresh pod."}
+      - {node: bedrock, text: "It calls Claude on Bedrock eu.* with the pod's IAM role."}
+      - {node: writer-app, mark: build, text: "A separate job writes the branch with the Writer App's token."}
+      - {node: pr, text: "The draft PR is the hand-off to people."}
+      - {node: reviewer, text: "A code owner reviews and merges, under their own login."}
+    also: [arc, egress, otel]
+    gaps: ["The Writer App and its write job", "The flow gateway", "Egress allow-list for the runner pods"]
+  - id: release
+    group: Phases
+    title: "Release: a merge reaches production"
+    lede: "Release stays a people decision; the agent proposes nothing here."
+    facts: {Trigger: "merge to main", "Who decides": "the release manager"}
+    steps:
+      - {node: reviewer, text: "The merge is the start."}
+      - {node: required-checks, text: "Required checks gate the promotion."}
+      - {node: release-manager, text: "The release manager opens the promotion PR."}
+      - {node: gitops, text: "Argo CD syncs the environment."}
+  - id: operate
+    group: Phases
+    status: proposed
+    title: "Operate: an alert becomes a ticket"
+    lede: "Nothing runs this end to end today; the first step is a read-only agent."
+    steps:
+      - {node: alerts, mark: later, text: "A read-only agent turns an alert into a ticket."}
+      - {node: jira-ticket, text: "The ticket enters the normal flow."}
+      - {node: product-owner, text: "The product owner accepts or drops it."}
+
+comparisons:
+  - id: loop-owner
+    title: "Who owns the loop"
+    lede: "One job, several tools: which one can hold a ticket for days, with people in the middle?"
+    nodes: [actions, gh-aw, temporal-wf, langgraph]
+    criteria:
+      - {id: wait, label: "Waits days for a person"}
+      - {id: retry, label: "Retries a failed step, keeps state"}
+      - {id: multi, label: "More than one agent step per run"}
+      - {id: stack, label: "Runs on Company X's stack today"}
+      - {id: stops, label: "Where it stops"}
+    values:
+      actions: {wait: n, retry: p, multi: y, stack: y, stops: "a job is minutes to hours; no human wait inside a run"}
+      gh-aw: {wait: n, retry: n, multi: n, stack: y, stops: "one agent job per run; no self-dispatch"}
+      temporal-wf: {wait: y, retry: y, multi: y, stack: p, stops: "a service to run: self-hosted on OpenShift or Cloud in Frankfurt"}
+      langgraph: {wait: p, retry: p, multi: y, stack: p, stops: "queue, cron and resume need the Enterprise Agent Server licence"}
+    verdicts: {temporal-wf: chosen, actions: option, gh-aw: option, langgraph: not needed}
+    note: "Checked against vendor documentation on 2026-10-29; condensed for this example."
+  - id: who-codes
+    title: "Which agent writes the code"
+    nodes: [claude-code, copilot-agent]
+    criteria:
+      - {id: loop, label: "Lands in Company X's own loop"}
+      - {id: eu, label: "EU model route"}
+      - {id: headless, label: "Runs headless in our pod"}
+    values:
+      claude-code: {loop: y, eu: y, headless: y}
+      copilot-agent: {loop: n, eu: p, headless: n}
+    verdicts: {claude-code: chosen, copilot-agent: option}

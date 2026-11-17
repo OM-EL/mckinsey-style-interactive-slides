@@ -1,0 +1,232 @@
+[
+ {
+  "id": "it-phases",
+  "type": "flow",
+  "title": "The seven phases, in three groups",
+  "desc": "Understand (analyse, brief), then a person approves the brief, then shape (storyline, figures), then make (write, build, check); an overflowing slide sends you back to the outline.",
+  "steps": [
+   {
+    "label": "Understand",
+    "sub": "analyse · story brief",
+    "actor": "agent",
+    "at": "1"
+   },
+   {
+    "label": "Shape",
+    "sub": "storyline · figures",
+    "actor": "agent",
+    "at": "2"
+   },
+   {
+    "label": "Make",
+    "sub": "write · build · check",
+    "actor": "agent",
+    "at": "3"
+   }
+  ],
+  "gates": {
+   "1": 1
+  },
+  "back": {
+   "from": 2,
+   "to": 1,
+   "label": "a slide overflows: back to the outline"
+  },
+  "key": {
+   "agent": "Claude works, with the skill",
+   "person": "you approve the story brief"
+  }
+ },
+ {
+  "id": "it-archetypes",
+  "type": "matrix",
+  "title": "Eight archetypes, placed by what the reader does next",
+  "desc": "Archetypes placed by whether the reader reads or does, and whether the deck ends on a decision.",
+  "x": {
+   "label": "what the reader does",
+   "lo": "reads",
+   "hi": "does"
+  },
+  "y": {
+   "label": "how it ends",
+   "lo": "no decision",
+   "hi": "a decision"
+  },
+  "quadrants": [
+   "argue, then ask",
+   "practise, then sign",
+   "explain",
+   "practise"
+  ],
+  "highlight": [
+   0
+  ],
+  "items": [
+   {
+    "label": "decision proposal",
+    "x": 0.12,
+    "y": 0.9,
+    "hi": true
+   },
+   {
+    "label": "experience report",
+    "x": 0.2,
+    "y": 0.76
+   },
+   {
+    "label": "results report",
+    "x": 0.16,
+    "y": 0.6
+   },
+   {
+    "label": "review",
+    "x": 0.36,
+    "y": 0.66
+   },
+   {
+    "label": "explainer",
+    "x": 0.14,
+    "y": 0.24
+   },
+   {
+    "label": "operating model",
+    "x": 0.3,
+    "y": 0.36
+   },
+   {
+    "label": "onboarding",
+    "x": 0.62,
+    "y": 0.16
+   },
+   {
+    "label": "hands-on workshop",
+    "x": 0.86,
+    "y": 0.62
+   }
+  ]
+ },
+ {
+  "id": "it-lanes",
+  "type": "lanes",
+  "title": "Who does what when you run /deck",
+  "desc": "You give a subject, Claude writes the storymap and brief, you approve it, Claude writes the outline and copy, scripts render, build and check, Claude looks and fixes.",
+  "actors": [
+   {
+    "id": "u",
+    "label": "You",
+    "kind": "person"
+   },
+   {
+    "id": "c",
+    "label": "Claude",
+    "kind": "agent"
+   },
+   {
+    "id": "s",
+    "label": "Scripts",
+    "kind": "code"
+   }
+  ],
+  "steps": [
+   {
+    "who": "u",
+    "label": "give a subject"
+   },
+   {
+    "who": "c",
+    "label": "write the brief"
+   },
+   {
+    "who": "u",
+    "label": "approve the brief"
+   },
+   {
+    "who": "c",
+    "label": "outline and copy"
+   },
+   {
+    "who": "s",
+    "label": "build and check"
+   },
+   {
+    "who": "c",
+    "label": "look, then fix"
+   }
+  ]
+ },
+ {
+  "id": "it-tree",
+  "type": "tree",
+  "title": "Which figure?",
+  "desc": "A short decision: order or not, repeating or not, comparing options or not.",
+  "root": {
+   "q": "Is it about order?",
+   "yes": {
+    "q": "Does it repeat?",
+    "yes": {
+     "outcome": "cycle"
+    },
+    "no": {
+     "outcome": "flow"
+    }
+   },
+   "no": {
+    "q": "Comparing options?",
+    "yes": {
+     "outcome": "matrix or table"
+    },
+    "no": {
+     "outcome": "a sentence"
+    }
+   }
+  }
+ },
+ {
+  "id": "it-cycle",
+  "type": "cycle",
+  "title": "The check loop",
+  "desc": "Build, run the check script, look at the deck, fix, and build again until nothing is outlined in red.",
+  "stages": [
+   {
+    "label": "Build"
+   },
+   {
+    "label": "check.py"
+   },
+   {
+    "label": "Look"
+   },
+   {
+    "label": "Fix"
+   }
+  ],
+  "center": {
+   "big": "until nothing is outlined in red",
+   "small": "1440px, 390px, present, print"
+  }
+ },
+ {
+  "id": "it-part2",
+  "type": "flow",
+  "title": "Part 2, three steps",
+  "desc": "Choose the archetype and the figures, recognise the identity, then build, check and present.",
+  "steps": [
+   {
+    "label": "Archetype and figures",
+    "sub": "step 0",
+    "state": "now",
+    "actor": "agent"
+   },
+   {
+    "label": "The identity",
+    "sub": "step 1",
+    "state": "todo"
+   },
+   {
+    "label": "Build, check, present",
+    "sub": "step 2",
+    "state": "todo"
+   }
+  ]
+ }
+]

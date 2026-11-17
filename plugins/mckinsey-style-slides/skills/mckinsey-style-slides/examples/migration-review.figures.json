@@ -1,0 +1,207 @@
+[
+ {
+  "id": "mig-controls",
+  "type": "flow",
+  "title": "Ce que mesure l'outillage, et ce que personne ne mesure",
+  "desc": "Le code généré passe la compilation et l'exécution, puis échoue à reproduire le comportement : la régression est silencieuse.",
+  "steps": [
+   {
+    "label": "Code généré",
+    "sub": "sans spécification"
+   },
+   {
+    "label": "Il compile",
+    "sub": "contrôle 1 · franchi",
+    "state": "pass"
+   },
+   {
+    "label": "Il s'exécute",
+    "sub": "contrôle 2 · franchi",
+    "state": "pass"
+   },
+   {
+    "label": "Même résultat",
+    "sub": "contrôle 3 · échoué",
+    "state": "fail"
+   },
+   {
+    "label": "Régression silencieuse",
+    "sub": "vue en production",
+    "state": "todo"
+   }
+  ],
+  "caption": "Les deux premiers contrôles sont automatiques et gratuits. Le troisième exige quelque chose à quoi comparer."
+ },
+ {
+  "id": "mig-without",
+  "type": "flow",
+  "title": "Sans frontière de confiance",
+  "desc": "L'application héritée passe dans un seul passage opaque qui produit un code non vérifiable.",
+  "steps": [
+   {
+    "label": "Application héritée",
+    "sub": "sans documentation"
+   },
+   {
+    "label": "Un seul passage opaque",
+    "sub": "comprendre et écrire à la fois",
+    "actor": "agent"
+   },
+   {
+    "label": "Code nouveau",
+    "sub": "plausible, non vérifiable",
+    "state": "fail"
+   }
+  ]
+ },
+ {
+  "id": "mig-with",
+  "type": "flow",
+  "title": "Avec frontière de confiance",
+  "desc": "L'IA rédige un artefact inspectable, une personne le confirme, puis l'IA produit le code contre cet artefact.",
+  "steps": [
+   {
+    "label": "Application héritée",
+    "sub": "même point de départ"
+   },
+   {
+    "label": "Compréhension",
+    "sub": "l'IA lit et rédige",
+    "actor": "agent"
+   },
+   {
+    "label": "Artefact inspectable",
+    "sub": "une doc par écran",
+    "state": "now"
+   },
+   {
+    "label": "Production",
+    "sub": "guidée par l'artefact",
+    "actor": "agent"
+   },
+   {
+    "label": "Code nouveau",
+    "sub": "comparable à la spec",
+    "state": "pass"
+   }
+  ],
+  "gates": {
+   "3": 1
+  },
+  "key": {
+   "agent": "l'IA travaille",
+   "person": "une personne qui connaît le métier confirme"
+  }
+ },
+ {
+  "id": "mig-method",
+  "type": "flow",
+  "title": "La méthode en quatre étapes",
+  "desc": "Extraire, faire confirmer, construire sur des patrons imposés, livrer en déclarant ce qui reste ; retour à l'extraction si la spec ne correspond pas.",
+  "steps": [
+   {
+    "label": "Extraire en doc lisible",
+    "sub": "aucun code produit",
+    "actor": "agent",
+    "at": "1"
+   },
+   {
+    "label": "Faire confirmer",
+    "sub": "par qui connaît le métier",
+    "actor": "person",
+    "at": "2"
+   },
+   {
+    "label": "Construire sur patrons",
+    "sub": "CICS, SSO, design system",
+    "actor": "agent",
+    "at": "3"
+   },
+   {
+    "label": "Livrer et déclarer",
+    "sub": "les écarts restants",
+    "at": "4"
+   }
+  ],
+  "gates": {
+   "2": 1,
+   "3": 2
+  },
+  "back": {
+   "from": 1,
+   "to": 0,
+   "label": "la spec ne correspond pas : on retourne documenter"
+  }
+ },
+ {
+  "id": "mig-branches",
+  "type": "tree",
+  "title": "Le parcours de versement, condition par condition",
+  "desc": "Les conditions métier qui mènent d'un écran à l'autre dans le flux de versement.",
+  "root": {
+   "q": "Remettant client de la banque ?",
+   "yes": {
+    "q": "Montant ≥ 50 000 € ?",
+    "yes": {
+     "outcome": "Justificatif économique",
+     "actor": "person"
+    },
+    "no": {
+     "outcome": "Compte-rendu",
+     "actor": "agent"
+    }
+   },
+   "no": {
+    "q": "Montant ≥ 8 000 € ?",
+    "yes": {
+     "outcome": "Écran Non-Client",
+     "actor": "person"
+    },
+    "no": {
+     "outcome": "Compte-rendu",
+     "actor": "agent"
+    }
+   }
+  }
+ },
+ {
+  "id": "mig-days",
+  "type": "timeline",
+  "title": "Dix jours ouvrés, dans cet ordre",
+  "desc": "Extraction, méthode appliquée, trois flux construits, tests réussis ; la validation finale reste ouverte. Ordre des jalons, sans découpage horaire.",
+  "unit": "ordre des jalons, sans découpage horaire",
+  "max": 5,
+  "events": [
+   {
+    "at": 0.2,
+    "time": "1",
+    "label": "extraction",
+    "who": "agent"
+   },
+   {
+    "at": 1.4,
+    "time": "2",
+    "label": "méthode appliquée",
+    "who": "person"
+   },
+   {
+    "at": 2.6,
+    "time": "3",
+    "label": "trois flux construits",
+    "who": "agent"
+   },
+   {
+    "at": 3.8,
+    "time": "4",
+    "label": "tests réussis",
+    "who": "code"
+   },
+   {
+    "at": 4.9,
+    "time": "ouvert",
+    "label": "validation finale",
+    "who": "person"
+   }
+  ]
+ }
+]

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK TITLE · SUBTITLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Source+Code+Pro:wght@400..700&display=swap" rel="stylesheet">
+<!-- @css -->
+</head>
+<body>
+<!-- Ink texture for gate stamps. Delete if the deck has no gate. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.72" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+</defs></svg>
+<a class="skip" href="#main">Skip to the deck</a>
+
+<header class="flowbar" data-flow-bar>
+  <button type="button" class="mapbtn" data-flow-rail-toggle aria-label="Map of the deck" aria-controls="rail">Map</button>
+  <a class="goto prev" data-flow-goto="prev"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg><span data-flow-prev-title></span></a>
+  <span class="bartitle" data-flow-title></span>
+  <!-- Optional: one chain per part, only if the subject has a chain of artifacts or stages.
+  <ol data-flow-chain="1" aria-label="The chain">
+    <li data-chain="artifact" data-map="s1.0"><a href="#s1.0">First artifact</a></li>
+    <li data-chain="gate" data-map-gate="1"><a href="#s1.1" aria-label="Gate 1">1</a></li>
+  </ol> -->
+  <a class="goto next" data-flow-goto="next"><span data-flow-next-title></span><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg></a>
+</header>
+
+<div class="shell">
+<aside id="rail" class="rail" data-flow-rail aria-label="Map of the deck">
+  <div class="railtop">
+    <p class="rail-kick">Company X · TEAM OR PROGRAMME</p>
+    <p class="rail-title"><a href="#opening">Deck title,<br><em>second line</em></a></p>
+    <!-- only with checkpoints: <p class="tally"><b data-progress-text>0 of 0</b> checkpoints</p> -->
+  </div>
+  <nav aria-label="Start"><p class="route-part">Start</p>
+    <ol class="route"><li class="g" data-map="opening"><a href="#opening"><span class="stn"></span><span class="nm">The idea in one minute</span></a></li></ol>
+  </nav>
+  <!-- one nav per part; steps: <li data-map="s1.0"><a href="#s1.0"><span class="stn">0</span><span class="nm">Title</span><span class="tags"><span class="mins">3 min</span></span></a></li> -->
+</aside>
+
+<main id="main" class="main">
+<noscript><p class="note" style="max-width:1120px;margin:0 auto 20px">JavaScript is off. Every sheet is shown below, with all hints open.</p></noscript>
+
+<section class="sheet cover" data-section id="opening" data-flow-label="" data-flow-name="The idea in one minute" data-part="">
+  <div class="row head">
+    <div class="gut"></div>
+    <div class="body">
+      <p class="kick">Company X · TEAM OR PROGRAMME</p>
+      <h1><span>Subject,</span> <em>the promise</em></h1>
+      <p class="lede">Two to four sentences: what this is, for whom, and what the reader can do or decide after it.</p>
+    </div>
+    <aside class="note motto"><span class="nlab">Keep one sentence in mind</span><p>First half of the sentence.</p><p>Second half.</p></aside>
+  </div>
+  <!-- A spine figure: render it with scripts/diagram.py, then put an include marker for figures/spine.html
+       inside <div class="row gblk wide"><div class="gut"></div><div class="body"> … </div></div> -->
+</section>
+
+<!-- Add sheets here: copy document sheets from examples/decision-demo.src.html,
+     step sheets and moves from examples/claims-demo.src.html. -->
+
+</main>
+</div>
+
+<!-- The reader's values: {"key":{"label":"…","ph":"<key>","rule":"^…$","why":"…"}} -->
+<script type="application/json" id="hg-vars">{}</script>
+<!-- @js -->
+</body>
+</html>

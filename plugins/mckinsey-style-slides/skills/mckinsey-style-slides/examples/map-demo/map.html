@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An agentic SDLC on the stack Company X has</title>
+<!-- Company X explorable map · built by scripts/build_map.py from data; do not edit by hand -->
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Source+Code+Pro:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --sans:"Source Sans 3","Source Sans Pro",Arial,system-ui,sans-serif;
+  --serif:"Publico Headline","Publico Text","Source Serif 4",Georgia,serif;
+  --mono:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;
+
+  /* neutrals: desk, paper, wells, rules, ink */
+  --desk:#F2F3F6; --paper:#FFFFFF; --well:#F6F7F9; --well-2:#EDEFF3;
+  --rule:#E3E5EB; --rule-2:#C9CDD6;
+  --ink:#161A33; --ink-2:#3B4058; --ink-soft:#5A5F75; --ink-faint:#8A8FA3;
+
+  /* Brand Blue: brand, the person who decides, links, the current position */
+  --blue:#00008F; --blue-deep:#00006B; --blue-mid:#3D3FA8; --blue-300:#9EA2DA;
+  --blue-200:#C6C9EC; --blue-100:#E3E5F6; --blue-50:#F1F2FB;
+
+  /* Brand Teal: the AI / agent actor */
+  --teal:#027180; --teal-deep:#025A66; --teal-300:#8CC3CA; --teal-200:#BFDDE1; --teal-100:#DDEEF0; --teal-50:#EEF7F8;
+
+  /* slate: plain code, rules engines, anything deterministic */
+  --slate:#3B4058; --slate-100:#E6E7EE; --slate-50:#F2F3F7;
+
+  /* status, always as tint + dark text */
+  --good:#1D6B40; --good-50:#E8F4ED; --good-line:#A9D5BA;
+  --warn:#7A5300; --warn-50:#FDF5E4; --warn-line:#E6C77E;
+  --stop:#A3132B; --stop-50:#FBEAED; --stop-line:#EBB2BC;
+
+  /* the brand red slash: a brand mark only */
+  --slash:#FF1721;
+
+  /* terminal / machine output */
+  --term:#161A33; --term-ink:#F4F5FA; --term-soft:#A7ABC2; --term-mark:#7FD0D8; --term-fill:#C6C9EC;
+
+  /* layout */
+  --rail:288px; --num:84px; --gap:48px; --marg:236px; --padx:56px; --bar:56px;
+  --r-sm:4px; --r:8px; --r-lg:12px;
+  --shadow:0 1px 2px rgba(22,26,51,.06),0 12px 32px -18px rgba(22,26,51,.28);
+}
+/* studio-map.css: the explorable map (assets/studio-map.js), on the Company X deck tokens.
+ * Colour means what it means in the deck: kind = fill (teal agent, blue person, slate code),
+ * status = border (grey dashed later, red dashed to build), path marks = numbered badges. */
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);color:var(--ink);font:400 15px/1.45 var(--sans);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh}
+a{color:var(--blue)}
+code{font:500 .9em var(--mono);background:var(--well);padding:1px 4px;border-radius:3px}
+:root{--rowh:156px;--colw:172px;--barh:52px}
+
+/* header and bar */
+.mhead{background:var(--paper);border-bottom:1px solid var(--rule);padding:22px 24px 18px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between}
+.mhead-in{max-width:980px}
+.mhead .eyebrow{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+.mhead .eyebrow::before{content:"";display:inline-block;width:14px;height:3px;background:var(--slash);transform:skewX(-20deg);margin-right:8px;vertical-align:2px}
+.mhead h1{font:400 clamp(24px,2.6vw,34px)/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+.mhead .lede{color:var(--ink-2);font-size:16px;max-width:80ch}
+.mhead .lede p{margin:0 0 6px}
+.mguide{white-space:nowrap;border:1px solid var(--blue);border-radius:999px;padding:7px 14px;font-weight:600;text-decoration:none;margin-top:4px}
+.mbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:14px;padding:0 16px;height:var(--barh)}
+.mhist{display:flex;gap:4px}
+.mhist button,.mbtn,.mclose{border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);border-radius:999px;font:600 13px/1 var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.mhist button{width:32px;height:32px;justify-content:center;font-size:18px}
+.mbtn{padding:7px 12px}
+.mhist button:hover,.mbtn:hover{border-color:var(--blue);color:var(--blue)}
+.mtabs{display:flex;gap:2px;height:100%;overflow-x:auto}
+.mtabs a{display:flex;align-items:center;padding:0 14px;text-decoration:none;color:var(--ink-2);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.mtabs a[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+.msearch{margin-left:auto;flex:0 1 340px}
+.msearch input{width:100%;border:1px solid var(--rule-2);border-radius:999px;padding:8px 14px;font:inherit;background:var(--well)}
+.msearch input:focus{outline:2px solid var(--blue);outline-offset:1px;background:var(--paper)}
+
+/* controls */
+.mctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 16px;background:var(--paper);border-bottom:1px solid var(--rule);font-size:14px}
+.mctl:empty{display:none}
+.mctl label{display:inline-flex;align-items:center;gap:6px;color:var(--ink-soft);font-weight:600}
+.mctl select{font:inherit;color:var(--ink);border:1px solid var(--rule-2);border-radius:6px;padding:5px 8px;background:var(--paper)}
+.mctl-note{color:var(--ink-soft)}
+.mtoggle input{accent-color:var(--blue)}
+.mfilters{position:relative}
+.mfilters summary{cursor:pointer;font-weight:600;color:var(--ink-2);border:1px solid var(--rule-2);border-radius:999px;padding:5px 12px;list-style:none}
+.mfilters summary::-webkit-details-marker{display:none}
+.mfilters[open] summary{border-color:var(--blue);color:var(--blue)}
+.mfilters>div{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(720px,90vw);background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;display:grid;gap:10px}
+.mfg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mfg>span{font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);min-width:96px}
+.mchip{border:1px solid var(--rule-2);background:var(--paper);color:var(--ink-2);border-radius:999px;padding:4px 10px;font:500 13px/1.2 var(--sans);cursor:pointer}
+.mchip.on,.mchip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* path strip */
+.mstrip{background:var(--paper);border-bottom:1px solid var(--rule);padding:16px 16px 12px}
+.ms-head .kick,.mpage .kick,.mcard .kick{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px;display:flex;gap:6px;flex-wrap:wrap}
+.ms-head h2{font:400 24px/1.2 var(--serif);margin:0 0 6px}
+.ms-head .lede{color:var(--ink-2);max-width:90ch}
+.ms-proposed{display:inline-block;margin:8px 0 0;padding:4px 10px;border:1px dashed var(--stop-line);background:var(--stop-50);color:var(--stop);border-radius:6px;font-weight:600;font-size:13px}
+.ms-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0}
+.ms-facts div{display:flex;gap:6px;align-items:baseline}
+.ms-facts dt{font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.ms-facts dd{margin:0;color:var(--ink)}
+.ms-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.ms-steps button{width:100%;height:100%;text-align:left;border:1px solid var(--rule);background:var(--well);border-radius:var(--r);padding:8px 10px 9px 38px;position:relative;font:inherit;color:inherit;cursor:pointer;display:block}
+.ms-steps button:hover{border-color:var(--blue)}
+.ms-steps i{position:absolute;left:9px;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--sans);font-style:normal}
+.ms-steps b{display:block;font-weight:600}
+.ms-steps span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--ink-2)}
+.ms-steps li.is-cur button{border-color:var(--blue);background:var(--blue-50);box-shadow:0 0 0 1px var(--blue)}
+.ms-steps li.is-cur span{-webkit-line-clamp:unset}
+.ms-steps .m-today i{background:var(--blue);color:#fff}
+.ms-steps .m-later i{background:var(--paper);color:var(--ink-faint);border:1.5px dashed var(--ink-faint)}
+.ms-steps .m-build i{background:var(--paper);color:var(--stop);border:1.5px dashed var(--stop)}
+.ms-steps .m-later button{border-style:dashed}
+.ms-steps .m-build button{border-style:dashed;border-color:var(--stop-line)}
+.ms-gap{display:block;font-style:normal;font-size:12.5px;color:var(--stop);margin-top:4px}
+.ms-also,.ms-gaps{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin:10px 0 0;font-size:13.5px}
+.ms-also>span,.ms-gaps>span{font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.ms-also a{border:1px dotted var(--ink-soft);border-radius:999px;padding:2px 9px;text-decoration:none;color:var(--ink-2)}
+.ms-gaps ul{margin:0;padding-left:18px;color:var(--stop)}
+.ms-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ms-count{color:var(--ink-soft);font-size:13px;margin-right:auto}
+
+/* the grid */
+.mstage{padding:14px 16px 24px}
+.mgrid-wrap{position:relative;overflow:auto;max-height:calc(100vh - var(--barh) - 16px);background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-lg)}
+.mgrid{display:grid;position:relative;min-width:min-content}
+.mcorner,.mcolh,.mrowh{background:var(--well);font:600 12px/1.25 var(--sans);color:var(--ink-2)}
+.mcorner{position:sticky;top:0;left:0;z-index:6;display:flex;flex-direction:column;justify-content:space-between;padding:8px 10px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.mcorner span:last-child{text-align:right}
+.mcolh{position:sticky;top:0;z-index:5;padding:10px 10px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
+.mrowh{position:sticky;left:0;z-index:4;padding:10px;border-top:1px solid var(--rule);border-right:1px solid var(--rule);font-size:13px}
+.mcell{padding:8px;border-top:1px solid var(--rule);border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:7px;min-height:58px;position:relative;z-index:1}
+.mcell.is-empty{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(22,26,51,.018) 7px 8px)}
+.mcolg{position:sticky;top:0;z-index:5;background:var(--well-2);padding:6px 10px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);font:600 10.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.has-groups .mcolh{top:26px}
+.mcolh small{display:block;font:500 9.5px/1.2 var(--mono);letter-spacing:.1em;color:var(--ink-faint);margin-top:2px}
+.mcolh.st-candidate,.mrowh.st-candidate{border-bottom-style:dashed;color:var(--ink-soft)}
+.mcolh.st-out,.mrowh.st-out{color:var(--ink-faint);text-decoration:line-through}
+.mrowg{position:relative;background:var(--well-2);border-top:1px solid var(--rule-2);padding:5px 10px;font:600 10.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.mrowg span{position:sticky;left:10px}
+.mwires{position:absolute;left:0;top:0;pointer-events:none;z-index:2;overflow:visible}
+
+/* boxes */
+.mnode{position:relative;display:block;text-align:left;background:var(--paper);border:1px solid var(--ink);border-radius:6px;padding:7px 9px 8px;cursor:pointer;transition:opacity .2s,box-shadow .2s;z-index:3}
+.mnode:hover{box-shadow:0 0 0 2px var(--blue-200)}
+.mnode:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mn-top{display:flex;gap:6px;align-items:flex-start}
+.mn-name{font-weight:600;font-size:13.5px;line-height:1.25;flex:1}
+.mn-sub{display:block;font:400 11px/1.3 var(--mono);color:var(--ink-soft);margin-top:3px}
+.mn-lim{font:700 10px/1 var(--mono);color:var(--warn);background:var(--warn-50);border:1px solid var(--warn-line);border-radius:3px;padding:2px 4px}
+.mn-badges{display:flex;gap:3px;flex-wrap:wrap}
+.mn-kids{display:flex;flex-direction:column;gap:5px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--rule-2)}
+.mkid{padding:5px 7px 6px}
+.mkid .mn-name{font-size:12.5px}
+.mswatch{display:inline-block;width:20px;height:13px;border-radius:3px;border:1px solid var(--ink);background:var(--paper)}
+.k-agent{background:var(--teal-50);border-color:var(--teal)}
+.k-person{background:var(--blue-50);border-color:var(--blue)}
+.k-code,.k-store{background:var(--slate-50);border-color:var(--slate)}
+.k-ext{background:rgba(22,26,51,.03);border-color:var(--ink-soft)}
+.k-candidate{border-style:dashed;border-color:var(--ink-soft)}
+.k-gap{background:var(--stop-50);border:1.4px dashed var(--stop)}
+.k-later{background:#F7F8FA;border:1.2px dashed var(--ink-faint)}
+.k-good{background:var(--good-50);border-color:var(--good)}
+.s-later{border-style:dashed;border-color:var(--ink-faint)}
+.s-later .mn-name{color:var(--ink-2)}
+.s-build{border:1.4px dashed var(--stop)}
+.s-option{border-style:dotted}
+.s-not-needed{opacity:.6}
+.s-not-needed .mn-name{text-decoration:line-through;text-decoration-color:var(--ink-faint)}
+.s-candidate{border-style:dashed;border-color:var(--ink-soft)}
+.mnode.is-focus{box-shadow:0 0 0 2.5px var(--blue);z-index:4}
+.mnode.is-step{box-shadow:0 0 0 2.5px var(--blue),0 6px 18px -8px rgba(0,0,143,.45)}
+.mnode.is-dim,.mnode.is-nomatch,.mkid.is-dim{opacity:.26}
+.mnode.is-dim:hover{opacity:.7}
+.mnode.is-around{padding:4px 8px 5px;border-style:dotted}
+.mnode.is-around .mn-name{font-size:12.5px;font-weight:500}
+.mnode.has-gap{box-shadow:0 0 0 2px var(--stop)}
+.mgapflag{font:700 9.5px/1 var(--mono);letter-spacing:.08em;color:#fff;background:var(--stop);border-radius:3px;padding:3px 5px;align-self:center}
+.mn-badges .mverdict{margin-left:0}
+.mstep{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:999px;font:700 11px/1 var(--sans);font-style:normal}
+.mstep.m-today{background:var(--blue);color:#fff}
+.mstep.m-later{background:var(--paper);color:var(--ink-faint);border:1.5px dashed var(--ink-faint)}
+.mstep.m-build{background:var(--paper);color:var(--stop);border:1.5px dashed var(--stop)}
+.mstep.is-cur{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--blue)}
+
+/* wires */
+.mw{fill:none;stroke-width:2;stroke-linecap:round}
+.mw.is-path{stroke-width:2.6}
+.mw.is-off{opacity:.22}
+.y-dashed.mw{stroke-dasharray:7 5}
+.y-dotted.mw{stroke-dasharray:2 4}
+path.t-muted{stroke:var(--ink-soft)} polygon.t-muted{fill:var(--ink-soft)}
+path.t-accent{stroke:var(--blue)} polygon.t-accent{fill:var(--blue)}
+path.t-link{stroke:#345C98} polygon.t-link{fill:#345C98}
+path.t-agent{stroke:var(--teal)} polygon.t-agent{fill:var(--teal)}
+path.t-stop{stroke:var(--stop)} polygon.t-stop{fill:var(--stop)}
+path.t-later{stroke:var(--ink-faint)} polygon.t-later{fill:var(--ink-faint)}
+path.t-good{stroke:var(--good)} polygon.t-good{fill:var(--good)}
+.mwl rect{fill:var(--paper);stroke:var(--rule)}
+.mwl text{font:600 10.5px/1 var(--mono);letter-spacing:.04em;fill:var(--ink-2)}
+.mwl.t-accent text{fill:var(--blue)} .mwl.t-agent text{fill:var(--teal-deep)} .mwl.t-stop text{fill:var(--stop)}
+
+/* the card */
+.mcard{position:fixed;z-index:25;right:16px;top:calc(var(--barh) + 12px);width:min(400px,calc(100vw - 32px));max-height:calc(100vh - var(--barh) - 28px);overflow:auto;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px 18px 16px}
+.mcard h3{font:400 24px/1.2 var(--serif);margin:0 0 4px}
+.mcard h4{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:18px 0 8px}
+.mcard h4 small{text-transform:none;letter-spacing:0;font-family:var(--sans);font-weight:400}
+.mclose{position:absolute;right:12px;top:12px;width:30px;height:30px;justify-content:center;font-size:18px}
+.mc-sub{font:400 12.5px/1.4 var(--mono);color:var(--ink-soft);margin:0 0 8px}
+.mc-in{margin:0 0 8px;font-size:13.5px;color:var(--ink-soft)}
+.mc-note{font-size:15px;margin:8px 0}
+.mc-body{color:var(--ink-2);font-size:14.5px}
+.mc-at{margin:12px 0 0;display:grid;gap:6px}
+.mc-at div{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:baseline}
+.mc-at dt{font:600 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.mc-at dd{margin:0;display:flex;flex-wrap:wrap;gap:4px}
+.mc-lim{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.mc-lim li{background:var(--warn-50);border:1px solid var(--warn-line);color:var(--warn);border-radius:5px;padding:5px 8px;font-size:13.5px}
+.mc-rel{margin-bottom:10px}
+.mc-rel label{display:flex;gap:8px;align-items:center;font-weight:600;font-size:13.5px;cursor:pointer}
+.mc-rel ul{margin:4px 0 0 26px;padding:0;list-style:none;font-size:14px}
+.mc-rl{font:500 11px/1 var(--mono);color:var(--ink-soft)}
+.mc-rn{font-size:13px;color:var(--ink-soft)}
+.mc-src{padding-left:18px;font-size:13.5px}
+.mc-links{display:flex;flex-wrap:wrap;gap:6px}
+.mpill{border-radius:3px;padding:3px 6px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink-2);font:600 10px/1 var(--mono);letter-spacing:.08em}
+.mpill.k-agent{color:var(--teal-deep)} .mpill.k-person{color:var(--blue)} .mpill.s-build,.mpill.k-gap{color:var(--stop);border-color:var(--stop-line)} .mpill.s-later{color:var(--ink-soft);border-style:dashed}
+.mverdict{display:inline-block;margin-left:6px;border-radius:3px;padding:2px 6px;font:700 10px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule)}
+.v-chosen{background:var(--blue);color:#fff;border-color:var(--blue)}
+.v-option{background:var(--teal-50);color:var(--teal-deep);border-color:var(--teal-200)}
+.v-later{background:var(--warn-50);color:var(--warn);border-color:var(--warn-line)}
+.v-people{background:var(--slate-50);color:var(--slate)}
+.v-not-needed,.v-to-build,.v-dropped{background:var(--stop-50);color:var(--stop);border-color:var(--stop-line)}
+.v-today,.v-kept{background:var(--good-50);color:var(--good);border-color:var(--good-line)}
+.mline{display:inline-block;width:20px;height:0;border-top:2.5px solid var(--ink-soft);vertical-align:middle;margin-right:2px}
+.mline.y-dashed{border-top-style:dashed} .mline.y-dotted{border-top-style:dotted}
+.mline.t-accent{border-top-color:var(--blue)} .mline.t-link{border-top-color:#345C98} .mline.t-agent{border-top-color:var(--teal)}
+.mline.t-stop{border-top-color:var(--stop)} .mline.t-later{border-top-color:var(--ink-faint)} .mline.t-good{border-top-color:var(--good)}
+
+/* pages: paths, comparisons, coverage, links */
+.mpage{max-width:1240px}
+.mpage h2{font:400 26px/1.2 var(--serif);margin:6px 0 8px}
+.mpage .lede{color:var(--ink-2);max-width:80ch;margin-bottom:14px}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:22px}
+.mpcard{display:block;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-lg);padding:16px;text-decoration:none;color:inherit}
+.mpcard:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+.mpcard h3{font:600 17px/1.25 var(--sans);margin:0 0 6px;color:var(--ink)}
+.mpcard .lede{font-size:14px;margin:0 0 10px}
+.mp-steps{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.mp-count{margin:0;color:var(--ink-soft);font-size:13px}
+.mtable-wrap{overflow:auto;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-lg);max-height:calc(100vh - 160px)}
+.mcmp,.mcov,.mlinks{border-collapse:separate;border-spacing:0;font-size:14px;width:100%}
+.mcmp th,.mcmp td,.mcov th,.mcov td,.mlinks th,.mlinks td{border-bottom:1px solid var(--rule);padding:9px 12px;text-align:left;vertical-align:top}
+.mcmp thead th,.mcov thead th,.mlinks thead th{position:sticky;top:0;background:var(--well);z-index:2;font-weight:600}
+.mcmp tbody th,.mcov tbody th,.mlinks tbody th{position:sticky;left:0;background:var(--paper);z-index:1;font-weight:600;min-width:180px}
+.mcmp th small,.mcov th small{display:block;font-weight:400;color:var(--ink-soft);font-size:12.5px}
+.mcmp th a{text-decoration:none;color:var(--ink)}
+.mcmp thead th .mverdict{display:table;margin:6px 0 0}
+.mcmp .is-chosen{background:var(--blue-50)}
+.mcmp thead th.is-chosen{background:var(--blue-100)}
+.c-y{color:var(--good)} .c-p{color:var(--warn)} .c-n{color:var(--stop)} .c-na,.c-none{color:var(--ink-faint)}
+.c-y span:first-child,.c-p span:first-child,.c-n span:first-child{font-size:15px}
+.c-t{color:var(--ink-2);font-size:13px}
+.c-text{color:var(--ink)}
+.mnote{margin:14px 0;color:var(--ink-2);max-width:80ch}
+.mcov{width:auto}
+.mcov thead th{vertical-align:bottom;text-align:center;padding:8px 6px}
+.mcov thead th span,.mlinks thead th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:inline-block;max-height:180px;overflow:hidden;text-overflow:ellipsis}
+.mcov td{text-align:center;padding:6px;min-width:34px}
+.mcov td.on{color:var(--blue);background:var(--blue-50)}
+.mcov .is-gap{background:var(--stop-50);color:var(--stop)}
+.mcov tfoot td,.mcov tfoot th{font-weight:700;font-size:12.5px;background:var(--well);position:sticky;bottom:0}
+.mcov-g th{background:var(--well)!important;font:600 10.5px/1 var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.mcov tbody th a{text-decoration:none;color:var(--ink);border-left:4px solid var(--ink);padding-left:8px;display:block}
+.mcov tbody th a.k-agent{border-left-color:var(--teal)} .mcov tbody th a.k-person{border-left-color:var(--blue)} .mcov tbody th a.k-code{border-left-color:var(--slate)}
+.mcov tbody th a.s-later{border-left-style:dashed;color:var(--ink-2)} .mcov tbody th a.s-build{border-left-color:var(--stop);border-left-style:dashed}
+.mlinks td{text-align:center;padding:5px;min-width:30px;border-left:1px solid var(--rule)}
+.mlinks td a{display:flex;flex-direction:column;gap:3px;align-items:center;text-decoration:none;padding:4px 0}
+.mlinks td .mline{width:16px;margin:0}
+.mlinks td.self{background:var(--well)}
+.mlinks tbody tr:hover th,.mlinks tbody tr:hover td{background:var(--blue-50)}
+.mempty{padding:24px;color:var(--ink-2)}
+
+/* legend */
+.mlegend{padding:14px 16px 28px;display:grid;gap:8px;font-size:13px;color:var(--ink-2)}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.mleg span{display:inline-flex;gap:6px;align-items:center}
+.mleg-h{font:600 10.5px/1 var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);min-width:78px}
+.mswatch.s-later{border-style:dashed;border-color:var(--ink-faint)} .mswatch.s-build{border:1.4px dashed var(--stop)} .mswatch.s-option{border-style:dotted}
+.mswatch.s-not-needed{opacity:.5} .mswatch.s-candidate{border-style:dashed}
+.mabout{max-width:90ch;color:var(--ink-soft)}
+.mabout p{margin:0 0 6px}
+
+/* phones */
+@media (max-width:760px){
+  :root{--rowh:104px;--colw:150px}
+  .mhead{padding:16px}
+  .mguide{display:none}
+  .mbar{flex-wrap:wrap;height:auto;padding:6px 10px;gap:8px}
+  .mtabs{order:3;width:100%;height:40px}
+  .msearch{flex:1 1 160px}
+  .mstage{padding:10px 8px 20px}
+  .mgrid-wrap{max-height:none}
+  .mcard{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:62vh}
+  .ms-steps{grid-template-columns:1fr}
+  .mfg>span{min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){.mnode{transition:none}}
+@media print{
+  html{background:#fff}
+  .mbar,.mctl,.mhist,.msearch,.mclose,.mguide,.ms-nav{display:none!important}
+  .mgrid-wrap,.mtable-wrap{overflow:visible;max-height:none;border:0}
+  .mcard{position:static;box-shadow:none;width:auto;max-height:none;margin:12px 16px}
+  .mcolh,.mrowh,.mcorner{position:static}
+}
+
+</style>
+</head>
+<body>
+<header class="mhead">
+  <div class="mhead-in">
+    <p class="eyebrow" id="m-eyebrow"></p>
+    <h1 id="m-title"></h1>
+    <div class="lede" id="m-lede"></div>
+  </div>
+  <a class="mguide" id="m-guide" hidden>Open the guide</a>
+</header>
+<nav class="mbar" aria-label="Views">
+  <div class="mhist">
+    <button type="button" id="m-back" aria-label="Back">&#8249;</button>
+    <button type="button" id="m-fwd" aria-label="Forward">&#8250;</button>
+  </div>
+  <div class="mtabs" role="tablist" id="m-tabs"></div>
+  <div class="msearch">
+    <input type="search" id="m-q" placeholder="Search boxes, paths, comparisons" aria-label="Search" list="m-sugg" autocomplete="off">
+    <datalist id="m-sugg"></datalist>
+  </div>
+</nav>
+<div class="mctl" id="m-ctl"></div>
+<section class="mstrip" id="m-strip" hidden></section>
+<main class="mstage" id="m-stage">
+  <noscript><p class="mnoscript">This map needs JavaScript. The data is in the page source (script#map-data).</p></noscript>
+</main>
+<aside class="mcard" id="m-card" hidden aria-live="polite"></aside>
+<footer class="mlegend" id="m-legend"></footer>
+<script type="application/json" id="map-data">{"meta": {"eyebrow": "Map · Company X · illustrative", "title": "An agentic SDLC on the stack Company X has", "lede": "Platforms across, roles down. Pick a <b>path<\/b> to follow one ticket through a phase, select a box to see what it runs on and what it calls, or lay the map out by <b>phase<\/b> or <b>team<\/b> instead.", "about": "Read a path with three marks: a <b>blue number<\/b> runs today, a <b>grey dashed<\/b> number comes later (the path works without it), a <b>red dashed<\/b> number must be built before production. A box with a red ring and GAP runs, with a gap to close. Dotted boxes sit around the path.", "guide": "../studio-tour.html"}, "dimensions": [{"id": "platform", "label": "Platform", "values": [{"id": "jira", "label": "Jira", "group": "Work tracking", "note": "", "status": ""}, {"id": "github", "label": "GitHub (GHES)", "group": "Code", "note": "Company X's GitHub Enterprise Server; GitHub-hosted runners are not available on GHES.", "status": ""}, {"id": "openshift", "label": "OpenShift", "group": "Run", "note": "", "status": ""}, {"id": "temporal", "label": "Temporal", "group": "Run", "status": "candidate", "note": "Self-hosted on OpenShift, or Temporal Cloud in Frankfurt."}, {"id": "aws", "label": "AWS Bedrock", "group": "Models", "note": "eu-central-1, eu.* inference profiles.", "status": ""}, {"id": "observability", "label": "Observability", "group": "Run", "note": "", "status": ""}]}, {"id": "role", "label": "Role", "values": [{"id": "start", "label": "What starts it", "group": "The run", "note": "", "status": ""}, {"id": "loop", "label": "What owns the loop", "group": "The run", "note": "", "status": ""}, {"id": "agent", "label": "The agent step", "group": "The run", "note": "", "status": ""}, {"id": "runner", "label": "Where it runs", "group": "The run", "note": "", "status": ""}, {"id": "model", "label": "Model route", "group": "The run", "note": "", "status": ""}, {"id": "write", "label": "Who writes", "group": "Controls", "note": "", "status": ""}, {"id": "identity", "label": "Identity", "group": "Controls", "note": "", "status": ""}, {"id": "trace", "label": "Tracing", "group": "Controls", "note": "", "status": ""}, {"id": "decide", "label": "Who decides", "group": "People", "note": "", "status": ""}]}, {"id": "phase", "label": "SDLC phase", "values": [{"id": "intake", "label": "Intake", "note": "", "group": "", "status": ""}, {"id": "design", "label": "Design", "note": "", "group": "", "status": ""}, {"id": "code", "label": "Code", "note": "", "group": "", "status": ""}, {"id": "review", "label": "Review", "note": "", "group": "", "status": ""}, {"id": "test", "label": "Test", "note": "", "group": "", "status": ""}, {"id": "release", "label": "Release", "note": "", "group": "", "status": ""}, {"id": "operate", "label": "Operate", "note": "", "group": "", "status": ""}]}, {"id": "team", "label": "Owning team", "values": [{"id": "product", "label": "Product team", "note": "", "group": "", "status": ""}, {"id": "platform-team", "label": "Platform team", "note": "", "group": "", "status": ""}, {"id": "security", "label": "Security", "note": "", "group": "", "status": ""}, {"id": "vendor", "label": "Vendor", "note": "", "group": "", "status": ""}]}], "layout": {"x": "platform", "y": "role"}, "kinds": {"platform": "Platform or service", "agent": "Agent (runs a model loop)", "person": "Person, decision", "code": "Plain code, rules, CI", "store": "Store, data", "ext": "Outside, third party", "candidate": "Candidate", "gap": "To build", "later": "Later", "good": "Proven, kept", "route": "Model route"}, "statuses": {"today": "Runs today", "later": "Comes later", "build": "To build before production", "option": "Option, not chosen", "not-needed": "Not needed", "candidate": "Candidate, not assessed"}, "marks": {"today": "Runs today", "later": "Later: the path works without it", "build": "To build before production"}, "nodes": [{"id": "jira-status", "name": "Status change", "sub": "In progress, In review", "kind": "code", "at": {"platform": ["jira"], "role": ["start"], "phase": ["intake", "code", "review"], "team": ["product"]}, "note": "Statuses are the flow state the team already uses.", "status": "today", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "jira-ticket", "name": "The ticket", "sub": "CLM-2481", "kind": "store", "at": {"platform": ["jira"], "role": ["start"], "phase": ["intake"], "team": ["product"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "product-owner", "name": "Product owner", "sub": "accepts the scope", "kind": "person", "at": {"platform": ["jira"], "role": ["decide"], "phase": ["intake", "design"], "team": ["product"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "gh-issue", "name": "Issue or label", "sub": "@mention, label", "kind": "code", "at": {"platform": ["github"], "role": ["start"], "phase": ["intake", "code"], "team": ["product"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "actions", "name": "GitHub Actions", "sub": "workflow per phase", "kind": "code", "at": {"platform": ["github"], "role": ["loop"], "phase": ["code", "test", "release"], "team": ["platform-team"]}, "limits": ["no human wait inside a run", "job max 6 h on self-hosted"], "note": "Runs a job; does not wait days for a person.", "status": "today", "body": "", "tags": [], "sources": [], "links": []}, {"id": "gh-aw", "name": "gh-aw", "sub": "agentic workflows", "kind": "code", "status": "option", "at": {"platform": ["github"], "role": ["loop"], "phase": ["code", "review"], "team": ["vendor"]}, "limits": ["one agent job per run", "no self-dispatch"], "note": "", "body": "", "tags": [], "sources": [], "links": []}, {"id": "copilot-agent", "name": "Copilot coding agent", "sub": "assigned an issue", "kind": "agent", "status": "option", "at": {"platform": ["github"], "role": ["agent"], "phase": ["code"], "team": ["vendor"]}, "note": "Lands in GitHub's own loop, not Company X's.", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "pr", "name": "Draft pull request", "sub": "the hand-off to people", "kind": "store", "at": {"platform": ["github"], "role": ["write"], "phase": ["code", "review"], "team": ["product"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "reviewer", "name": "Code owner", "sub": "reviews and merges", "kind": "person", "at": {"platform": ["github"], "role": ["decide"], "phase": ["review", "release"], "team": ["product"]}, "note": "Approves under their own login.", "status": "today", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "writer-app", "name": "Writer App", "sub": "separate GitHub App", "kind": "code", "status": "build", "at": {"platform": ["github"], "role": ["write"], "phase": ["code", "review"], "team": ["platform-team"]}, "note": "The agent only reads; a separate job writes with this App's token.", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "required-checks", "name": "Required checks", "sub": "branch protection", "kind": "code", "at": {"platform": ["github"], "role": ["decide"], "phase": ["test", "release"], "team": ["platform-team"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "gateway", "name": "Flow gateway", "sub": "webhook → signal-with-start", "kind": "code", "status": "build", "at": {"platform": ["openshift"], "role": ["start"], "phase": ["intake", "code", "review"], "team": ["platform-team"]}, "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "temporal-wf", "name": "Ticket workflow", "sub": "one per ticket", "kind": "code", "status": "later", "at": {"platform": ["temporal"], "role": ["loop"], "phase": ["intake", "design", "code", "review", "test", "release"], "team": ["platform-team"]}, "note": "Waits days for a person; retries; a child workflow per phase.", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "temporal-worker", "name": "Temporal worker", "sub": "runs activities", "kind": "code", "status": "later", "in": "temporal-wf", "at": {"platform": ["temporal"], "role": ["loop"], "phase": ["intake", "design", "code", "review", "test", "release"], "team": ["platform-team"]}, "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "claude-code", "name": "Claude Code", "sub": "headless, one step", "kind": "agent", "at": {"platform": ["openshift"], "role": ["agent"], "phase": ["design", "code", "review", "test"], "team": ["platform-team"]}, "limits": ["the model decides sub-agents", "agent teams do not run headless"], "note": "One bounded step: fresh pod, fresh context, max turns.", "status": "today", "body": "", "tags": [], "sources": [], "links": []}, {"id": "skills", "name": "Phase skill", "sub": "one per phase", "kind": "store", "in": "claude-code", "at": {"platform": ["openshift"], "role": ["agent"], "phase": ["design", "code", "review", "test"], "team": ["product"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "arc", "name": "ARC runner", "sub": "ephemeral pod", "kind": "platform", "at": {"platform": ["openshift"], "role": ["runner"], "phase": ["code", "test", "release"], "team": ["platform-team"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "kata", "name": "Kata sandbox", "sub": "own VM per pod", "kind": "platform", "in": "arc", "at": {"platform": ["openshift"], "role": ["runner"], "team": ["platform-team"], "phase": ["code", "test", "release"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "egress", "name": "Egress proxy", "sub": "allow-list", "kind": "code", "status": "build", "at": {"platform": ["openshift"], "role": ["runner"], "phase": ["code", "test"], "team": ["security"]}, "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "bedrock", "name": "Bedrock eu.*", "sub": "eu-central-1", "kind": "route", "at": {"platform": ["aws"], "role": ["model"], "phase": ["design", "code", "review", "test"], "team": ["vendor"]}, "limits": ["quota per account and region"], "status": "today", "note": "", "body": "", "tags": [], "sources": [], "links": []}, {"id": "claude-model", "name": "Claude Sonnet / Opus", "sub": "by phase", "kind": "agent", "in": "bedrock", "at": {"platform": ["aws"], "role": ["model"], "phase": ["design", "code", "review", "test"], "team": ["vendor"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "irsa", "name": "Pod IAM role", "sub": "IRSA / Roles Anywhere", "kind": "code", "at": {"platform": ["aws"], "role": ["identity"], "phase": ["code", "review", "test"], "team": ["security"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "spire", "name": "SPIRE", "sub": "workload identity", "kind": "code", "status": "later", "at": {"platform": ["openshift"], "role": ["identity"], "team": ["security"]}, "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "otel", "name": "OTel Collector", "sub": "TRACEPARENT injected", "kind": "code", "status": "build", "at": {"platform": ["observability"], "role": ["trace"], "phase": ["code", "review", "test"], "team": ["platform-team"]}, "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "langfuse", "name": "Langfuse", "sub": "self-hosted", "kind": "platform", "status": "later", "at": {"platform": ["observability"], "role": ["trace"], "team": ["platform-team"]}, "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "langgraph", "name": "LangGraph", "sub": "graph runtime", "kind": "code", "status": "not-needed", "at": {"platform": ["openshift"], "role": ["loop"], "team": ["vendor"]}, "note": "Queue, cron and resume sit behind the Enterprise Agent Server licence.", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "release-manager", "name": "Release manager", "sub": "promotes to prod", "kind": "person", "at": {"platform": ["github"], "role": ["decide"], "phase": ["release"], "team": ["product"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "gitops", "name": "GitOps sync", "sub": "Argo CD", "kind": "code", "at": {"platform": ["openshift"], "role": ["write"], "phase": ["release"], "team": ["platform-team"]}, "status": "today", "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}, {"id": "alerts", "name": "Alert to ticket", "sub": "read-only agent", "kind": "agent", "status": "later", "at": {"platform": ["observability"], "role": ["start"], "phase": ["operate"], "team": ["platform-team"]}, "note": "", "body": "", "limits": [], "tags": [], "sources": [], "links": []}], "relation_types": {"triggers": {"label": "triggers", "style": "solid", "tone": "accent", "draw": true, "chain": false, "note": ""}, "starts": {"label": "starts", "style": "solid", "tone": "accent", "draw": true, "chain": false, "note": ""}, "runs-on": {"label": "runs on", "style": "solid", "tone": "muted", "draw": true, "chain": true, "note": ""}, "calls-model": {"label": "calls model via", "style": "solid", "tone": "agent", "draw": true, "chain": true, "note": ""}, "writes": {"label": "writes", "style": "solid", "tone": "link", "draw": true, "chain": false, "note": ""}, "reads": {"label": "reads", "style": "dashed", "tone": "muted", "draw": false, "chain": false, "note": ""}, "traces": {"label": "traces to", "style": "dotted", "tone": "muted", "draw": true, "chain": false, "note": ""}, "approves": {"label": "approves", "style": "solid", "tone": "accent", "draw": true, "chain": false, "note": ""}, "identity": {"label": "gets identity from", "style": "dashed", "tone": "muted", "draw": true, "chain": true, "note": ""}}, "relations": [{"from": "jira-status", "to": "actions", "type": "triggers", "label": "via Jira automation", "note": ""}, {"from": "jira-status", "to": "gateway", "type": "triggers", "label": "webhook", "note": ""}, {"from": "gh-issue", "to": "actions", "type": "triggers", "label": "", "note": ""}, {"from": "gh-issue", "to": "copilot-agent", "type": "starts", "label": "assign", "note": ""}, {"from": "gateway", "to": "temporal-wf", "type": "starts", "label": "signal-with-start", "note": ""}, {"from": "temporal-wf", "to": "claude-code", "type": "starts", "label": "activity", "note": ""}, {"from": "actions", "to": "claude-code", "type": "starts", "label": "step", "note": ""}, {"from": "gh-aw", "to": "actions", "type": "runs-on", "label": "", "note": ""}, {"from": "claude-code", "to": "arc", "type": "runs-on", "label": "", "note": ""}, {"from": "temporal-worker", "to": "arc", "type": "runs-on", "label": "", "note": ""}, {"from": "arc", "to": "egress", "type": "runs-on", "label": "all traffic out", "note": ""}, {"from": "claude-code", "to": "bedrock", "type": "calls-model", "label": "", "note": ""}, {"from": "bedrock", "to": "claude-model", "type": "calls-model", "label": "", "note": ""}, {"from": "arc", "to": "irsa", "type": "identity", "label": "", "note": ""}, {"from": "arc", "to": "spire", "type": "identity", "label": "", "note": ""}, {"from": "claude-code", "to": "jira-ticket", "type": "reads", "label": "", "note": ""}, {"from": "claude-code", "to": "writer-app", "type": "writes", "label": "typed result", "note": ""}, {"from": "writer-app", "to": "pr", "type": "writes", "label": "branch + draft PR", "note": ""}, {"from": "copilot-agent", "to": "pr", "type": "writes", "label": "", "note": ""}, {"from": "pr", "to": "reviewer", "type": "approves", "label": "review", "note": ""}, {"from": "required-checks", "to": "pr", "type": "approves", "label": "", "note": ""}, {"from": "reviewer", "to": "release-manager", "type": "approves", "label": "merged", "note": ""}, {"from": "release-manager", "to": "gitops", "type": "approves", "label": "promotion PR", "note": ""}, {"from": "claude-code", "to": "otel", "type": "traces", "label": "", "note": ""}, {"from": "otel", "to": "langfuse", "type": "traces", "label": "", "note": ""}, {"from": "alerts", "to": "jira-ticket", "type": "writes", "label": "opens a ticket", "note": ""}, {"from": "product-owner", "to": "jira-ticket", "type": "approves", "label": "accepts scope", "note": ""}, {"from": "langgraph", "to": "claude-code", "type": "starts", "label": "", "note": ""}], "paths": [{"id": "code", "title": "Code: a ticket becomes a draft pull request", "lede": "The status moves; one bounded agent step writes a branch; a separate writer opens the draft PR; a code owner decides.", "group": "Phases", "status": "today", "facts": [{"label": "Trigger", "text": "Jira status <em>In progress<\/em>"}, {"label": "Skill", "text": "code.skill"}, {"label": "Model", "text": "Sonnet on Bedrock eu.*"}, {"label": "Who decides", "text": "the code owner"}], "sheet": "map", "steps": [{"node": "jira-status", "text": "The ticket moves to In progress.", "mark": "today", "label": "", "id": "1", "from": null, "gap": ""}, {"node": "gateway", "text": "A small gateway turns the webhook into a signal-with-start.", "mark": "build", "label": "", "id": "2", "from": null, "gap": ""}, {"node": "temporal-wf", "text": "One durable workflow per ticket: waits, retries, a child per phase.", "mark": "later", "label": "", "id": "3", "from": null, "gap": ""}, {"node": "actions", "text": "Today a workflow per phase starts the agent step.", "mark": "today", "label": "", "id": "4", "from": null, "gap": "cannot wait days for a person"}, {"node": "claude-code", "text": "Claude Code runs headless, one bounded step, in a fresh pod.", "mark": "today", "label": "", "id": "5", "from": null, "gap": ""}, {"node": "bedrock", "text": "It calls Claude on Bedrock eu.* with the pod's IAM role.", "mark": "today", "label": "", "id": "6", "from": null, "gap": ""}, {"node": "writer-app", "text": "A separate job writes the branch with the Writer App's token.", "mark": "build", "label": "", "id": "7", "from": null, "gap": ""}, {"node": "pr", "text": "The draft PR is the hand-off to people.", "mark": "today", "label": "", "id": "8", "from": null, "gap": ""}, {"node": "reviewer", "text": "A code owner reviews and merges, under their own login.", "mark": "today", "label": "", "id": "9", "from": null, "gap": ""}], "also": ["arc", "egress", "otel"], "gaps": ["The Writer App and its write job", "The flow gateway", "Egress allow-list for the runner pods"]}, {"id": "release", "title": "Release: a merge reaches production", "lede": "Release stays a people decision; the agent proposes nothing here.", "group": "Phases", "status": "today", "facts": [{"label": "Trigger", "text": "merge to main"}, {"label": "Who decides", "text": "the release manager"}], "sheet": "", "steps": [{"node": "reviewer", "text": "The merge is the start.", "mark": "today", "label": "", "id": "1", "from": null, "gap": ""}, {"node": "required-checks", "text": "Required checks gate the promotion.", "mark": "today", "label": "", "id": "2", "from": null, "gap": ""}, {"node": "release-manager", "text": "The release manager opens the promotion PR.", "mark": "today", "label": "", "id": "3", "from": null, "gap": ""}, {"node": "gitops", "text": "Argo CD syncs the environment.", "mark": "today", "label": "", "id": "4", "from": null, "gap": ""}], "also": [], "gaps": []}, {"id": "operate", "title": "Operate: an alert becomes a ticket", "lede": "Nothing runs this end to end today; the first step is a read-only agent.", "group": "Phases", "status": "proposed", "facts": [], "sheet": "", "steps": [{"node": "alerts", "text": "A read-only agent turns an alert into a ticket.", "mark": "later", "label": "", "id": "1", "from": null, "gap": ""}, {"node": "jira-ticket", "text": "The ticket enters the normal flow.", "mark": "today", "label": "", "id": "2", "from": null, "gap": ""}, {"node": "product-owner", "text": "The product owner accepts or drops it.", "mark": "today", "label": "", "id": "3", "from": null, "gap": ""}], "also": [], "gaps": []}], "comparisons": [{"id": "loop-owner", "title": "Who owns the loop", "lede": "One job, several tools: which one can hold a ticket for days, with people in the middle?", "nodes": ["temporal-wf", "actions", "gh-aw", "langgraph"], "criteria": [{"id": "wait", "label": "Waits days for a person", "note": ""}, {"id": "retry", "label": "Retries a failed step, keeps state", "note": ""}, {"id": "multi", "label": "More than one agent step per run", "note": ""}, {"id": "stack", "label": "Runs on Company X's stack today", "note": ""}, {"id": "stops", "label": "Where it stops", "note": ""}], "values": {"actions": {"wait": "n", "retry": "p", "multi": "y", "stack": "y", "stops": "a job is minutes to hours; no human wait inside a run"}, "gh-aw": {"wait": "n", "retry": "n", "multi": "n", "stack": "y", "stops": "one agent job per run; no self-dispatch"}, "temporal-wf": {"wait": "y", "retry": "y", "multi": "y", "stack": "p", "stops": "a service to run: self-hosted on OpenShift or Cloud in Frankfurt"}, "langgraph": {"wait": "p", "retry": "p", "multi": "y", "stack": "p", "stops": "queue, cron and resume need the Enterprise Agent Server licence"}}, "verdicts": {"temporal-wf": "chosen", "actions": "option", "gh-aw": "option", "langgraph": "not needed"}, "note": "Checked against vendor documentation on 2026-10-29; condensed for this example."}, {"id": "who-codes", "title": "Which agent writes the code", "lede": "", "nodes": ["claude-code", "copilot-agent"], "criteria": [{"id": "loop", "label": "Lands in Company X's own loop", "note": ""}, {"id": "eu", "label": "EU model route", "note": ""}, {"id": "headless", "label": "Runs headless in our pod", "note": ""}], "values": {"claude-code": {"loop": "y", "eu": "y", "headless": "y"}, "copilot-agent": {"loop": "n", "eu": "p", "headless": "n"}}, "verdicts": {"claude-code": "chosen", "copilot-agent": "option"}, "note": ""}]}</script>
+<script>
+/* studio-map.js: the explorable, multi-dimension map. Plain JavaScript, no dependencies.
+ * Reads script#map-data (written by scripts/build_map.py). Every view is a URL hash, so
+ * Back, Forward, links from a deck and bookmarks all work:
+ *   #map?x=<dim>&y=<dim>&f=<dim>:<value>,…&n=<node>&h=<node>,…&all=1
+ *   #path/<id>?step=<k>&n=<node>&all=1      #paths
+ *   #compare   #compare/<id>               #coverage?d=<dim>&g=<dim>     #links
+ */
+(function () {
+  var D = document, M = JSON.parse(D.getElementById("map-data").textContent);
+  function $(s, el) { return (el || D).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || D).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function plain(s) { var d = D.createElement("div"); d.innerHTML = s || ""; return d.textContent; }
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  // ---- index ---------------------------------------------------------------------
+  var byId = {}, dims = {}, kids = {}, relsOf = {}, paths = {}, comps = {};
+  M.nodes.forEach(function (n) { byId[n.id] = n; relsOf[n.id] = []; });
+  M.nodes.forEach(function (n) { if (n.in) (kids[n.in] = kids[n.in] || []).push(n.id); });
+  M.dimensions.forEach(function (d) { dims[d.id] = d; d.pos = {}; d.values.forEach(function (v, i) { d.pos[v.id] = i; }); });
+  M.relations.forEach(function (r) { relsOf[r.from].push(r); if (r.to !== r.from) relsOf[r.to].push(r); });
+  M.paths.forEach(function (p) { paths[p.id] = p; });
+  M.comparisons.forEach(function (c) { comps[c.id] = c; });
+  var NONE = "—";
+  function label(dim, v) { if (v === NONE) return "Not placed"; var d = dims[dim]; return d && d.values[d.pos[v]] ? d.values[d.pos[v]].label : v; }
+
+  // ---- route ---------------------------------------------------------------------
+  function parse(hash) {
+    var h = (hash || "").replace(/^#/, ""), i = h.indexOf("?"), q = {};
+    var head = i < 0 ? h : h.slice(0, i), qs = i < 0 ? "" : h.slice(i + 1);
+    qs.split("&").forEach(function (kv) { if (!kv) return; var p = kv.split("="); q[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join("=")); });
+    var parts = head.split("/");
+    return { view: parts[0] || "map", arg: decodeURIComponent(parts.slice(1).join("/")), q: q };
+  }
+  function fmt(r) {
+    var s = "#" + r.view + (r.arg ? "/" + encodeURIComponent(r.arg) : "");
+    var ks = Object.keys(r.q).filter(function (k) { return r.q[k] !== "" && r.q[k] != null; });
+    return ks.length ? s + "?" + ks.map(function (k) { return k + "=" + encodeURIComponent(r.q[k]).replace(/%2C/g, ",").replace(/%3A/g, ":"); }).join("&") : s;
+  }
+  var R = parse(location.hash);
+  function go(r, replace) {
+    var s = fmt(r);
+    if (s !== location.hash) { try { history[replace ? "replaceState" : "pushState"](null, "", s); } catch (e) { location.hash = s; } }
+    R = parse(s); render();
+  }
+  function set(ch, replace) {
+    var r = { view: R.view, arg: R.arg, q: Object.assign({}, R.q) };
+    Object.keys(ch).forEach(function (k) { if (k === "view") r.view = ch.view; else if (k === "arg") r.arg = ch.arg; else r.q[k] = ch[k]; });
+    go(r, replace);
+  }
+  function open(view, arg, q) { go({ view: view, arg: arg || "", q: q || {} }); }
+  window.addEventListener("popstate", function () { R = parse(location.hash); render(); });
+  window.addEventListener("hashchange", function () { var r = parse(location.hash); if (fmt(r) !== fmt(R)) { R = r; render(); } });
+
+  // ---- state helpers ---------------------------------------------------------------
+  function axes() {
+    var x = dims[R.q.x] ? R.q.x : M.layout.x, y = dims[R.q.y] ? R.q.y : M.layout.y;
+    if (x === y) y = M.dimensions.filter(function (d) { return d.id !== x; })[0].id;
+    return { x: x, y: y };
+  }
+  function filters() {
+    var f = {};
+    (R.q.f || "").split(",").forEach(function (kv) { var i = kv.indexOf(":"); if (i < 1) return; var k = kv.slice(0, i), v = kv.slice(i + 1); (f[k] = f[k] || []).push(v); });
+    return f;
+  }
+  function setFilters(f) {
+    var out = [];
+    Object.keys(f).forEach(function (k) { f[k].forEach(function (v) { out.push(k + ":" + v); }); });
+    set({ f: out.join(",") });
+  }
+  function passes(n, f) {
+    return Object.keys(f).every(function (k) {
+      if (k === "status") return f[k].indexOf(n.status) > -1;
+      if (k === "kind") return f[k].indexOf(n.kind) > -1;
+      var have = n.at[k] || [];
+      return f[k].some(function (v) { return have.indexOf(v) > -1; });
+    });
+  }
+  function neighbours(id) {
+    var out = {};
+    relsOf[id].forEach(function (r) { out[r.from === id ? r.to : r.from] = 1; });
+    if (byId[id].in) out[byId[id].in] = 1;
+    (kids[id] || []).forEach(function (k) { out[k] = 1; });
+    delete out[id];
+    return Object.keys(out);
+  }
+  // the run-time chain: relation types marked chain: true, followed downstream up to 3 levels
+  function closure(id) {
+    var out = {}, frontier = [id];
+    for (var d = 0; d < 3; d++) {
+      var next = [];
+      frontier.forEach(function (x) {
+        relsOf[x].forEach(function (r) {
+          if (r.from === x && M.relation_types[r.type].chain && r.to !== id && !out[r.to]) { out[r.to] = r; next.push(r.to); }
+        });
+      });
+      frontier = next;
+    }
+    return out;
+  }
+  function drawTypes() {
+    if (R.q.rt != null) return R.q.rt.split(",").filter(Boolean);
+    return Object.keys(M.relation_types).filter(function (t) { return M.relation_types[t].draw !== false; });
+  }
+
+  // ---- header, tabs, search ----------------------------------------------------------
+  var meta = M.meta || {};
+  $("#m-eyebrow").textContent = meta.eyebrow || "Map · Company X";
+  $("#m-title").textContent = meta.title || "";
+  $("#m-lede").innerHTML = meta.lede || "";
+  if (meta.guide) { var g = $("#m-guide"); g.href = meta.guide; g.hidden = false; }
+  var TABS = [["map", "Map"]];
+  if (M.paths.length) TABS.push(["paths", "Paths"]);
+  if (M.comparisons.length) TABS.push(["compare", "Compare"]);
+  TABS.push(["coverage", "Coverage"]);
+  if (M.relations.length) TABS.push(["links", "Links"]);
+  $("#m-tabs").innerHTML = TABS.map(function (t) { return '<a role="tab" href="#' + t[0] + '" data-tab="' + t[0] + '">' + t[1] + "</a>"; }).join("");
+  $("#m-back").onclick = function () { history.back(); };
+  $("#m-fwd").onclick = function () { history.forward(); };
+  var sugg = [];
+  M.nodes.forEach(function (n) { sugg.push({ t: n.name + (n.sub ? " · " + n.sub : ""), go: function () { open("map", "", Object.assign(keepAxes(), { n: n.id })); }, n: n }); });
+  M.paths.forEach(function (p) { sugg.push({ t: p.title + " · path", go: function () { open("path", p.id); } }); });
+  M.comparisons.forEach(function (c) { sugg.push({ t: c.title + " · comparison", go: function () { open("compare", c.id); } }); });
+  $("#m-sugg").innerHTML = sugg.map(function (s) { return '<option value="' + esc(s.t) + '">'; }).join("");
+  function keepAxes() { var q = {}; if (R.q.x) q.x = R.q.x; if (R.q.y) q.y = R.q.y; if (R.q.f) q.f = R.q.f; return q; }
+  var Q = $("#m-q");
+  function matches(n, s) { s = s.toLowerCase(); return (n.name + " " + n.sub + " " + n.id + " " + n.tags.join(" ") + " " + plain(n.note)).toLowerCase().indexOf(s) > -1; }
+  Q.addEventListener("input", function () {
+    var hit = sugg.filter(function (s) { return s.t === Q.value; })[0];
+    if (hit) { hit.go(); Q.value = ""; Q.blur(); paintSearch(); return; }
+    paintSearch();
+  });
+  Q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { Q.value = ""; paintSearch(); Q.blur(); }
+    if (e.key !== "Enter" || !Q.value.trim()) return;
+    var s = Q.value.trim().toLowerCase();
+    var hit = sugg.filter(function (x) { return x.t.toLowerCase().indexOf(s) === 0; })[0] ||
+              sugg.filter(function (x) { return x.n ? matches(x.n, s) : x.t.toLowerCase().indexOf(s) > -1; })[0];
+    if (hit) { hit.go(); Q.value = ""; Q.blur(); paintSearch(); }
+  });
+  function paintSearch() {
+    var s = Q.value.trim();
+    $$(".mnode, .mkid").forEach(function (el) { el.classList.toggle("is-nomatch", s.length > 1 && !matches(byId[el.getAttribute("data-id")], s)); });
+  }
+
+  // ---- render ----------------------------------------------------------------------
+  var stage = $("#m-stage"), ctl = $("#m-ctl"), strip = $("#m-strip"), card = $("#m-card");
+  function render() {
+    var v = R.view;
+    if (v === "path" && !paths[R.arg]) v = "paths";
+    if (v === "compare" && R.arg && !comps[R.arg]) R.arg = "";
+    var tab = v === "path" ? "paths" : v;
+    $$("#m-tabs [data-tab]").forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-tab") === tab ? "true" : "false"); });
+    D.documentElement.setAttribute("data-view", v);
+    strip.hidden = v !== "path";
+    if (v === "map" || v === "path") renderMap(v === "path" ? paths[R.arg] : null);
+    else { ctl.innerHTML = ""; card.hidden = true; }
+    if (v === "paths") renderPaths();
+    if (v === "compare") renderCompare();
+    if (v === "coverage") renderCoverage();
+    if (v === "links") renderLinks();
+    renderLegend(v);
+    paintSearch();
+    var t = meta.title || "Map";
+    D.title = (v === "path" ? paths[R.arg].title + " · " : R.q.n && byId[R.q.n] ? byId[R.q.n].name + " · " : "") + t;
+  }
+
+  // ---- the map -----------------------------------------------------------------------
+  function renderMap(path) {
+    var ax = axes(), X = dims[ax.x], Y = dims[ax.y], f = filters();
+    var focus = R.q.n && byId[R.q.n] ? R.q.n : null;
+    var hl = (R.q.h || "").split(",").filter(function (x) { return byId[x]; });
+    var hi = null;
+    if (path || focus || hl.length) {
+      hi = {};
+      if (path) { path.steps.forEach(function (s) { hi[s.node] = 1; }); path.also.forEach(function (x) { hi[x] = 1; }); }
+      if (focus) { hi[focus] = 1; neighbours(focus).forEach(function (x) { hi[x] = 1; }); Object.keys(closure(focus)).forEach(function (x) { hi[x] = 1; }); }
+      hl.forEach(function (x) { hi[x] = 1; });
+    }
+    var compact = !!hi && R.q.all !== "1";
+    var filtered = Object.keys(f).length > 0;
+    var shown = M.nodes.filter(function (n) { return passes(n, f) || (hi && hi[n.id]); });
+    var shownIds = {}; shown.forEach(function (n) { shownIds[n.id] = 1; });
+    function xs(n) { return (n.at[X.id] && n.at[X.id].length) ? n.at[X.id] : [NONE]; }
+    function ys(n) { return (n.at[Y.id] && n.at[Y.id].length) ? n.at[Y.id] : [NONE]; }
+    var cells = {}, used = { x: {}, y: {} }, usedHi = { x: {}, y: {} };
+    function nestedIn(n, x, y) {
+      var p = n.in && byId[n.in];
+      return !!p && shownIds[p.id] && xs(p).indexOf(x) > -1 && ys(p).indexOf(y) > -1;
+    }
+    function inPlay(id) { return hi[id] || (kids[id] || []).some(function (k) { return hi[k]; }); }
+    shown.forEach(function (n) {
+      xs(n).forEach(function (x) {
+        ys(n).forEach(function (y) {
+          if (!nestedIn(n, x, y)) { var k = x + "|" + y; (cells[k] = cells[k] || []).push(n); }
+          used.x[x] = used.y[y] = 1;
+          if (hi && hi[n.id]) usedHi.x[x] = usedHi.y[y] = 1;
+        });
+      });
+    });
+    var cols = X.values.map(function (v) { return v.id; }), rows = Y.values.map(function (v) { return v.id; });
+    if (used.x[NONE]) cols.push(NONE);
+    if (used.y[NONE]) rows.push(NONE);
+    if (compact) { cols = cols.filter(function (c) { return usedHi.x[c]; }); rows = rows.filter(function (r) { return usedHi.y[r]; }); }
+    else if (filtered) { cols = cols.filter(function (c) { return used.x[c]; }); rows = rows.filter(function (r) { return used.y[r]; }); }
+    if (path && compact) {
+      var first = {};
+      path.steps.forEach(function (s, i) { xs(byId[s.node]).forEach(function (x) { if (!(x in first)) first[x] = i; }); });
+      cols.sort(function (a, b) { return (a in first ? first[a] : 1e3) - (b in first ? first[b] : 1e3); });
+    }
+    // badges: which steps each node is on
+    var steps = {}, cur = path ? Math.max(0, Math.min(path.steps.length, +R.q.step || 0)) : 0;
+    if (path) path.steps.forEach(function (s, i) { (steps[s.node] = steps[s.node] || []).push({ k: i + 1, mark: s.mark, gap: !!s.gap && s.mark === "today" }); });
+    var cmp = comps[R.q.c] || null;
+    function cls(n) {
+      var c = "k-" + n.kind + " s-" + n.status;
+      if (hi && !hi[n.id]) c += " is-dim";
+      if (focus === n.id) c += " is-focus";
+      if (path && cur && path.steps[cur - 1].node === n.id) c += " is-step";
+      if (steps[n.id]) c += " on-path";
+      if (path && !steps[n.id] && path.also.indexOf(n.id) > -1) c += " is-around";
+      if (steps[n.id] && steps[n.id].some(function (s) { return s.gap; })) c += " has-gap";
+      return c;
+    }
+    function badges(n) {
+      var b = (steps[n.id] || []).map(function (s) { return '<i class="mstep m-' + s.mark + (s.k === cur ? " is-cur" : "") + '">' + s.k + "</i>"; }).join("");
+      if ((steps[n.id] || []).some(function (s) { return s.gap; })) b += '<b class="mgapflag">GAP</b>';
+      if (cmp && cmp.verdicts[n.id]) b += '<span class="mverdict v-' + cmp.verdicts[n.id].replace(/ /g, "-") + '">' + esc(cmp.verdicts[n.id]) + "</span>";
+      return b;
+    }
+    function nodeHtml(n, x, y) {
+      var ks = (kids[n.id] || []).map(function (k) { return byId[k]; }).filter(function (k) { return shownIds[k.id] && nestedIn(k, x, y); });
+      var inner = '<span class="mn-top">' + (badges(n) ? '<span class="mn-badges">' + badges(n) + "</span>" : "") +
+        '<span class="mn-name">' + esc(n.name) + "</span>" + (n.limits.length ? '<span class="mn-lim" title="' + n.limits.length + ' limit(s)">' + n.limits.length + "</span>" : "") + "</span>" +
+        (n.sub ? '<span class="mn-sub">' + esc(n.sub) + "</span>" : "");
+      if (ks.length) inner += '<span class="mn-kids">' + ks.map(function (k) { return nodeHtml(k, x, y).replace('class="mnode ', 'class="mkid mnode '); }).join("") + "</span>";
+      return '<div class="mnode ' + cls(n) + '" role="button" tabindex="0" data-id="' + esc(n.id) + '" aria-pressed="' + (focus === n.id) + '">' + inner + "</div>";
+    }
+    var vx = function (c) { return X.values[X.pos[c]] || { group: "", status: "", note: "" }; };
+    var vy = function (r) { return Y.values[Y.pos[r]] || { group: "", status: "", note: "" }; };
+    var groupsX = cols.some(function (c) { return vx(c).group; });
+    var html = '<div class="mgrid-wrap"><div class="mgrid' + (groupsX ? " has-groups" : "") + '" style="grid-template-columns:var(--rowh) repeat(' + cols.length + ',minmax(var(--colw),1fr))">';
+    html += '<div class="mcorner"' + (groupsX ? ' style="grid-row:span 2"' : "") + "><span>" + esc(Y.label) + " ↓</span><span>" + esc(X.label) + " →</span></div>";
+    if (groupsX) for (var gi = 0; gi < cols.length;) {
+      var gname = vx(cols[gi]).group, span = 1;
+      while (gi + span < cols.length && vx(cols[gi + span]).group === gname) span++;
+      html += '<div class="mcolg" style="grid-column:span ' + span + '">' + esc(gname) + "</div>";
+      gi += span;
+    }
+    cols.forEach(function (c) {
+      var v = vx(c);
+      html += '<div class="mcolh' + (v.status ? " st-" + esc(v.status) : "") + '" title="' + esc(plain(v.note)) + '">' + esc(label(X.id, c)) + (v.status && v.status !== "in-use" ? "<small>" + esc(v.status) + "</small>" : "") + "</div>";
+    });
+    var lastG = null;
+    rows.forEach(function (r) {
+      var v = vy(r);
+      if (v.group && v.group !== lastG) html += '<div class="mrowg" style="grid-column:1/-1"><span>' + esc(v.group) + "</span></div>";
+      lastG = v.group;
+      html += '<div class="mrowh' + (v.status ? " st-" + esc(v.status) : "") + '" title="' + esc(plain(v.note)) + '">' + esc(label(Y.id, r)) + "</div>";
+      cols.forEach(function (c) {
+        var list = (cells[c + "|" + r] || []).filter(function (n) { return !compact || inPlay(n.id); });
+        html += '<div class="mcell' + (list.length ? "" : " is-empty") + '">' + list.map(function (n) { return nodeHtml(n, c, r); }).join("") + "</div>";
+      });
+    });
+    html += '</div><svg class="mwires" aria-hidden="true"></svg></div>';
+    if (!cols.length || !rows.length) html = '<p class="mempty">Nothing matches these filters. <a href="' + fmt({ view: R.view, arg: R.arg, q: { x: R.q.x || "", y: R.q.y || "" } }) + '">Clear them</a>.</p>';
+    stage.innerHTML = html;
+    mapControls(ax, f, !!hi);
+    if (path) renderStrip(path, cur); else strip.innerHTML = "";
+    renderCard(focus);
+    wires(path, cur, focus);
+  }
+
+  function mapControls(ax, f, focused) {
+    var opts = function (sel) { return M.dimensions.map(function (d) { return '<option value="' + esc(d.id) + '"' + (d.id === sel ? " selected" : "") + ">" + esc(d.label) + "</option>"; }).join(""); };
+    var nf = Object.keys(f).reduce(function (a, k) { return a + f[k].length; }, 0);
+    var groups = M.dimensions.map(function (d) { return { id: d.id, label: d.label, values: d.values.map(function (v) { return [v.id, v.label]; }) }; });
+    var st = {}, kd = {};
+    M.nodes.forEach(function (n) { st[n.status] = 1; kd[n.kind] = 1; });
+    groups.push({ id: "status", label: "Status", values: Object.keys(st).map(function (s) { return [s, M.statuses[s] || s]; }) });
+    groups.push({ id: "kind", label: "Kind", values: Object.keys(kd).map(function (k) { return [k, M.kinds[k] || k]; }) });
+    var h = '<label>Columns <select data-axis="x">' + opts(ax.x) + '</select></label><button type="button" class="mbtn" data-swap title="Swap columns and rows">⇄</button>' +
+      '<label>Rows <select data-axis="y">' + opts(ax.y) + "</select></label>";
+    h += '<details class="mfilters"' + (nf ? " open" : "") + "><summary>Filter" + (nf ? " (" + nf + ")" : "") + "</summary><div>";
+    groups.forEach(function (g) {
+      h += '<div class="mfg"><span>' + esc(g.label) + "</span>" + g.values.map(function (v) {
+        var on = (f[g.id] || []).indexOf(v[0]) > -1;
+        return '<button type="button" class="mchip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-f="' + esc(g.id) + ":" + esc(v[0]) + '">' + esc(v[1]) + "</button>";
+      }).join("") + "</div>";
+    });
+    h += (nf ? '<button type="button" class="mbtn" data-fclear>Clear filters</button>' : "") + "</div></details>";
+    if (focused) h += '<label class="mtoggle"><input type="checkbox" data-all' + (R.q.all === "1" ? " checked" : "") + "> Whole map</label>";
+    if (R.q.n || R.q.h) h += '<button type="button" class="mbtn" data-unfocus>Clear the selection</button>';
+    ctl.innerHTML = h;
+  }
+
+  function renderStrip(p, cur) {
+    var i = M.paths.indexOf(p), prev = M.paths[i - 1], next = M.paths[i + 1];
+    var marks = { today: 0, later: 0, build: 0 };
+    p.steps.forEach(function (s) { marks[s.mark]++; });
+    var h = '<div class="ms-head"><p class="kick">Path' + (p.group ? " · " + esc(p.group) : "") + " · " + p.steps.length + " steps</p><h2>" + esc(p.title) + "</h2>" +
+      (p.lede ? '<div class="lede">' + p.lede + "</div>" : "") +
+      (p.status === "proposed" ? '<p class="ms-proposed">Proposed path: nothing runs it end to end today.</p>' : "") + "</div>";
+    if (p.facts.length) h += '<dl class="ms-facts">' + p.facts.map(function (x) { return "<div><dt>" + esc(x.label) + "</dt><dd>" + x.text + "</dd></div>"; }).join("") + "</dl>";
+    h += '<ol class="ms-steps">' + p.steps.map(function (s, k) {
+      var n = byId[s.node];
+      return '<li class="m-' + s.mark + (k + 1 === cur ? " is-cur" : "") + '"><button type="button" data-step="' + (k + 1) + '"><i>' + (k + 1) + "</i><b>" + esc(s.label || n.name) + "</b>" + (s.text ? "<span>" + s.text + "</span>" : "") +
+        (s.gap ? '<em class="ms-gap">' + (s.mark === "today" ? "Gap: " : "") + s.gap + "</em>" : "") + "</button></li>";
+    }).join("") + "</ol>";
+    if (p.also.length) h += '<p class="ms-also"><span>Around the path</span>' + p.also.map(function (id) { return '<a href="#" data-go="' + esc(id) + '">' + esc(byId[id].name) + "</a>"; }).join("") + "</p>";
+    if (p.gaps.length) h += '<div class="ms-gaps"><span>Not there yet</span><ul>' + p.gaps.map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ul></div>";
+    h += '<div class="ms-nav"><span class="ms-count">' + [marks.today ? marks.today + " today" : "", marks.later ? marks.later + " later" : "", marks.build ? marks.build + " to build" : ""].filter(Boolean).join(" · ") + "</span>" +
+      (p.sheet && meta.guide ? '<a class="mbtn" href="' + esc(meta.guide.split("#")[0] + "#" + p.sheet) + '">Read it in the guide</a>' : "") +
+      (prev ? '<a class="mbtn" href="#path/' + encodeURIComponent(prev.id) + '">‹ ' + esc(prev.title) + "</a>" : "") +
+      (next ? '<a class="mbtn" href="#path/' + encodeURIComponent(next.id) + '">' + esc(next.title) + " ›</a>" : "") + "</div>";
+    strip.innerHTML = h;
+  }
+
+  // ---- the card ------------------------------------------------------------------------
+  function renderCard(id) {
+    if (!id) { card.hidden = true; card.innerHTML = ""; return; }
+    var n = byId[id], h = '<button type="button" class="mclose" data-unfocus aria-label="Close">×</button>';
+    h += '<p class="kick"><span class="mpill k-' + n.kind + '">' + esc(M.kinds[n.kind] || n.kind) + '</span><span class="mpill s-' + n.status + '">' + esc(M.statuses[n.status] || n.status) + "</span></p>";
+    h += "<h3>" + esc(n.name) + "</h3>" + (n.sub ? '<p class="mc-sub">' + esc(n.sub) + "</p>" : "");
+    if (n.in) h += '<p class="mc-in">Part of <a href="#" data-go="' + esc(n.in) + '">' + esc(byId[n.in].name) + "</a></p>";
+    if (n.note) h += '<p class="mc-note">' + n.note + "</p>";
+    if (n.body) h += '<div class="mc-body">' + n.body + "</div>";
+    var at = M.dimensions.filter(function (d) { return n.at[d.id] && n.at[d.id].length; });
+    if (at.length) h += '<dl class="mc-at">' + at.map(function (d) {
+      return "<div><dt>" + esc(d.label) + "</dt><dd>" + n.at[d.id].map(function (v) { return '<button type="button" class="mchip" data-f="' + esc(d.id) + ":" + esc(v) + '" title="Filter the map">' + esc(label(d.id, v)) + "</button>"; }).join("") + "</dd></div>";
+    }).join("") + "</dl>";
+    if (n.limits.length) h += '<h4>Limits</h4><ul class="mc-lim">' + n.limits.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>";
+    if ((kids[id] || []).length) h += "<h4>Inside</h4><p>" + kids[id].map(function (k) { return '<a href="#" data-go="' + esc(k) + '">' + esc(byId[k].name) + "</a>"; }).join(", ") + "</p>";
+    var rs = relsOf[id];
+    if (rs.length) {
+      var types = {}, drawn = drawTypes();
+      rs.forEach(function (r) { (types[r.type] = types[r.type] || []).push(r); });
+      h += "<h4>Relations <small>(tick a type to draw it)</small></h4>";
+      Object.keys(types).forEach(function (t) {
+        var T = M.relation_types[t];
+        h += '<div class="mc-rel"><label><input type="checkbox" data-rt="' + esc(t) + '"' + (drawn.indexOf(t) > -1 ? " checked" : "") + '><span class="mline t-' + T.tone + " y-" + T.style + '"></span>' + esc(T.label) + "</label><ul>" +
+          types[t].map(function (r) {
+            var out = r.from === id, o = byId[out ? r.to : r.from];
+            return "<li>" + (out ? "→ " : "← ") + '<a href="#" data-go="' + esc(o.id) + '">' + esc(o.name) + "</a>" + (r.label ? ' <span class="mc-rl">' + esc(r.label) + "</span>" : "") + (r.note ? '<div class="mc-rn">' + r.note + "</div>" : "") + "</li>";
+          }).join("") + "</ul></div>";
+      });
+    }
+    var inPaths = M.paths.filter(function (p) { return p.steps.some(function (s) { return s.node === id; }); });
+    if (inPaths.length) h += "<h4>On these paths</h4><p>" + inPaths.map(function (p) { return '<a href="#path/' + encodeURIComponent(p.id) + '">' + esc(p.title) + "</a>"; }).join("<br>") + "</p>";
+    var inComps = M.comparisons.filter(function (c) { return c.nodes.indexOf(id) > -1; });
+    if (inComps.length) h += "<h4>Compared in</h4><p>" + inComps.map(function (c) { return '<a href="#compare/' + encodeURIComponent(c.id) + '">' + esc(c.title) + "</a>" + (c.verdicts[id] ? ' <span class="mverdict v-' + c.verdicts[id].replace(/ /g, "-") + '">' + esc(c.verdicts[id]) + "</span>" : ""); }).join("<br>") + "</p>";
+    if (n.sources.length) h += '<h4>Sources</h4><ul class="mc-src">' + n.sources.map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title || s.url) + "</a>" + (s.date ? " · " + esc(s.date) : "") + "</li>"; }).join("") + "</ul>";
+    if (n.links.length) h += '<p class="mc-links">' + n.links.map(function (l) { return '<a class="mbtn" href="' + esc(l.href) + '">' + esc(l.label) + "</a>"; }).join(" ") + "</p>";
+    card.innerHTML = h; card.hidden = false;
+  }
+
+  // ---- wires: path steps and the selected box's relations --------------------------------
+  var TONE = { today: "accent", later: "later", build: "stop" };
+  function wires(path, cur, focus) {
+    var wrap = $(".mgrid-wrap", stage), svg = $(".mwires", stage);
+    if (!wrap || !svg) return;
+    var list = [];
+    if (path) {
+      // a today or to-build step is drawn from the nearest step that runs today; a later step from the one before it
+      var idx = {}; path.steps.forEach(function (s, i) { idx[s.id] = i; });
+      path.steps.forEach(function (s, i) {
+        if (s.from === false || (i === 0 && s.from == null)) return;
+        var pi = s.from != null ? idx[s.from] : -1;
+        if (s.from == null) {
+          if (s.mark !== "later") for (var j = i - 1; j >= 0; j--) if (path.steps[j].mark === "today") { pi = j; break; }
+          if (pi < 0) pi = i - 1;
+        }
+        var a = path.steps[pi].node, b = s.node;
+        if (a !== b) list.push({ a: a, b: b, tone: TONE[s.mark], style: s.mark === "today" ? "solid" : "dashed", path: true, on: !cur || cur === i + 1 || cur === pi + 1 });
+      });
+      path.also.forEach(function (id) {
+        var best = null;
+        relsOf[id].forEach(function (r) {
+          var o = r.from === id ? r.to : r.from, k = -1;
+          path.steps.forEach(function (s, i) { if (k < 0 && s.node === o) k = i; });
+          if (k > -1 && (!best || (path.steps[k].mark === "today" && path.steps[best.k].mark !== "today"))) best = { k: k, r: r };
+        });
+        if (best) list.push({ a: best.r.from, b: best.r.to, tone: "muted", style: "dotted", on: true });
+      });
+    }
+    if (focus) {
+      var drawn = drawTypes();
+      relsOf[focus].forEach(function (r) {
+        if (drawn.indexOf(r.type) < 0) return;
+        var T = M.relation_types[r.type];
+        list.push({ a: r.from, b: r.to, tone: T.tone, style: T.style, label: r.label || T.label, on: true });
+      });
+      var ch = closure(focus);
+      Object.keys(ch).forEach(function (x) {
+        var r = ch[x], T = M.relation_types[r.type];
+        if (r.from !== focus) list.push({ a: r.from, b: r.to, tone: T.tone, style: T.style, label: r.label || T.label, on: true });
+      });
+    }
+    var box = wrap.getBoundingClientRect();
+    svg.setAttribute("width", wrap.scrollWidth); svg.setAttribute("height", wrap.scrollHeight);
+    svg.setAttribute("viewBox", "0 0 " + wrap.scrollWidth + " " + wrap.scrollHeight);
+    var defs = "<defs>" + ["muted", "accent", "link", "agent", "stop", "later", "good"].map(function (t) {
+      return '<marker id="mk-' + t + '" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" class="t-' + t + '"/></marker>';
+    }).join("") + "</defs>";
+    function rects(id) {
+      return $$('[data-id="' + id.replace(/"/g, '\\"') + '"]', wrap).map(function (el) {
+        var r = el.getBoundingClientRect();
+        return { l: r.left - box.left + wrap.scrollLeft, t: r.top - box.top + wrap.scrollTop, w: r.width, h: r.height };
+      }).filter(function (r) { return r.w > 0; });
+    }
+    var out = [], labels = [], few = list.filter(function (w) { return w.label; }).length <= 14;
+    list.forEach(function (w) {
+      var A = rects(w.a), B = rects(w.b), best = null;
+      A.forEach(function (a) { B.forEach(function (b) {
+        var d = Math.abs(a.l + a.w / 2 - b.l - b.w / 2) + Math.abs(a.t + a.h / 2 - b.t - b.h / 2);
+        if (!best || d < best.d) best = { a: a, b: b, d: d };
+      }); });
+      if (!best) return;
+      var a = best.a, b = best.b, p;
+      if (b.l >= a.l + a.w - 2) p = [a.l + a.w, a.t + a.h / 2, b.l, b.t + b.h / 2, "h"];
+      else if (b.l + b.w <= a.l + 2) p = [a.l, a.t + a.h / 2, b.l + b.w, b.t + b.h / 2, "h"];
+      else if (b.t >= a.t + a.h) p = [a.l + a.w / 2, a.t + a.h, b.l + b.w / 2, b.t, "v"];
+      else p = [a.l + a.w / 2, a.t, b.l + b.w / 2, b.t + b.h, "v"];
+      var x1 = p[0], y1 = p[1], x2 = p[2], y2 = p[3], c1x, c1y, c2x, c2y;
+      if (p[4] === "h") { var dx = Math.max(28, Math.abs(x2 - x1) / 2) * (x2 > x1 ? 1 : -1); c1x = x1 + dx; c1y = y1; c2x = x2 - dx; c2y = y2; }
+      else { var dy = Math.max(24, Math.abs(y2 - y1) / 2) * (y2 > y1 ? 1 : -1); c1x = x1; c1y = y1 + dy; c2x = x2; c2y = y2 - dy; }
+      out.push('<path class="mw t-' + w.tone + " y-" + w.style + (w.path ? " is-path" : "") + (w.on ? "" : " is-off") + '" d="M' + x1 + "," + y1 + " C" + c1x + "," + c1y + " " + c2x + "," + c2y + " " + x2 + "," + y2 + '" marker-end="url(#mk-' + w.tone + ')"/>');
+      if (w.label && few) labels.push([(x1 + 3 * c1x + 3 * c2x + x2) / 8, (y1 + 3 * c1y + 3 * c2y + y2) / 8, w.label, w.tone]);
+    });
+    svg.innerHTML = defs + out.join("") + labels.map(function (l) { return '<g class="mwl t-' + l[3] + '"><rect/><text x="' + l[0] + '" y="' + (l[1] + 4) + '" text-anchor="middle">' + esc(l[2]) + "</text></g>"; }).join("");
+    $$(".mwl", svg).forEach(function (g) {
+      var t = g.querySelector("text"), bb = t.getBBox(), r = g.querySelector("rect");
+      r.setAttribute("x", bb.x - 5); r.setAttribute("y", bb.y - 2); r.setAttribute("width", bb.width + 10); r.setAttribute("height", bb.height + 4); r.setAttribute("rx", 3);
+    });
+  }
+  var redraw = function () { if (R.view === "map" || R.view === "path") wires(R.view === "path" ? paths[R.arg] : null, +R.q.step || 0, R.q.n && byId[R.q.n] ? R.q.n : null); };
+  if ("ResizeObserver" in window) new ResizeObserver(function () { requestAnimationFrame(redraw); }).observe(stage);
+  if (D.fonts && D.fonts.ready) D.fonts.ready.then(redraw);
+  window.addEventListener("beforeprint", redraw);
+
+  // ---- paths index -------------------------------------------------------------------
+  function renderPaths() {
+    strip.innerHTML = "";
+    var groups = {}, order = [];
+    M.paths.forEach(function (p) { var g = p.group || ""; if (!groups[g]) { groups[g] = []; order.push(g); } groups[g].push(p); });
+    stage.innerHTML = '<div class="mpage">' + order.map(function (g) {
+      return (g ? "<h2>" + esc(g) + "</h2>" : "") + '<div class="mcards">' + groups[g].map(function (p) {
+        var m = { today: 0, later: 0, build: 0 }; p.steps.forEach(function (s) { m[s.mark]++; });
+        return '<a class="mpcard" href="#path/' + encodeURIComponent(p.id) + '"><h3>' + esc(p.title) + "</h3>" + (p.lede ? '<div class="lede">' + p.lede + "</div>" : "") +
+          '<p class="mp-steps">' + p.steps.map(function (s, i) { return '<i class="mstep m-' + s.mark + '">' + (i + 1) + "</i>"; }).join("") + "</p>" +
+          '<p class="mp-count">' + [m.today ? m.today + " today" : "", m.later ? m.later + " later" : "", m.build ? m.build + " to build" : ""].filter(Boolean).join(" · ") + (p.status === "proposed" ? " · proposed" : "") + "</p></a>";
+      }).join("") + "</div>";
+    }).join("") + "</div>";
+  }
+
+  // ---- comparisons -----------------------------------------------------------------------
+  var CELLS = { y: ["●", "yes"], p: ["◐", "partly"], n: ["○", "no"], "-": ["–", "not relevant"] };
+  function renderCompare() {
+    strip.innerHTML = "";
+    if (!R.arg) {
+      stage.innerHTML = '<div class="mpage"><div class="mcards">' + M.comparisons.map(function (c) {
+        return '<a class="mpcard" href="#compare/' + encodeURIComponent(c.id) + '"><h3>' + esc(c.title) + "</h3>" + (c.lede ? '<div class="lede">' + c.lede + "</div>" : "") +
+          '<p class="mp-count">' + c.nodes.length + " options · " + c.criteria.length + " criteria</p></a>";
+      }).join("") + "</div></div>";
+      return;
+    }
+    var c = comps[R.arg];
+    var h = '<div class="mpage"><p class="kick">Comparison</p><h2>' + esc(c.title) + "</h2>" + (c.lede ? '<div class="lede">' + c.lede + "</div>" : "");
+    h += '<div class="mtable-wrap"><table class="mcmp"><thead><tr><th scope="col">Criterion</th>' + c.nodes.map(function (id) {
+      var n = byId[id], v = c.verdicts[id];
+      return '<th scope="col"' + (v === "chosen" ? ' class="is-chosen"' : "") + '><a href="' + fmt({ view: "map", arg: "", q: { n: id } }) + '">' + esc(n.name) + "</a>" + (n.sub ? "<small>" + esc(n.sub) + "</small>" : "") + (v ? '<span class="mverdict v-' + v.replace(/ /g, "-") + '">' + esc(v) + "</span>" : "") + "</th>";
+    }).join("") + "</tr></thead><tbody>";
+    c.criteria.forEach(function (k) {
+      h += '<tr><th scope="row">' + esc(k.label) + (k.note ? "<small>" + k.note + "</small>" : "") + "</th>" + c.nodes.map(function (id) {
+        var v = (c.values[id] || {})[k.id];
+        if (v == null) return '<td class="c-none">?</td>';
+        if (CELLS[v]) return '<td class="c-' + (v === "-" ? "na" : v) + (c.verdicts[id] === "chosen" ? " is-chosen" : "") + '"><span aria-hidden="true">' + CELLS[v][0] + '</span> <span class="c-t">' + CELLS[v][1] + "</span></td>";
+        return '<td class="c-text' + (c.verdicts[id] === "chosen" ? " is-chosen" : "") + '">' + v + "</td>";
+      }).join("") + "</tr>";
+    });
+    h += "</tbody></table></div>" + (c.note ? '<div class="mnote">' + c.note + "</div>" : "");
+    h += '<p><a class="mbtn" href="' + fmt({ view: "map", arg: "", q: { h: c.nodes.join(","), c: c.id } }) + '">Show these on the map</a> <a class="mbtn" href="#compare">All comparisons</a></p></div>';
+    stage.innerHTML = h;
+  }
+
+  // ---- coverage: boxes × the values of one dimension --------------------------------------
+  function renderCoverage() {
+    strip.innerHTML = "";
+    var ax = axes(), f = filters();
+    var d = dims[R.q.d] ? R.q.d : (M.dimensions.filter(function (x) { return x.id !== ax.x && x.id !== ax.y; })[0] || dims[ax.y]).id;
+    var g = dims[R.q.g] && R.q.g !== d ? R.q.g : (ax.x !== d ? ax.x : ax.y);
+    var Dm = dims[d], G = dims[g];
+    var nodes = M.nodes.filter(function (n) { return passes(n, f); });
+    var opts = function (sel, not) { return M.dimensions.filter(function (x) { return x.id !== not; }).map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === sel ? " selected" : "") + ">" + esc(x.label) + "</option>"; }).join(""); };
+    ctl.innerHTML = '<label>Columns <select data-cov="d">' + opts(d) + '</select></label><label>Group rows by <select data-cov="g">' + opts(g, d) + "</select></label>" +
+      (Object.keys(f).length ? '<span class="mctl-note">' + nodes.length + " boxes match the map's filters</span>" : "");
+    var count = {};
+    Dm.values.forEach(function (v) { count[v.id] = 0; });
+    nodes.forEach(function (n) { (n.at[d] || []).forEach(function (v) { count[v]++; }); });
+    var h = '<div class="mpage"><p class="kick">Coverage</p><h2>' + esc(Dm.label) + " covered by each box</h2>" +
+      '<p class="lede">A column with no mark is a gap: nothing on the map covers it.</p><div class="mtable-wrap"><table class="mcov"><thead><tr><th scope="col"></th>' +
+      Dm.values.map(function (v) { return '<th scope="col"' + (count[v.id] ? "" : ' class="is-gap"') + '><span>' + esc(v.label) + "</span></th>"; }).join("") + "</tr></thead><tbody>";
+    var groups = G.values.map(function (v) { return v.id; }).concat([NONE]);
+    groups.forEach(function (gv) {
+      var rows = nodes.filter(function (n) { var a = n.at[g] && n.at[g].length ? n.at[g] : [NONE]; return a[0] === gv; });
+      if (!rows.length) return;
+      h += '<tr class="mcov-g"><th colspan="' + (Dm.values.length + 1) + '">' + esc(label(g, gv)) + "</th></tr>";
+      rows.forEach(function (n) {
+        h += '<tr><th scope="row"><a class="k-' + n.kind + " s-" + n.status + '" href="' + fmt({ view: "map", arg: "", q: { n: n.id } }) + '">' + esc(n.name) + "</a></th>" +
+          Dm.values.map(function (v) { var on = (n.at[d] || []).indexOf(v.id) > -1; return "<td" + (on ? ' class="on"' : "") + ">" + (on ? '<span aria-label="yes">●</span>' : "") + "</td>"; }).join("") + "</tr>";
+      });
+    });
+    h += '</tbody><tfoot><tr><th scope="row">Boxes</th>' + Dm.values.map(function (v) { return "<td" + (count[v.id] ? "" : ' class="is-gap"') + ">" + (count[v.id] || "gap") + "</td>"; }).join("") + "</tr></tfoot></table></div></div>";
+    stage.innerHTML = h;
+  }
+
+  // ---- links: who talks to whom ----------------------------------------------------------
+  function renderLinks() {
+    strip.innerHTML = "";
+    var f = filters();
+    var ok = {}; M.nodes.forEach(function (n) { if (passes(n, f)) ok[n.id] = 1; });
+    var rels = M.relations.filter(function (r) { return ok[r.from] && ok[r.to]; });
+    var involved = {}; rels.forEach(function (r) { involved[r.from] = involved[r.to] = 1; });
+    var ax = axes(), X = dims[ax.x];
+    var list = M.nodes.filter(function (n) { return involved[n.id]; });
+    list.sort(function (a, b) { var pa = X.pos[(a.at[ax.x] || [])[0]], pb = X.pos[(b.at[ax.x] || [])[0]]; return (pa == null ? 1e3 : pa) - (pb == null ? 1e3 : pb); });
+    ctl.innerHTML = '<span class="mctl-note">' + list.length + " boxes, " + rels.length + " relations" + (Object.keys(f).length ? " (the map's filters apply)" : "") + ". Rows act on columns; ordered by " + esc(X.label) + ".</span>";
+    if (list.length > 90) { stage.innerHTML = '<div class="mpage"><p class="mempty">' + list.length + " boxes is too many for a readable matrix. Filter the map first (Map → Filter), then come back.</p></div>"; return; }
+    var cell = {};
+    rels.forEach(function (r) { var k = r.from + "|" + r.to; (cell[k] = cell[k] || []).push(r); });
+    var h = '<div class="mpage"><p class="kick">Links</p><h2>Who acts on whom</h2><div class="mtable-wrap mlinks-wrap"><table class="mlinks"><thead><tr><th></th>' +
+      list.map(function (n) { return '<th scope="col"><span>' + esc(n.name) + "</span></th>"; }).join("") + "</tr></thead><tbody>";
+    list.forEach(function (a) {
+      h += '<tr><th scope="row"><a href="' + fmt({ view: "map", arg: "", q: { n: a.id } }) + '">' + esc(a.name) + "</a></th>" + list.map(function (b) {
+        var rs = cell[a.id + "|" + b.id];
+        if (!rs) return a.id === b.id ? '<td class="self"></td>' : "<td></td>";
+        var t = rs.map(function (r) { return a.name + " " + M.relation_types[r.type].label + " " + b.name + (r.label ? " (" + r.label + ")" : ""); }).join("\n");
+        return '<td title="' + esc(t) + '"><a href="' + fmt({ view: "map", arg: "", q: { n: a.id, rt: rs.map(function (r) { return r.type; }).join(",") } }) + '">' +
+          rs.map(function (r) { return '<i class="mline t-' + M.relation_types[r.type].tone + " y-" + M.relation_types[r.type].style + '"></i>'; }).join("") + "</a></td>";
+      }).join("") + "</tr>";
+    });
+    stage.innerHTML = h + "</tbody></table></div></div>";
+  }
+
+  // ---- legend --------------------------------------------------------------------------
+  function renderLegend(v) {
+    var kinds = {}, sts = {}, types = {};
+    M.nodes.forEach(function (n) { kinds[n.kind] = 1; sts[n.status] = 1; });
+    M.relations.forEach(function (r) { types[r.type] = 1; });
+    var h = '<div class="mleg"><span class="mleg-h">Boxes</span>' + Object.keys(kinds).map(function (k) { return '<span><i class="mswatch k-' + k + '"></i>' + esc(M.kinds[k] || k) + "</span>"; }).join("") + "</div>";
+    h += '<div class="mleg"><span class="mleg-h">Status</span>' + Object.keys(sts).map(function (s) { return '<span><i class="mswatch k-platform s-' + s + '"></i>' + esc(M.statuses[s] || s) + "</span>"; }).join("") + "</div>";
+    if (M.paths.length) h += '<div class="mleg"><span class="mleg-h">Paths</span>' + Object.keys(M.marks).map(function (m) { return '<span><i class="mstep m-' + m + '">1</i>' + esc(M.marks[m]) + "</span>"; }).join("") + "</div>";
+    if (Object.keys(types).length) h += '<div class="mleg"><span class="mleg-h">Relations</span>' + Object.keys(types).map(function (t) { var T = M.relation_types[t]; return '<span><i class="mline t-' + T.tone + " y-" + T.style + '"></i>' + esc(T.label) + "</span>"; }).join("") + "</div>";
+    if (meta.about) h += '<div class="mabout">' + meta.about + "</div>";
+    $("#m-legend").innerHTML = h;
+  }
+
+  // ---- events --------------------------------------------------------------------------
+  function focusNode(id) {
+    if (R.view !== "map" && R.view !== "path") { open("map", "", Object.assign(keepAxes(), { n: id })); return; }
+    set({ n: R.q.n === id ? "" : id, rt: "" });
+  }
+  D.addEventListener("click", function (e) {
+    var t = e.target;
+    var go = t.closest("[data-go]");
+    if (go) { e.preventDefault(); focusNode(go.getAttribute("data-go")); return; }
+    var nd = t.closest(".mnode");
+    if (nd && stage.contains(nd)) { e.stopPropagation(); focusNode(nd.getAttribute("data-id")); return; }
+    if (t.closest("[data-unfocus]")) { set({ n: "", h: "", rt: "", c: "" }); return; }
+    var fb = t.closest("[data-f]");
+    if (fb) {
+      var kv = fb.getAttribute("data-f"), i = kv.indexOf(":"), k = kv.slice(0, i), v = kv.slice(i + 1), f = filters();
+      f[k] = f[k] || [];
+      var at = f[k].indexOf(v);
+      if (at > -1 && !card.contains(fb)) f[k].splice(at, 1); else if (at < 0) f[k].push(v);
+      if (!f[k].length) delete f[k];
+      if (card.contains(fb)) { R.view = "map"; R.arg = ""; R.q.n = ""; }
+      setFilters(f); return;
+    }
+    if (t.closest("[data-fclear]")) { set({ f: "" }); return; }
+    if (t.closest("[data-swap]")) { var ax = axes(); set({ x: ax.y, y: ax.x }); return; }
+    var st = t.closest("[data-step]");
+    if (st) { var k2 = +st.getAttribute("data-step"); set({ step: +R.q.step === k2 ? "" : k2 }, true); return; }
+    if (stage.contains(t) && t.closest(".mcell, .mgrid") && R.q.n) set({ n: "", rt: "" });
+  });
+  D.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.matches("[data-axis]")) { var ch = {}; ch[t.getAttribute("data-axis")] = t.value; set(ch); }
+    if (t.matches("[data-all]")) set({ all: t.checked ? "1" : "" }, true);
+    if (t.matches("[data-cov]")) { var c2 = {}; c2[t.getAttribute("data-cov")] = t.value; set(c2, true); }
+    if (t.matches("[data-rt]")) {
+      var on = drawTypes(), ty = t.getAttribute("data-rt");
+      on = t.checked ? on.concat([ty]) : on.filter(function (x) { return x !== ty; });
+      set({ rt: on.join(",") || "," }, true);
+    }
+  });
+  D.addEventListener("keydown", function (e) {
+    var typing = /INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ""));
+    if (e.key === "/" && !typing) { Q.focus(); e.preventDefault(); return; }
+    if (typing) return;
+    var nd = e.target.closest && e.target.closest(".mnode");
+    if (nd && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); focusNode(nd.getAttribute("data-id")); return; }
+    if (e.key === "Escape" && (R.q.n || R.q.h)) { set({ n: "", h: "", rt: "" }); return; }
+    if (R.view === "path" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+      var p = paths[R.arg], k = (+R.q.step || 0) + (e.key === "ArrowRight" ? 1 : -1);
+      set({ step: Math.max(0, Math.min(p.steps.length, k)) || "" }, true); e.preventDefault();
+    }
+  });
+
+  if (!location.hash) history.replaceState(null, "", "#map");
+  R = parse(location.hash);
+  render();
+})();
+
+</script>
+</body>
+</html>

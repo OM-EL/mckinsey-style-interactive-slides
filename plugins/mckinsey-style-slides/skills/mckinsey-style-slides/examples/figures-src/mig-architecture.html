@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deux contraintes partagées par ~100 outils</title>
+  <!-- diagram-design · type: architecture · profile: brand · size: slide band 960x296 with the brand type floor; legend and callout live in the slide text -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Source+Code+Pro:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-paper:#ffffff; --color-ink:#161a33; --color-muted:#5a5f75; --color-accent:#00008f;
+            --font-sans:'Source Sans 3','Source Sans Pro',Arial,sans-serif; --font-serif:'Publico Headline','Source Serif 4',Georgia,serif; --font-mono:'Source Code Pro',ui-monospace,monospace; }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); padding: 3rem 2rem; }
+    .frame { max-width: 1200px; margin: 0 auto; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: .5rem; }
+    h1 { font-family: var(--font-serif); font-weight: 400; font-size: 2rem; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 720px; display: block; }
+    svg .nm { font-family: var(--font-sans); font-weight: 600; font-size: 15px; fill: #161a33; }
+    svg .sub { font-family: var(--font-mono); font-size: 11.5px; fill: #5a5f75; }
+    svg .tag { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .08em; }
+    svg .lbl { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; }
+    svg .zone { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; fill: #5d6378; }
+    svg .call { font-family: var(--font-serif); font-style: italic; font-size: 16px; fill: #161a33; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Diagram Design · profil Company X</p>
+    <h1>Deux contraintes partagées par ~100 outils</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mig-arch-title mig-arch-desc">
+        <title id="mig-arch-title">Deux contraintes partagées par ~100 outils</title>
+        <desc id="mig-arch-desc">Le navigateur du conseiller passe par l'interface Angular et l'API Spring Boot ; l'API parle au mainframe uniquement via la bibliothèque CICS imposée, et l'identité passe uniquement par le fournisseur OpenID de la banque.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a5f75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#00008f"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#345c98"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <g transform="translate(0,-48)">
+
+        <!-- zones -->
+        <rect x="16" y="196" width="208" height="140" rx="8" fill="none" stroke="#c9cdd6" stroke-dasharray="4,4"/>
+        <rect x="28" y="188" width="164" height="16" fill="#ffffff"/><text class="zone" x="32" y="200">POSTE CONSEILLER</text>
+        <rect x="264" y="196" width="432" height="140" rx="8" fill="none" stroke="#c9cdd6" stroke-dasharray="4,4"/>
+        <rect x="452" y="188" width="160" height="16" fill="#ffffff"/><text class="zone" x="456" y="200">NOUVELLE APPLICATION</text>
+        <rect x="736" y="56" width="208" height="280" rx="8" fill="none" stroke="#c9cdd6" stroke-dasharray="4,4"/>
+        <rect x="748" y="48" width="172" height="16" fill="#ffffff"/><text class="zone" x="752" y="60">SYSTÈMES BANQUE</text>
+
+        <!-- arrows first -->
+        <path d="M200 268 H284" fill="none" stroke="#5a5f75" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="216" y="246" width="52" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="242" y="257" text-anchor="middle" fill="#5d6378">HTTPS</text>
+
+        <path d="M448 268 H508" fill="none" stroke="#5a5f75" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <rect x="452" y="246" width="52" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="478" y="257" text-anchor="middle" fill="#5d6378">REST</text>
+
+        <path d="M672 268 H756" fill="none" stroke="#00008f" stroke-width="2" marker-end="url(#arrow-accent)"/>
+        <rect x="674" y="276" width="80" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="714" y="287" text-anchor="middle" fill="#00008f" font-weight="600">LIB CICS</text>
+
+        <path d="M368 232 V120 Q368 112 376 112 H756" fill="none" stroke="#00008f" stroke-width="2" marker-end="url(#arrow-accent)"/>
+        <rect x="508" y="90" width="104" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="560" y="101" text-anchor="middle" fill="#00008f" font-weight="600">OIDC IMPLICITE</text>
+
+        <path d="M632 232 V148 Q632 140 640 140 H756" fill="none" stroke="#345c98" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-link)"/>
+        <rect x="656" y="146" width="40" height="14" rx="2" fill="#ffffff"/><text class="lbl" x="676" y="157" text-anchor="middle" fill="#345c98">JWKS</text>
+
+        <!-- nodes -->
+        <rect x="40" y="232" width="160" height="72" rx="6" fill="#ffffff"/>
+        <rect x="40" y="232" width="160" height="72" rx="6" fill="rgba(90,95,117,0.08)" stroke="#5d6378"/>
+        <rect x="48" y="238" width="38" height="14" rx="2" fill="none" stroke="rgba(93,99,120,0.5)" stroke-width="0.8"/><text class="tag" x="67" y="248.5" text-anchor="middle" fill="#5d6378">USER</text>
+        <text class="nm" x="120" y="272" text-anchor="middle">Conseiller</text>
+        <text class="sub" x="120" y="290" text-anchor="middle">navigateur, agence</text>
+
+        <rect x="288" y="232" width="160" height="72" rx="6" fill="#ffffff"/>
+        <rect x="288" y="232" width="160" height="72" rx="6" fill="#ffffff" stroke="#161a33"/>
+        <rect x="296" y="238" width="24" height="14" rx="2" fill="none" stroke="rgba(22,26,51,0.4)" stroke-width="0.8"/><text class="tag" x="308" y="248.5" text-anchor="middle" fill="#161a33">UI</text>
+        <text class="nm" x="368" y="272" text-anchor="middle">Interface Angular</text>
+        <text class="sub" x="368" y="290" text-anchor="middle">design system maison</text>
+
+        <rect x="512" y="232" width="160" height="72" rx="6" fill="#ffffff"/>
+        <rect x="512" y="232" width="160" height="72" rx="6" fill="#ffffff" stroke="#161a33"/>
+        <rect x="520" y="238" width="30" height="14" rx="2" fill="none" stroke="rgba(22,26,51,0.4)" stroke-width="0.8"/><text class="tag" x="535" y="248.5" text-anchor="middle" fill="#161a33">API</text>
+        <text class="nm" x="592" y="272" text-anchor="middle">API Spring Boot</text>
+        <text class="sub" x="592" y="290" text-anchor="middle">DTO @CICS typés</text>
+
+        <rect x="760" y="232" width="160" height="72" rx="6" fill="#ffffff"/>
+        <rect x="760" y="232" width="160" height="72" rx="6" fill="rgba(22,26,51,0.05)" stroke="#5a5f75"/>
+        <rect x="768" y="238" width="38" height="14" rx="2" fill="none" stroke="rgba(90,95,117,0.5)" stroke-width="0.8"/><text class="tag" x="787" y="248.5" text-anchor="middle" fill="#5a5f75">CICS</text>
+        <text class="nm" x="840" y="272" text-anchor="middle">Mainframe</text>
+        <text class="sub" x="840" y="290" text-anchor="middle">B113 · B114 · B121</text>
+
+        <rect x="760" y="88" width="160" height="72" rx="6" fill="#ffffff"/>
+        <rect x="760" y="88" width="160" height="72" rx="6" fill="rgba(22,26,51,0.03)" stroke="rgba(22,26,51,0.3)"/>
+        <rect x="768" y="94" width="30" height="14" rx="2" fill="none" stroke="rgba(22,26,51,0.3)" stroke-width="0.8"/><text class="tag" x="783" y="104.5" text-anchor="middle" fill="#5a5f75">IDP</text>
+        <text class="nm" x="840" y="128" text-anchor="middle">Identité banque</text>
+        <text class="sub" x="840" y="146" text-anchor="middle">fournisseur OpenID</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

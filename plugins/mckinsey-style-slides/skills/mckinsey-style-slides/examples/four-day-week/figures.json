@@ -1,0 +1,52 @@
+[
+  {
+    "id": "redesign",
+    "type": "flow",
+    "title": "Redesign before reducing hours",
+    "desc": "Stop unnecessary work, simplify handovers, protect focus, then review the experiment.",
+    "steps": [
+      {
+        "label": "Stop",
+        "sub": "low-value work",
+        "actor": "code"
+      },
+      {
+        "label": "Simplify",
+        "sub": "handovers",
+        "actor": "code"
+      },
+      {
+        "label": "Protect",
+        "sub": "focus time",
+        "actor": "agent"
+      },
+      {
+        "label": "Review",
+        "sub": "service promise",
+        "actor": "person"
+      }
+    ],
+    "caption": "Proposed sequence for the fictional Team Z experiment; a design choice, not a research finding."
+  },
+  {
+    "id": "meetings",
+    "type": "bars",
+    "title": "Illustrative weekly meeting time",
+    "desc": "Invented weekly meeting hours per person fall from 10 before the experiment to 6 during it.",
+    "unit": "hours per person per week \u00b7 synthetic example",
+    "items": [
+      {
+        "label": "Before",
+        "value": 10,
+        "display": "10 h"
+      },
+      {
+        "label": "During",
+        "value": 6,
+        "display": "6 h",
+        "hi": true
+      }
+    ],
+    "caption": "Invented demonstration data. Meeting time is one input; it does not measure productivity."
+  }
+]

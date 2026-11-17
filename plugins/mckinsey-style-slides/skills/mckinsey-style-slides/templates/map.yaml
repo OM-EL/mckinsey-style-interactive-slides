@@ -1,0 +1,41 @@
+# An explorable map. Build: python3 <skill>/scripts/build_map.py map.yaml map.html
+# Schema and reading rules: references/34-maps.md. Filled example: examples/map-demo/map.yaml
+meta:
+  eyebrow: "Map · Company X"
+  title: "The system, from any angle"
+  lede: "Columns and rows are two of the dimensions below; pick a path or select a box."
+  about: "A blue number runs today; grey dashed comes later; red dashed must be built first."
+  guide: ""            # the deck this map belongs to, e.g. deck.html
+
+dimensions:
+  - id: platform
+    label: Platform
+    values: [{id: p1, label: Platform one}, {id: p2, label: Platform two}]
+  - id: role
+    label: Role
+    values: [{id: start, label: What starts it}, {id: work, label: What does the work}, {id: decide, label: Who decides}]
+
+layout: {x: platform, y: role}
+
+relation_types:
+  starts: {label: starts, tone: accent}
+  runs-on: {label: runs on, tone: muted, chain: true}
+
+nodes:
+  - {id: a, name: The trigger, kind: code, at: {platform: p1, role: start}}
+  - {id: b, name: The agent, kind: agent, at: {platform: p2, role: work}}
+  - {id: c, name: The owner, kind: person, at: {platform: p1, role: decide}}
+
+relations:
+  - {from: a, to: b, type: starts}
+  - {from: b, to: c, type: starts, label: proposes}
+
+paths:
+  - id: main
+    title: "The main path"
+    steps:
+      - {node: a, text: "It starts here."}
+      - {node: b, text: "The agent does one step."}
+      - {node: c, text: "A person decides."}
+
+comparisons: []
