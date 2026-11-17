@@ -20,7 +20,7 @@ saturated colour only in small solid marks.
 | `--teal-50…300` | #EEF7F8 #DDEEF0 #BFDDE1 #8CC3CA | its tints |
 | `--slate` | #3B4058 | plain code, rules engines, deterministic checks |
 | `--good` / `--warn` / `--stop` | #1D6B40 / #7A5300 / #A3132B | status text, always on its `-50` tint |
-| `--slash` | **#C98A00** Brand Gold | the slash mark in kickers and "where you are", nowhere else |
+| `--slash` | **#2251FF** Electric Blue | the slash mark in kickers and "where you are", nowhere else |
 | `--term` | #161A33 | terminal blocks (navy ink, not black) |
 
 Rules:
@@ -30,7 +30,7 @@ Rules:
   "now" border, a 3px slash. Large areas use `-50` tints.
 - **Never small text on a saturated field.** If a band must be coloured, use
   `--blue-50` and ink text.
-- **Brand Gold is a brand mark, not a UI colour.** Errors use `--stop`.
+- **The electric-blue slash is a brand mark, not a UI colour.** Errors use `--stop`.
 - **Status colours never encode actors**, actors never encode status.
 
 ## 2. Type

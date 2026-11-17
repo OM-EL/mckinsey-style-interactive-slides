@@ -142,7 +142,7 @@ brief: restyling a deck whose story is broken gives a pretty broken deck.
 - Colour encodes meaning only: Brand Blue = brand, decision, current position;
   Teal = the AI actor or the concrete instance; Slate = rules and plain code;
   red dashed = to build, grey dashed = later. At most two hot colours in a
-  figure. Brand Gold is the slash mark, never a signal.
+  figure. The electric-blue slash is the brand mark, never a signal.
 - Every number says where it comes from and how strong it is; illustrative
   values say so, and real cases are marked as real.
 - Interaction answers a second question or it goes; nothing moves without a

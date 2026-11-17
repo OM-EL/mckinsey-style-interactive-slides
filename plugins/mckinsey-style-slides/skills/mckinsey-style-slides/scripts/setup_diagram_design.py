@@ -39,7 +39,7 @@ NOTE = """> **Brand profile.** Tokens follow the Company X editorial deck (mckin
 > drawn from Company X's secondary colours. **Paper is pure white on purpose**: these diagrams are embedded
 > in white deck sheets, and label masks must match the sheet. Fonts: Publico Headline where licensed,
 > else Source Serif 4, for titles and callouts; Source Sans 3 for names; Source Code Pro for technical
-> sublabels. Never Brand Gold as `accent`: it is a brand mark, not a signal. Font stacks to use in SVG:
+> sublabels. Never the slash's Electric Blue as `accent`: it is a brand mark, not a signal. Font stacks to use in SVG:
 > `'Publico Headline','Source Serif 4',Georgia,serif` · `'Source Sans 3','Source Sans Pro',Arial,sans-serif`
 > · `'Source Code Pro',ui-monospace,monospace`.
 """

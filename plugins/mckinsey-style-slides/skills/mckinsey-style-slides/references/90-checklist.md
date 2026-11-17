@@ -30,7 +30,7 @@ this list. Fix, rebuild, look again.
 
 ## Identity
 - [ ] No saturated colour field with small text on it.
-- [ ] Brand Gold appears only as the slash mark.
+- [ ] Electric Blue appears only as the slash mark.
 - [ ] No warm accent next to Brand Blue; the agent is teal.
 - [ ] Serif for voice and headlines, sans for reading and UI, mono for machine text.
 

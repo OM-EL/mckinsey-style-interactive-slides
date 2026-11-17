@@ -4,7 +4,7 @@
  * accent (Brand Teal) marks the machine/AI actor. Saturated colour appears only in
  * small solid marks (buttons, dots, stamps, the current position). Large areas are
  * paper or a pale tint, never a saturated field with small text on it.
- * The Brand Gold slash is a 3px brand mark, not a UI colour.
+ * The electric-blue slash is a 3px brand mark, not a UI colour.
  *
  * Type: Publico Headline (fallback Source Serif 4) for display, Source Sans 3 for
  * text and UI, Source Code Pro for anything typed or printed by a machine.
@@ -36,8 +36,8 @@
   --warn:#7A5300; --warn-50:#FDF5E4; --warn-line:#E6C77E;
   --stop:#A3132B; --stop-50:#FBEAED; --stop-line:#EBB2BC;
 
-  /* the brand gold slash: a brand mark only */
-  --slash:#C98A00;
+  /* the slash: McKinsey electric blue, a brand mark only */
+  --slash:#2251FF;
 
   /* terminal / machine output */
   --term:#161A33; --term-ink:#F4F5FA; --term-soft:#A7ABC2; --term-mark:#7FD0D8; --term-fill:#C6C9EC;

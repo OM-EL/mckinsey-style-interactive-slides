@@ -11,7 +11,7 @@
  * accent (Brand Teal) marks the machine/AI actor. Saturated colour appears only in
  * small solid marks (buttons, dots, stamps, the current position). Large areas are
  * paper or a pale tint, never a saturated field with small text on it.
- * The Brand Gold slash is a 3px brand mark, not a UI colour.
+ * The electric-blue slash is a 3px brand mark, not a UI colour.
  *
  * Type: Publico Headline (fallback Source Serif 4) for display, Source Sans 3 for
  * text and UI, Source Code Pro for anything typed or printed by a machine.
@@ -43,8 +43,8 @@
   --warn:#7A5300; --warn-50:#FDF5E4; --warn-line:#E6C77E;
   --stop:#A3132B; --stop-50:#FBEAED; --stop-line:#EBB2BC;
 
-  /* the brand gold slash: a brand mark only */
-  --slash:#C98A00;
+  /* the slash: McKinsey electric blue, a brand mark only */
+  --slash:#2251FF;
 
   /* terminal / machine output */
   --term:#161A33; --term-ink:#F4F5FA; --term-soft:#A7ABC2; --term-mark:#7FD0D8; --term-fill:#C6C9EC;
@@ -1144,7 +1144,7 @@ html[data-ifig-page]{background:var(--desk,#F2F3F6)}
 html[data-ifig-page] body{margin:0;font-family:var(--sans,Arial,sans-serif);color:var(--ink,#161A33)}
 .figpage{max-width:1240px;margin:0 auto;padding:40px 24px 56px}
 .figpage .eyebrow{font:600 11px/1 var(--mono,monospace);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft,#5A5F75);margin:0 0 10px}
-.figpage .eyebrow::before{content:"";display:inline-block;width:14px;height:3px;background:var(--slash,#C98A00);transform:skewX(-20deg);margin-right:8px;vertical-align:2px}
+.figpage .eyebrow::before{content:"";display:inline-block;width:14px;height:3px;background:var(--slash,#2251FF);transform:skewX(-20deg);margin-right:8px;vertical-align:2px}
 .figpage h1{font:400 clamp(26px,3.2vw,36px)/1.15 var(--serif,Georgia,serif);margin:0 0 10px;letter-spacing:-.01em}
 .figpage .lede{font-size:17px;line-height:1.5;color:var(--ink-2,#3B4058);max-width:72ch;margin:0 0 22px}
 .figsheet-h{font:400 24px/1.2 var(--serif,Georgia,serif);margin:44px 0 4px}
