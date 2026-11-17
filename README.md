@@ -7,6 +7,7 @@
 Answer first · MECE storyline · one action title per sheet · figures chosen by the reader's question · explorable maps<br>
 **One self-contained HTML file. No PowerPoint, no server, no runtime dependencies.**
 
+[![Live demo](https://img.shields.io/badge/live%20demo-open%20the%20examples-FF1721)](https://om-el.github.io/mckinsey-style-interactive-slides/)
 [![Plugin](https://img.shields.io/badge/plugin-Claude%20Code-00008F)](#quick-start)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-00008F?logo=python&logoColor=white)](#requirements)
 [![Output](https://img.shields.io/badge/output-one%20HTML%20file-1C7A6E)](#what-you-get)
@@ -14,11 +15,13 @@ Answer first · MECE storyline · one action title per sheet · figures chosen b
 [![Figure types](https://img.shields.io/badge/figure%20types-~50-C8102E)](#gallery)
 [![Deck archetypes](https://img.shields.io/badge/deck%20archetypes-9-C8102E)](#nine-kinds-of-deck)
 
-[Quick start](#quick-start) · [Gallery](#gallery) · [How it works](#how-it-works) · [The method](#the-method) · [Examples](#examples) · [FAQ](#faq)
+**[Live demo](https://om-el.github.io/mckinsey-style-interactive-slides/)** · [Quick start](#quick-start) · [Gallery](#gallery) · [How it works](#how-it-works) · [The method](#the-method) · [Examples](#examples) · [FAQ](#faq)
 
 <br>
 
-<img src="docs/images/guided-deck.png" alt="A guided deck: the menu of sheets on the left, the governing thought in large type on the right" width="100%">
+<a href="https://om-el.github.io/mckinsey-style-interactive-slides/"><img src="docs/images/guided-deck.png" alt="A guided deck: the menu of sheets on the left, the governing thought in large type on the right" width="100%"></a>
+
+**[Open the live examples →](https://om-el.github.io/mckinsey-style-interactive-slides/)**
 
 </div>
 
@@ -148,7 +151,7 @@ Each phase has its own command if you want to stop along the way:
 
 ## Examples
 
-Everything in the gallery ships in [`examples/`](plugins/mckinsey-style-slides/skills/mckinsey-style-slides/examples). Clone the repo and open any file in a browser.
+Everything in the gallery ships in [`examples/`](plugins/mckinsey-style-slides/skills/mckinsey-style-slides/examples). **[Open them live](https://om-el.github.io/mckinsey-style-interactive-slides/)**, or clone the repo and open any file in a browser.
 
 | Example | Shows |
 |---|---|

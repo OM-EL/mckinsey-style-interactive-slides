@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McKinsey-style interactive slides</title>
+<meta name="description" content="Turn an idea into McKinsey-style interactive slides: answer first, MECE storylines, action titles, adaptive diagrams and explorable maps, all in one HTML file.">
+<meta property="og:title" content="McKinsey-style interactive slides">
+<meta property="og:description" content="Answer first, MECE storylines, action titles, adaptive diagrams and explorable maps, all in one HTML file. Open the live examples.">
+<meta property="og:image" content="https://om-el.github.io/mckinsey-style-interactive-slides/images/guided-deck.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300008F'/%3E%3Cpath d='M19 6 11 26' stroke='%23FF1721' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Source+Code+Pro:wght@400..700&display=swap">
+<style>
+:root{
+  --blue:#00008F;--blue-100:#E3E5F6;--blue-200:#C6C9EC;--slash:#FF1721;
+  --teal:#027180;--ink:#161A33;--ink-2:#3B4058;--ink-soft:#5A5F75;
+  --paper:#FFFFFF;--bg:#F3F4F7;--rule:#E3E5EB;--rule-2:#C9CDD6;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",Arial,system-ui,sans-serif;--mono:"Source Code Pro",ui-monospace,Menlo,monospace;
+  --w:1180px;--pad:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+.kick{font:600 13px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 14px}
+.kick::before{content:"/";color:var(--slash);font-weight:700;margin-right:10px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:600 16px/1 var(--serif);color:var(--ink);text-decoration:none}
+.brand i{width:26px;height:26px;border-radius:6px;background:var(--blue);position:relative;flex:none}
+.brand i::after{content:"";position:absolute;left:12px;top:5px;width:3px;height:16px;background:var(--slash);border-radius:2px;transform:rotate(22deg)}
+.top nav{display:flex;gap:22px;align-items:center}
+.top nav a{font:600 15px/1 var(--sans);color:var(--ink-2);text-decoration:none}
+.top nav a:hover{color:var(--blue)}
+@media (max-width:640px){.top nav a.hide-s{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid var(--blue);transition:background .15s,color .15s}
+.btn.solid{background:var(--blue);color:#fff}
+.btn.solid:hover{background:#000066}
+.btn.line{background:#fff;color:var(--blue)}
+.btn.line:hover{background:var(--blue-100)}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,96px) 0 40px;background:linear-gradient(180deg,#fff 0%,#fff 55%,var(--bg) 55%)}
+.hero h1{font:400 clamp(40px,6.4vw,76px)/1.04 var(--serif);letter-spacing:-.015em;margin:0 0 22px;max-width:15ch}
+.hero h1 em{color:var(--blue);font-style:italic}
+.hero .lede{font:400 clamp(18px,2.1vw,22px)/1.5 var(--serif);color:var(--ink-2);max-width:40em;margin:0 0 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(36px,6vw,64px)}
+.shot{display:block;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--rule),0 24px 60px -20px rgba(22,26,51,.35);border:1px solid var(--rule);text-decoration:none}
+.shot .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;background:#F7F8FA;border-bottom:1px solid var(--rule)}
+.shot .bar b{width:11px;height:11px;border-radius:50%;background:var(--rule-2)}
+.shot .bar span{margin-left:10px;font:500 13px/1 var(--mono);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot:hover{box-shadow:0 1px 0 var(--rule),0 30px 70px -18px rgba(0,0,143,.35)}
+
+/* pillars */
+.pillars{background:var(--bg);padding:24px 0 clamp(48px,7vw,80px)}
+.pillars ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.pillars li{border-top:2px solid var(--ink);padding-top:16px}
+.pillars h3{font:600 20px/1.25 var(--serif);margin:0 0 6px}
+.pillars p{margin:0;color:var(--ink-2);font-size:16.5px}
+
+section.block{padding:clamp(56px,8vw,96px) 0}
+section.block h2{font:400 clamp(30px,4vw,46px)/1.1 var(--serif);letter-spacing:-.01em;margin:0 0 12px;max-width:22ch}
+section.block .sub{color:var(--ink-2);max-width:42em;margin:0 0 36px;font-size:18.5px}
+
+/* example cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px}
+.card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--blue-200);box-shadow:0 18px 40px -22px rgba(0,0,143,.45)}
+.card .img{aspect-ratio:16/10;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--rule)}
+.card .img img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font:600 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);background:var(--blue-100);border-radius:999px;padding:6px 10px}
+.tag.start{background:var(--blue);color:#fff}
+.card h3{font:600 21px/1.25 var(--serif);margin:6px 0 0}
+.card p{margin:0;color:var(--ink-2);font-size:16px}
+.card .go{margin-top:auto;padding-top:10px;font:600 15px/1 var(--sans);color:var(--blue)}
+
+/* interactions */
+.inter{background:var(--bg)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:30px}
+.duo a{text-decoration:none;color:var(--ink)}
+.duo .shot{margin-bottom:14px}
+.duo h3{font:600 20px/1.3 var(--serif);margin:0 0 4px}
+.duo p{margin:0;color:var(--ink-2);font-size:16px}
+
+/* phases */
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;counter-reset:ph;border-top:1px solid var(--rule-2)}
+.phases li{counter-increment:ph;padding:20px 18px 20px 0;border-bottom:1px solid var(--rule)}
+.phases li::before{content:counter(ph);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:600 14px/1 var(--sans);margin-bottom:12px}
+.phases b{display:block;font:600 18px/1.25 var(--serif)}
+.phases span{display:block;color:var(--ink-soft);font-size:15px;margin-top:4px}
+.phases .gate b::after{content:"you approve";display:inline-block;margin-left:8px;vertical-align:2px;font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:4px 7px}
+
+/* install */
+.install{background:var(--ink);color:#fff}
+section.install h2{color:#fff}
+section.install .sub{color:#C9CDE0}
+section.install .kick{color:#B9BEFF}
+.code{position:relative;background:#0D1026;border:1px solid #2A2F4D;border-radius:12px;padding:22px 22px;margin:0 0 18px;overflow-x:auto}
+.code pre{margin:0;font:500 15.5px/1.75 var(--mono);color:#E6E8F5;white-space:pre}
+.code pre .c{color:#8C92B8}
+.copy{position:absolute;top:12px;right:12px;border:1px solid #3A4066;background:#161A33;color:#C9CDE0;border-radius:8px;padding:7px 11px;font:600 13px/1 var(--sans);cursor:pointer}
+.copy:hover{color:#fff;border-color:#6A70A0}
+.install .note{color:#C9CDE0;font-size:16px;margin:0}
+.install .note a{color:#fff}
+
+footer{padding:36px 0 48px;color:var(--ink-soft);font-size:15px;border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer p{margin:0;max-width:52em}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><i aria-hidden="true"></i>McKinsey-style slides</a>
+    <nav aria-label="Page">
+      <a class="hide-s" href="#examples">Examples</a>
+      <a class="hide-s" href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/OM-EL/mckinsey-style-interactive-slides">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="kick">Open source · an agent skill</p>
+    <h1>Slides that make their point <em>on the first sheet.</em></h1>
+    <p class="lede">Give it an idea. It writes the story first (the answer, a MECE storyline, one action title per sheet), then builds an interactive deck where every reader picks their own depth. Each example below is one HTML file: open it and use the arrow keys.</p>
+    <div class="ctas">
+      <a class="btn solid" href="examples/studio-tour.html">Take the tour →</a>
+      <a class="btn line" href="#examples">See every example</a>
+    </div>
+    <a class="shot" href="examples/studio-tour.html" aria-label="Open the studio tour">
+      <div class="bar"><b></b><b></b><b></b><span>studio-tour.html</span></div>
+      <img src="images/guided-deck.png" width="2560" height="1600" alt="A guided deck: the menu of sheets on the left, the governing thought in large type on the right">
+    </a>
+  </div>
+</section>
+
+<section class="pillars" aria-label="What makes it different">
+  <div class="wrap">
+    <ul>
+      <li><h3>Answer first</h3><p>A governing thought, an SCQA and a MECE storyline, approved by you before any layout.</p></li>
+      <li><h3>The figure follows the question</h3><p>About fifty figure types, each chosen for the question the reader has at that moment.</p></li>
+      <li><h3>The reader picks the depth</h3><p>Steps, views, layers, detail levels, before and after, and maps you can pivot.</p></li>
+      <li><h3>One file, checked</h3><p>Opens in any browser, prints to A4, works offline. Checked before it is handed over.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="examples">
+  <div class="wrap">
+    <p class="kick">Live examples</p>
+    <h2>Open one and press the right arrow.</h2>
+    <p class="sub">Every deck below was built by the skill: decision proposals, hands-on workshops, an experience report, an explorable map and the figure kit. All of them are anonymised or fictional.</p>
+    <div class="cards">
+      <a class="card" href="examples/studio-tour.html">
+        <div class="img"><img src="images/interactive-figure.png" width="2560" height="1600" loading="lazy" alt="The studio tour, on its interactive figure sheet"></div>
+        <div class="body"><span class="tag start">Start here</span><h3>The studio tour</h3><p>Every feature in eight sheets: interactive figures, before and after, detail on demand, the map, a workshop and a decision ledger.</p><span class="go">Open the deck →</span></div>
+      </a>
+      <a class="card" href="examples/four-day-week/four-day-week.html">
+        <div class="img"><img src="images/four-day-week.png" width="2560" height="1600" loading="lazy" alt="The four-day experiment, opening sheet"></div>
+        <div class="body"><span class="tag">Decision proposal · full run</span><h3>The four-day experiment</h3><p>A fictional team asks for a shorter week. The skill's whole output is in the repo: storymap, brief, outline and deck.</p><span class="go">Open the deck →</span></div>
+      </a>
+      <a class="card" href="examples/decision-demo.html">
+        <div class="img"><img src="images/decision-proposal.png" width="2560" height="1600" loading="lazy" alt="A decision proposal opening on its recommendation"></div>
+        <div class="body"><span class="tag">Decision proposal</span><h3>Extend the assistant to every motor claim</h3><p>A steering-committee deck that opens on the recommendation and closes on the decision it asks for.</p><span class="go">Open the deck →</span></div>
+      </a>
+      <a class="card" href="examples/claims-demo.html">
+        <div class="img"><img src="images/claims-workshop.png" width="2560" height="1600" loading="lazy" alt="Claims triage, step by step: a hands-on workshop"></div>
+        <div class="body"><span class="tag">Hands-on workshop</span><h3>Claims triage, step by step</h3><p>One claim from first notice to payout: moves, hints, checkpoints and the gates a person signs.</p><span class="go">Open the deck →</span></div>
+      </a>
+      <a class="card" href="examples/identity-tour.html">
+        <div class="img"><img src="images/identity-tour.png" width="2560" height="1600" loading="lazy" alt="The deck method, step by step"></div>
+        <div class="body"><span class="tag">Hands-on workshop</span><h3>The deck method, step by step</h3><p>The skill's own method, walked on one example: from the first question to a file that reads, guides and prints.</p><span class="go">Open the deck →</span></div>
+      </a>
+      <a class="card" href="examples/migration-review.html">
+        <div class="img"><img src="images/experience-report.png" width="2560" height="1600" loading="lazy" alt="An experience report in French with a four-step method figure"></div>
+        <div class="body"><span class="tag">Experience report · FR</span><h3>Migrer Product X avec l'IA</h3><p>An application migration told as a story: the stakes, two paths, the method, the evidence and its limits.</p><span class="go">Open the deck →</span></div>
+      </a>
+      <a class="card" href="examples/map-demo/map.html">
+        <div class="img"><img src="images/explorable-map.png" width="2560" height="1600" loading="lazy" alt="An explorable map, platforms across and roles down"></div>
+        <div class="body"><span class="tag">Explorable map</span><h3>An agentic SDLC on one stack</h3><p>Pivot any two dimensions, follow numbered paths, compare options and see the coverage gaps.</p><span class="go">Open the map →</span></div>
+      </a>
+      <a class="card" href="examples/figures/kit-gallery.html">
+        <div class="img"><img src="images/figure-kit-matrix.png" width="2560" height="1720" loading="lazy" alt="A scoring matrix and a coverage heatmap from the figure kit"></div>
+        <div class="body"><span class="tag">Figure kit</span><h3>Every figure type in the kit</h3><p>Architectures, gate chains, lanes, matrices, heatmaps, rulers, milestones, waterfalls, 2 × 2s, unit grids and bars.</p><span class="go">Open the gallery →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block inter" aria-labelledby="inter-h">
+  <div class="wrap">
+    <p class="kick">Interaction, only where it helps</p>
+    <h2 id="inter-h">One drawing answers the second question.</h2>
+    <p class="sub">Interaction earns its place when it answers a second question without a second figure. Everything still reads complete in print.</p>
+    <div class="duo">
+      <a href="examples/studio-tour.html#layers"><span class="shot"><img src="images/interactive-figure.png" width="2560" height="1600" loading="lazy" alt="An architecture figure in its target view, with the detail level raised"></span><h3>Today or target, overview or detail</h3><p>Switch the view, raise the detail, add a layer, walk the numbered steps.</p></a>
+      <a href="examples/studio-tour.html#beforeafter"><span class="shot"><img src="images/before-after.png" width="2560" height="1600" loading="lazy" alt="A legacy and a rebuilt screen side by side"></span><h3>Before and after, both in sight</h3><p>The switch dims one side instead of hiding it.</p></a>
+      <a href="examples/map-demo/map.html#path/code"><span class="shot"><img src="images/map-path.png" width="2560" height="1600" loading="lazy" alt="One numbered path through the map, with gaps in red"></span><h3>Follow one path through the system</h3><p>What runs today, what comes later, what is still to build.</p></a>
+      <a href="examples/studio-tour.html#room"><span class="shot"><img src="images/workshop.png" width="2560" height="1600" loading="lazy" alt="Default choices with a column for the room's answers"></span><h3>Settle the choices in the room</h3><p>Defaults on the table, a column for the room, a ledger that copies as Markdown.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <p class="kick">How it works</p>
+    <h2>Seven phases. You approve the story before it is styled.</h2>
+    <p class="sub">The skill thinks the way a strategy consultant does before opening a slide tool, then does the heavy lifting.</p>
+    <ol class="phases">
+      <li><b>Analyse</b><span>a storymap of the subject</span></li>
+      <li class="gate"><b>Brief</b><span>governing thought, SCQA, MECE</span></li>
+      <li><b>Storyline</b><span>one action title per sheet</span></li>
+      <li><b>Figures</b><span>question → type → engine</span></li>
+      <li><b>Copy</b><span>plain English, sourced numbers</span></li>
+      <li><b>Build</b><span>one self-contained HTML file</span></li>
+      <li><b>Check</b><span>a checker, then a look at desk and phone width</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block install" id="install">
+  <div class="wrap">
+    <p class="kick">Install</p>
+    <h2>Two commands, then ask for a deck.</h2>
+    <p class="sub">The skill is a Claude Code plugin. Add the marketplace, install it, and give it a subject.</p>
+    <div class="code"><button class="copy" type="button" data-copy="code-install">Copy</button><pre id="code-install">/plugin marketplace add OM-EL/mckinsey-style-interactive-slides
+/plugin install mckinsey-style-slides@mckinsey-style-slides
+
+<span class="c"># then</span>
+/mckinsey-style-slides:deck Should our support team move to a four-day week?</pre></div>
+    <p class="note">Or simply ask for <em>"McKinsey-style slides about …"</em>. Requirements, commands and the method are in the <a href="https://github.com/OM-EL/mckinsey-style-interactive-slides#readme">README</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Not affiliated with or endorsed by McKinsey &amp; Company. "McKinsey-style" describes the storytelling method the skill follows: answer first, MECE groupings, one message per slide. Every example is anonymised or fictional.</p>
+    <a href="https://github.com/OM-EL/mckinsey-style-interactive-slides">Source on GitHub</a>
+  </div>
+</footer>
+
+<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-copy]");
+  if (!b) return;
+  var src = document.getElementById(b.getAttribute("data-copy"));
+  var text = src.innerText;
+  var done = function (ok) { b.textContent = ok ? "Copied" : "Select and copy"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+  try { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); }
+  catch (err) { done(false); }
+});
+</script>
+</body>
+</html>
