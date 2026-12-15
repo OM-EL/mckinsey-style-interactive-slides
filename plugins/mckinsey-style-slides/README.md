@@ -59,13 +59,14 @@ skills/mckinsey-style-slides/
   assets/studio-workshop.js      kept inputs, the decision ledger, the composer
   assets/studio-map.*            the explorable map: page, styles, runtime
   scripts/build.py            deck source → one self-contained HTML file
-  scripts/check.py            structural checks of a deck
+  scripts/check.py            structural checks of one or several decks
   scripts/diagram.py          JSON → the ten built-in figure types
   scripts/figkit.py           Python figure kit (architecture, matrices, lanes, rulers, …)
   scripts/build_map.py        YAML or JSON → an explorable map, with validation
   scripts/embed_figure.py     a diagram-design figure → a deck figure
   scripts/setup_diagram_design.py   the brand profile for diagram-design
-  scripts/shoot.py            screenshots at desk and phone widths, to look at the result
+  scripts/shoot.py            screenshots at desk and phone widths, the print PDF, and a report of
+                              script errors and sideways panning
   templates/                  storymap, story brief, outline, deck source, figure.py, map.yaml
   examples/                   identity-tour, studio-tour, migration-review, decision-demo, claims-demo,
                               four-day-week (every artefact), figures/kit-gallery.html, map-demo/
@@ -79,6 +80,7 @@ python3 examples/figures-src/kit_gallery.py                            # every k
 python3 scripts/build_map.py examples/map-demo/map.yaml examples/map-demo/map.html
 python3 scripts/build.py examples/studio-tour.src.html examples/studio-tour.html
 python3 scripts/check.py examples/studio-tour.html
+python3 scripts/shoot.py examples/studio-tour.html --all --pdf        # every sheet at 1440px and 390px, and the print version
 open examples/studio-tour.html        # arrows to move; every figure has an Enlarge button
 open "examples/map-demo/map.html#path/code"
 ```
@@ -103,4 +105,6 @@ groupings, one message per slide.
 Every example is anonymised or fictional: the migration review (in French)
 tells the case of Product X at Company Y; the map demo and the figure gallery
 are illustrative architectures of Company X; the four-day-week case is
-invented. No company, team or product is named.
+invented. No client, team or internal product is named; the tools that appear
+in the illustrative architectures (Jira, GitHub, OpenShift and the like) are
+public products.

@@ -1,7 +1,7 @@
 {
   "name": "mckinsey-style-slides",
   "description": "Turn an idea into McKinsey-style interactive slides in Company X's identity. Analyse the idea, write the story brief, choose the figure for each question, then build: a guided interactive deck (map, steps, moves, margin, decisions, print), static figures (ten built-in types, an architecture kit, the 44 diagram-design types in the brand skin), interactive figures (steps, views, layers, focus, detail levels, a narrow drawing for phones) and multi-dimension explorable maps (pivot any two dimensions, nested boxes, typed relations, numbered paths, comparisons, coverage). One self-contained HTML file each, checked before it is handed over.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Company X"
   },

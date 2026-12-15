@@ -60,7 +60,8 @@ The figure kit writes all of these from keyword arguments
   (`#v=target&l=controls&d=2&f=gateway&s=3`), so a link can open the figure
   exactly as you want it discussed.
 - Print: every layer on, the highest detail, no selection, steps off,
-  compare sides both full, every pick detail listed under the figure.
+  compare sides both full, every pick detail listed under the figure (three
+  across from seven on), and a figure wider than the page scaled down to it.
 - Reduced motion: no transitions, no flow dots, no pulses.
 
 ## 4. Motion
@@ -74,5 +75,7 @@ attention, and everything stops under reduced motion and in print.
 
 `scripts/check.py` validates the spec JSON, steps against their elements,
 compare sides, pick items against their details, and the composer rules.
+`scripts/shoot.py figure.page.html --pdf` renders it at 1440px and 390px,
+prints it, and reports script errors and a page that pans sideways.
 Then look at it: walk every step, switch every view, select the focal box, and
 open the figure at 390px.

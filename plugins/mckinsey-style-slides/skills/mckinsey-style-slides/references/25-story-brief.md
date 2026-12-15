@@ -1,4 +1,4 @@
-# The story brief (between phase 1 and phase 2)
+# Phase 2: write the story brief
 
 The storymap says *what* the subject is. The story brief says *how it will be
 told*, and lets someone approve the story before a single slide is built. It
@@ -178,5 +178,5 @@ Read every action title and SCQA sentence aloud, then run two tests.
 ## 11. From brief to outline
 
 Each line of section 9 becomes one sheet in `outline.md`, in thread order,
-with its figure decision (phase 3) and its sheet type (slide layout, document
+with its figure decision (phase 4) and its sheet type (slide layout, document
 sheet or step). The brief stays next to the deck as its rationale.
