@@ -37,9 +37,15 @@ CELL = {"y", "p", "n", "-"}
 
 
 def load_file(p):
-    text = p.read_text(encoding="utf-8")
+    try:
+        text = p.read_text(encoding="utf-8")
+    except OSError as e:
+        sys.exit(f"{p}: cannot read the map data ({e.strerror or e})")
     if p.suffix == ".json":
-        return json.loads(text)
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError as e:
+            sys.exit(f"{p}: not valid JSON at line {e.lineno}, column {e.colno}: {e.msg}")
     try:
         import yaml
     except ImportError:
@@ -73,8 +79,13 @@ def load(src):
             if not isinstance(part, dict):
                 sys.exit(f"{f}: a part must be a mapping")
             data = merge(data, part)
+        if not data:
+            sys.exit(f"{p}: no .yaml, .yml or .json part in this folder")
         return data
-    return load_file(p)
+    data = load_file(p)
+    if not isinstance(data, dict):
+        sys.exit(f"{p}: the map data must be a mapping (meta, dimensions, nodes, ...), not a {type(data).__name__}")
+    return data
 
 
 def inline(s):
@@ -135,6 +146,9 @@ def normalise(d):
     statuses = dict(STATUSES); statuses.update(d.get("statuses") or {})
     nodes, ids = [], {}
     for n in d.get("nodes") or []:
+        if not isinstance(n, dict):
+            err.append(f"node {n!r}: a node is a mapping with at least an id")
+            continue
         nid = str(n.get("id", ""))
         if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]*$", nid):
             err.append(f"node id {nid!r}: use letters, digits, dot, dash, underscore")
@@ -151,6 +165,9 @@ def normalise(d):
         if n["status"] not in statuses:
             err.append(f"node {nid}: unknown status {n['status']!r} (add it under statuses:)")
         at = {}
+        if n.get("at") and not isinstance(n["at"], dict):
+            err.append(f"node {nid}: at must be a mapping of dimension to value(s)")
+            n["at"] = {}
         for k, v in (n.get("at") or {}).items():
             if k not in values:
                 err.append(f"node {nid}: at.{k} is not a dimension")
@@ -175,23 +192,31 @@ def normalise(d):
         nodes.append(n)
     for n in nodes:
         par = n.get("in")
-        if par:
-            if str(par) not in ids:
-                err.append(f"node {n['id']}: in = {par!r} is not a node")
-                n["in"] = None
-            else:
-                n["in"] = str(par)
-                # a child without its own position takes its parent's
-                for k, v in ids[n["in"]]["at"].items():
-                    n["at"].setdefault(k, list(v))
+        if par and str(par) not in ids:
+            err.append(f"node {n['id']}: in = {par!r} is not a node")
+            par = None
+        n["in"] = str(par) if par else None
     for n in nodes:   # parent cycles
-        seen, p = {n["id"]}, n.get("in")
+        chain, p = [n["id"]], n["in"]
         while p:
-            if p in seen:
-                err.append(f"node {n['id']}: its 'in' chain loops ({' > '.join(seen)})")
+            if p in chain:
+                err.append(f"node {n['id']}: its 'in' chain loops ({' > '.join(chain + [p])})")
                 n["in"] = None
                 break
-            seen.add(p); p = ids[p].get("in")
+            chain.append(p); p = ids[p]["in"]
+    placed = set()
+
+    def place(n):
+        """A child without its own position takes its parent's, whatever the depth and the order in the file."""
+        if n["id"] in placed:
+            return
+        placed.add(n["id"])
+        if n["in"]:
+            place(ids[n["in"]])
+            for k, v in ids[n["in"]]["at"].items():
+                n["at"].setdefault(k, list(v))
+    for n in nodes:
+        place(n)
     rtypes = {}
     for k, v in (d.get("relation_types") or {}).items():
         v = v or {}

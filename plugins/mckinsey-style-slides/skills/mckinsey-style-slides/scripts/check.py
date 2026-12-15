@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Structural check of a built (or source) deck. Exit 1 on errors.
 
-usage: check.py deck.html
+usage: check.py deck.html [more.html ...]
 
 Checks: unique ids; every internal #link resolves; every sheet has a
 data-flow-name; copy buttons have their code[data-cmd]; values used in commands
@@ -10,8 +10,11 @@ data-gate; hints start hidden; figures have a title; no saturated inline colour;
 non-gate moves have a footer; slides have an action title; tabs point at
 their panels; click-through figures have their steps; interactive figure specs
 and composer rules are valid JSON; selections, picks, compare sides and kept
-inputs line up. The 16:9 fit of each slide is checked at runtime (red outline),
-not here: look at the deck.
+inputs line up; images have an alt text; a built deck has its styles and
+runtime inlined and pulls in no separate file (web fonts apart).
+
+This reads the HTML only. What needs a browser is in shoot.py: script errors,
+a page that pans sideways on a phone, a slide taller than 16:9.
 """
 import json, re, sys
 from html.parser import HTMLParser
@@ -41,7 +44,12 @@ class Scan(HTMLParser):
 
 
 def main(path):
-    src = open(path, encoding='utf-8').read()
+    try:
+        with open(path, encoding='utf-8') as f:
+            src = f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        print(f'ERROR cannot read {path} ({getattr(e, "strerror", None) or e})')
+        return 1
     s = Scan(); s.feed(src)
     err, warn = [], []
     ids = {}
@@ -137,6 +145,19 @@ def main(path):
         if 'data-key' in a:
             if a['data-key'] in keys: err.append(f'line {ln}: data-key "{a["data-key"]}" is used twice (line {keys[a["data-key"]]})')
             keys[a['data-key']] = ln
+    # one file, readable by everyone
+    built = not re.search(r'<!--\s*@(css|js|include)\b', src)
+    if built and sheets:
+        if not any(t == 'style' for t, a, ln in s.els): err.append('no <style>: the deck was built without its <!-- @css --> marker')
+        if not any(t == 'script' and 'src' not in a and (a.get('type') or 'text/javascript') in ('text/javascript', 'module') for t, a, ln in s.els):
+            warn.append('no script: built without the <!-- @js --> marker, every sheet shows at once and nothing reacts')
+    for t, a, ln in s.els:
+        if t == 'img' and 'alt' not in a:
+            warn.append(f'line {ln}: image without alt text (alt="" if it is decoration)')
+        ref = a.get('src') if t in ('img', 'script', 'iframe', 'video', 'audio', 'source') else \
+            a.get('href') if t == 'link' and 'stylesheet' in (a.get('rel') or '') else None
+        if built and ref and not ref.startswith(('data:', '#')) and not re.match(r'https://fonts\.(googleapis|gstatic)\.com/', ref):
+            warn.append(f'line {ln}: <{t}> loads "{ref[:60]}": a separate file, the deck no longer travels alone')
     for w in warn: print('warn ', w)
     for e in err: print('ERROR', e)
     print(f'{len(sheets)} sheets, {len(moves)} moves, {len(cmds)} commands, {len(vars_)} values: '
@@ -145,5 +166,10 @@ def main(path):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2: sys.exit(__doc__)
-    sys.exit(main(sys.argv[1]))
+    files = sys.argv[1:]
+    if not files or files[0] in ('-h', '--help'): sys.exit(__doc__)
+    bad = 0
+    for f in files:
+        if len(files) > 1: print(f'== {f}')
+        bad |= main(f)
+    sys.exit(bad)
