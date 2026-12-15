@@ -13,7 +13,7 @@ usage: embed_figure.py <diagram.html | diagram.svg> <out.html> [--caption "…"]
 
 Include the result in a deck source with <!-- @include figures/<name>.html -->.
 """
-import argparse, glob, html, os, re, subprocess, sys, tempfile
+import argparse, glob, os, re, subprocess, sys, tempfile
 
 
 def export_svg(src):
@@ -22,8 +22,15 @@ def export_svg(src):
     if not hits:
         sys.exit('diagram-design is not installed. Export its SVG by hand, or pass an .svg file.')
     out = tempfile.NamedTemporaryFile(suffix='.svg', delete=False).name
-    subprocess.run([sys.executable, hits[0], src, out], check=True, stdout=subprocess.DEVNULL)
-    return open(out, encoding='utf-8').read()
+    try:
+        r = subprocess.run([sys.executable, hits[0], src, out], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        if r.returncode:
+            sys.exit(f'diagram-design could not export {src}: {(r.stderr or "").strip().splitlines()[-1:] or r.returncode}')
+        with open(out, encoding='utf-8') as f:
+            return f.read()
+    finally:
+        if os.path.exists(out):
+            os.remove(out)
 
 
 def main():
@@ -32,8 +39,16 @@ def main():
     ap.add_argument('--caption', default='')
     ap.add_argument('--min', type=int, default=0, help='min rendered width in px before scrolling (default: viewBox width x 0.75)')
     a = ap.parse_args()
-    svg = open(a.src, encoding='utf-8').read() if a.src.endswith('.svg') else export_svg(a.src)
+    if not os.path.isfile(a.src):
+        sys.exit(f'embed_figure: no diagram at {a.src}')
+    if a.src.endswith('.svg'):
+        with open(a.src, encoding='utf-8') as f:
+            svg = f.read()
+    else:
+        svg = export_svg(a.src)
     svg = re.sub(r'^<\?xml[^>]*>\s*', '', svg.strip())
+    if '<svg' not in svg:
+        sys.exit(f'embed_figure: no <svg> found in {a.src}')
     m = re.search(r'viewBox="([\d.\s-]+)"', svg)
     vw = float(m.group(1).split()[2]) if m else 960
     problems = []
@@ -47,7 +62,10 @@ def main():
     cap = f'<figcaption class="figcap">{a.caption}</figcaption>' if a.caption else ''
     fig = (f'<figure class="figbox dd"><div class="dd-scroll" style="--dd-min:{mn}px;--dd-max:{vw:.0f}px">'
            f'{svg}</div>{cap}</figure>\n')
-    open(a.out, 'w', encoding='utf-8').write(fig)
+    if os.path.dirname(a.out):
+        os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    with open(a.out, 'w', encoding='utf-8') as f:
+        f.write(fig)
     print(f'figure -> {a.out} (viewBox {vw:.0f}px, scrolls under {mn}px)')
 
 

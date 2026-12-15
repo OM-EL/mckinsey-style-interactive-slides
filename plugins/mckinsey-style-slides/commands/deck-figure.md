@@ -9,4 +9,5 @@ sentence is better. Then pick the engine: built-in (scripts/diagram.py), the fig
 (scripts/figkit.py, references/32-figure-kit.md), diagram-design in the brand profile, or Mermaid for
 a Markdown document (references/35-doc-figures.md). Add interaction only if it answers a second
 question (references/33-interactive-figures.md). Fix every WARN line, then render it with
-scripts/shoot.py at its real size and at 390px and look at it before reporting.
+scripts/shoot.py at its real size and at 390px, clear what it reports and look at it before
+reporting.

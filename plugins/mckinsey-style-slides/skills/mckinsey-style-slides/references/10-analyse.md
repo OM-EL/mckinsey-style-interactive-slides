@@ -38,7 +38,7 @@ Answer each in one or two lines.
    - a *journey* (a person through time),
    - a *comparison* (options against criteria),
    - a *story of an event* (what happened, why, what changes).
-   The spine decides the archetype in phase 2 and the main figure in phase 3.
+   The spine decides the archetype in phase 3 and the main figure in phase 4.
 6. **Actors.** Who or what acts? Group them into at most three kinds, plus
    "things". The reference used *a person decides / the AI works / plain code
    checks*. For a claims deck: *handler / assistant / rules engine*. For an

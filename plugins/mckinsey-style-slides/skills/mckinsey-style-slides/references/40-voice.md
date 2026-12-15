@@ -1,4 +1,4 @@
-# Phase 4: write the copy
+# Phase 5: write the copy
 
 The reference deck reads easily because every sentence does one job. These
 rules come from its text (about 6,000 lines) and apply to every archetype.

@@ -1,4 +1,4 @@
-# Phase 2: shape the storyline
+# Phase 3: shape the storyline
 
 Goal: turn the storymap into an outline, one line per sheet, before writing
 any prose. Output: `outline.md` (template in `templates/outline.md`).
@@ -223,7 +223,7 @@ itself never contains the exact text: that is what makes "try first" real.
 ## 7. Output: the outline
 
 ```
-# <deck title>  ·  archetype: <A-G>  ·  one sentence: "<…>"
+# <deck title>  ·  archetype: <A-I>  ·  one sentence: "<…>"
 ## Part 1: <story in one sentence>
 - [cover] idea: … | figure: flow (spine) | takeaway: …
 - [step 1.0] idea: … | moves: a do "…", b read "…" | figure: none | takeaway: …
@@ -233,5 +233,5 @@ itself never contains the exact text: that is what makes "try first" real.
 - [glossary] 12 terms
 ```
 
-Review it against the sequencing rules before phase 3. Moving a sheet in the
+Review it against the sequencing rules before phase 4. Moving a sheet in the
 outline costs a minute; moving it after writing costs an hour.

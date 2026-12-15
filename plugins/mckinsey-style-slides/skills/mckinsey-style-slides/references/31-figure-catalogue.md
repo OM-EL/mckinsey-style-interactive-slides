@@ -15,7 +15,7 @@ refer to `33-interactive-figures.md`.
 
 | Type | The reader asks | Encoding | Engine | Interaction that fits | Example |
 |---|---|---|---|---|---|
-| Flow | In what order does it happen? | boxes by actor, arrows, gate badges | D `flow` | steps | `examples/migration-review` |
+| Flow | In what order does it happen? | boxes by actor, arrows, gate badges | D `flow` | steps | `examples/migration-review.html` |
 | Gate chain with brackets | Which checks pass, and which one does nobody run? | ✓ green / ✕ red boxes; brackets under groups: measured vs not measured; a teal case line | K `node` + `bracket` + `chip` | steps | `figures/kit-gates.html` |
 | Method spine with decisions | How does the method run, where does a person decide, where do you go back? | phase boxes, a decision diamond, YES green, NO dashed back; the last phase pulses | K `diamond` + `arrow` | steps in build mode | `figures/kit-method.html` |
 | Decision gauntlet | Should we build this at all, and if not, what instead? | a vertical chain of diamonds; each NO exits right to a "simpler alternative" box | K `diamond` | none | storyteller kit framework page |
@@ -52,7 +52,7 @@ refer to `33-interactive-figures.md`.
 | Scope by containment | What can one actor see, and what stays invisible? | nested containers; invisible siblings greyed | K or DD nested | focus | tech-architecture page |
 | Small core in a big platform | How small is the AI part compared with what surrounds it? | a dashed platform container; the agent as one small node; share pills | K | none | framework page |
 | Layered input stack | What goes into one call, in which layers? | bands FIXED / TEMPLATE / UPSTREAM / EVIDENCE merging into one assembly | D `stack` or K | layers | tech-architecture page |
-| Stack | What relies on what? | layers | D `stack` | none | `examples/decision-demo` |
+| Stack | What relies on what? | layers | D `stack` | none | `examples/decision-demo.html` |
 | Hub | What belongs to this thing? | centre + satellites | D `hub` | none | built-in gallery |
 | Anatomy with callouts | What is this one object made of? | a central card with leader lines to labelled callouts | K | focus | product-vision page |
 | Homes / containment (doc) | Where does each kind of thing live? | subgraphs by lifetime; a red dashed NOT node | MM | none | atlas FACTORY-ARCHITECTURE |
@@ -66,8 +66,8 @@ refer to `33-interactive-figures.md`.
 | Verdict / comparison table | Options side by side, with our verdict and why | `table.compare`, `.pill` verdicts, `.mk` marks, the chosen column in blue | H | links to the map | atlas guide; map Compare view |
 | Taxonomy columns with verdicts | Every option, classified by one dimension, with our verdict | column zones = classes; stacked nodes; CHOSEN / OPTION / LATER / NOT NEEDED pills | K `node(verdict=)` | focus | atlas `harness-types` |
 | 2 × 2 with bubbles | Which first? | effort × impact; radius = a third metric; at most ~6; one quadrant tinted; direct labels | K `bubbles` (or D `matrix` without size) | none | `figures/kit-bubbles.html` |
-| Choice points with a room column | For each choice: default, options, what would change it, what the room says | a table with an input column | H `.choices` | inputs kept | `examples/studio-tour` |
-| Composer | Does the flow I propose exist, what does it need, what is closest? | three selects → a verdict card with a chain, needs and the closest routes | H `[data-composer]` | live | `examples/studio-tour` |
+| Choice points with a room column | For each choice: default, options, what would change it, what the room says | a table with an input column | H `.choices` | inputs kept | `examples/studio-tour.html` |
+| Composer | Does the flow I propose exist, what does it need, what is closest? | three selects → a verdict card with a chain, needs and the closest routes | H `[data-composer]` | live | `examples/studio-tour.html` |
 | Comparison on the map | Same as the table, then where each sits | the map's Compare view, then "Show these on the map" with verdict pills | M | full | `examples/map-demo` |
 
 ## 5. Quantity and change
@@ -82,7 +82,7 @@ refer to `33-interactive-figures.md`.
 | Crossover share curve | How does new vs inherited effort change as cases accumulate? | two complementary lines labelled at their ends | DD line | none | framework page |
 | Budget block | How is a fixed budget divided? | proportional spans in one row | MM `block-beta` or H | none | atlas FACTORY-ARCHITECTURE |
 | Score roll-up | How do item scores roll up to one verdict? | criterion bars → section bars → a score pill → decision chips | K | steps | product-vision page |
-| Key numbers | What are the key numbers? | 3 to 5 big values, each with a meaning and a source; bad news in red | H `.facts` + count-up | count-up | `examples/migration-review` |
+| Key numbers | What are the key numbers? | 3 to 5 big values, each with a meaning and a source; bad news in red | H `.facts` + count-up | count-up | `examples/migration-review.html` |
 
 ## 6. Time and order
 
@@ -102,13 +102,13 @@ refer to `33-interactive-figures.md`.
 | Coverage on the map | Which values does nothing cover? | boxes × the values of any dimension; an empty column = a gap | M Coverage | full | `examples/map-demo` |
 | Grouped catalogue | Every route from each source: verdict, mechanism, actor, landing | grouped rows with pills, cut text | K + `raw` or H table | none | atlas `every-way-in` |
 | Ladder | All end states, lightest to heaviest, and which are gates | numbered rows; gate rows banded blue | K or H | none | atlas `every-way-out` |
-| Status-tagged reserves | What is not proven yet, and what kind of gap is each? | a label, a coloured status chip, one sentence | H `dl.reserves` | none | `examples/migration-review` |
+| Status-tagged reserves | What is not proven yet, and what kind of gap is each? | a label, a coloured status chip, one sentence | H `dl.reserves` | none | `examples/migration-review.html` |
 
 ## 8. Before and after, and position among many
 
 | Type | The reader asks | Encoding | Engine | Interaction | Example |
 |---|---|---|---|---|---|
-| Before / after, both in sight | How different is the new one? | two panels with the same values; the chosen full, the other dimmed | H `[data-compare]` | compare | `examples/studio-tour` |
+| Before / after, both in sight | How different is the new one? | two panels with the same values; the chosen full, the other dimmed | H `[data-compare]` | compare | `examples/studio-tour.html` |
 | Stacked A/B pipelines | What changes when a readable artefact sits in between? | two pipelines in one frame, a trust boundary, a checkpoint pill above | K | views | Product X deck |
 | Convergence and one divergence | Do independent sources agree, and where exactly do they differ? | a row of shared steps, verdict under each; one fork into two branch panels | K | focus | Product X deck |
 | Drift with a governed toggle | How does a small early difference compound, and what does governance do? | two runs either side of an intended spine; Δ pills; a cone | K (two views) | views | product-vision page |

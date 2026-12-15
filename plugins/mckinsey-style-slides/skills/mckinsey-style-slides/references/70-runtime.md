@@ -88,15 +88,22 @@ Inlines the CSS (`studio-deck.css` then `studio-figure.css`, replacing `{{FOOTER
 in the print footer with the `<title>`), the JS (`studio-deck.js`,
 `studio-figure.js`, `studio-workshop.js`) and every `<!-- @include path -->`
 (relative to the source, then to `assets/`). It refuses a runtime file that
-contains `</script`, which would end the inlined script early. The output is one file; images should be `data:` URIs or
-files next to it.
+contains `</script`, which would end the inlined script early, stops with one
+line when the source or an include is missing, and warns when the source does
+not have exactly one `<!-- @css -->` and one `<!-- @js -->`. The output is one
+file; images should be `data:` URIs or files next to it (`check.py` warns on
+the second: such a deck no longer travels alone).
 
 ## 9. Print
 
 Print (button `[data-print]` or the browser) gives an A4 workbook: every
 sheet on its own page, rail and bar hidden, all hints and folds open,
 facilitator notes shown, fields as lines to write on, footer with title and
-page numbers. Check it once in the print preview before handing a deck over.
+page numbers. A figure wider than the page scales down to it instead of
+scrolling, a wide table goes back to its full width, and the details of a
+`[data-pick]` figure are all listed (three across from seven on). Check it
+once before handing a deck over: `python3 scripts/shoot.py deck.html --pdf`
+writes the print version next to the screenshots.
 
 ## 10. Without JavaScript
 
@@ -141,3 +148,28 @@ two views come from it.
   16:9 gets `data-overflow`, a console warning, and a red dashed outline in
   present mode. Fix the content.
 - Print: slides print in the reading view (one per page, source and notes in the margin).
+
+## 12. Look at it: `scripts/shoot.py`
+
+    python3 scripts/shoot.py deck.html --all --pdf --out shots
+    python3 scripts/shoot.py deck.html#<sheet> map.html#path/<id> figure.page.html --widths 1440,390
+
+Headless Chrome renders each target at each width and writes
+`shots/<file>-<sheet>-<width>.png`. A name without a `#` is the first sheet;
+`--all` expands a deck to every sheet; `--pdf` adds the print version of each
+file; `--scale 2` doubles the pixels for a document; `--wait` gives slow pages
+more time. Each page is loaded in a frame of exactly the width asked for,
+because a headless window cannot be narrower than about 500px: without the
+frame a "390px" shot is a 500px layout cut on the right.
+
+While it renders, it reads what a still image does not show and prints it
+under the shot:
+
+| Line | Means | Do |
+|---|---|---|
+| `ERROR script: …` | the page threw: part of the runtime did not start | fix it; the run exits 1 |
+| `WARN  at 390px the page is 472px wide and pans sideways: table.choices (472px)` | an element is wider than the screen and has no scroll box of its own | give it one (`.dd-scroll`, `overflow-x:auto`) or a narrow twin |
+| `WARN  slide #s4 is taller than 16:9 at 1440px: …` | the fit check of section 11 | cut content, never shrink type |
+| `note  console: …` | anything else the page logged | read it |
+
+The last line counts shots, failures, script errors and warnings.

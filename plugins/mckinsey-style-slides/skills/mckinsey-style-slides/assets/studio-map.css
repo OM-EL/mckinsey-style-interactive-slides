@@ -270,4 +270,5 @@ path.t-good{stroke:var(--good)} polygon.t-good{fill:var(--good)}
   .mgrid-wrap,.mtable-wrap{overflow:visible;max-height:none;border:0}
   .mcard{position:static;box-shadow:none;width:auto;max-height:none;margin:12px 16px}
   .mcolh,.mrowh,.mcorner{position:static}
+  .mnode,.mrowh,.mrowg,.mleg,.mpcard,.ms-steps>li{break-inside:avoid}
 }

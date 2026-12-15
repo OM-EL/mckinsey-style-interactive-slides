@@ -354,7 +354,6 @@ class Fig:
         col = {"good": GOOD, "stop": STOP, "info": SOFT, "accent": ACCENT, "agent": TEAL}[kind]
         t = -1 if up else 1
         d = f"M{x1},{y - 6 * t} L{x1},{y} L{x2},{y} L{x2},{y - 6 * t}"
-        lw = len(text) * CW["lbl"] + 12
         inner = (f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.4"/>'
                  f'<text class="lbl" x="{(x1 + x2) / 2:.1f}" y="{y + 16 * t + (4 if not up else 0):.1f}" text-anchor="middle" fill="{col}" font-weight="600">{esc(text)}</text>')
         self._fit(text, "lbl", x2 - x1 + 40, "bracket")
@@ -551,7 +550,6 @@ class Fig:
             label, dv = st[0], st[1]
             good = st[2] if len(st) > 2 else (dv >= 0) == (better == "up")
             bx = bar(i, run, run + dv, GOOD if good else STOP, fmt(dv), label)
-            nxt = x + (i + 1) * (bw + 14)
             out.append(f'<line x1="{bx - 14 + 0:.1f}" y1="{sy(run):.1f}" x2="{bx:.1f}" y2="{sy(run):.1f}" stroke="{MUTED}" stroke-dasharray="3,3"/>')
             run += dv
         bx = bar(n - 1, base, end[1], ACCENT, f"{end[1]:g}", end[0])
@@ -586,7 +584,6 @@ class Fig:
     def unit_grid(self, x, y, cols, items, size=22, gap=5, legend=None):
         """One square per unit (an app, a team, a case). items: [{tone, id, label, ring, pick}]: tone G A R N B T.
         Real cases ring in ink; say in the caption which units are illustrative."""
-        out = []
         for i, it in enumerate(items):
             r, c = divmod(i, cols)
             ux, uy = x + c * (size + gap), y + r * (size + gap)
