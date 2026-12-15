@@ -176,7 +176,7 @@ open "examples/map-demo/map.html#path/code"
 |---|---|
 | The method: analyse, story brief, storyline, figures, voice, build, check | `SKILL.md` and `references/` |
 | The figure catalogue: about fifty types by reader question | `references/31-figure-catalogue.md` |
-| The deck kit: styles, runtime, build and check | `assets/studio-deck.*`, `scripts/build.py`, `scripts/check.py` |
+| The deck kit: styles, runtime, build and check | `assets/studio-deck.*`, `scripts/build.py`, `scripts/check.py`, `scripts/shoot.py` |
 | Figures: the built-in engine and the Python figure kit | `scripts/diagram.py`, `scripts/figkit.py` |
 | Interactive figures | `assets/studio-figure.*`, `references/33-interactive-figures.md` |
 | Explorable maps | `assets/studio-map.*`, `scripts/build_map.py`, `references/34-maps.md` |
@@ -188,7 +188,7 @@ Paths are relative to [`plugins/mckinsey-style-slides/skills/mckinsey-style-slid
 ## Requirements
 
 - Python 3.9+, standard library only. PyYAML is needed only to read YAML maps; JSON works without it.
-- Google Chrome or Chromium, only for the screenshot check.
+- Google Chrome or Chromium, only for `scripts/shoot.py`: screenshots at desk and phone widths, the print PDF, and a report of script errors and pages that pan sideways.
 - Fonts load from Google Fonts and fall back to Georgia and Arial offline.
 - [diagram-design](https://github.com/cathrynlavery/diagram-design) is optional and adds 44 more diagram types; the built-in engine and the figure kit work without it.
 
@@ -204,7 +204,7 @@ Yes. Colours and type are CSS tokens at the top of `assets/studio-deck.css`, and
 Yes. Every deck, figure and map is a single file with its styles and scripts inlined.
 
 **Are the examples real?**<br>
-They are anonymised or fictional. No company, team or product is named, and illustrative numbers are labelled as such.
+They are anonymised or fictional. No client, team or internal product is named; the tools in the illustrative architectures (Jira, GitHub, OpenShift and the like) are public products, and illustrative numbers are labelled as such.
 
 **Why "McKinsey-style"?**<br>
 Because it follows the storytelling method the style is known for: answer first, MECE groupings, one message per slide. This project is not affiliated with or endorsed by McKinsey & Company.
@@ -216,10 +216,17 @@ Issues and pull requests are welcome. Before opening a pull request, rebuild the
 ```bash
 cd plugins/mckinsey-style-slides/skills/mckinsey-style-slides
 python3 examples/figures-src/kit_gallery.py
+for j in identity-tour migration-review decision-demo claims-demo; do
+  python3 scripts/diagram.py examples/$j.figures.json --dir examples/figures
+done
+python3 scripts/diagram.py examples/four-day-week/figures.json --dir examples/four-day-week/figures
 python3 scripts/build_map.py examples/map-demo/map.yaml examples/map-demo/map.html
 for d in identity-tour studio-tour migration-review decision-demo claims-demo four-day-week/four-day-week; do
   python3 scripts/build.py examples/$d.src.html examples/$d.html && python3 scripts/check.py examples/$d.html
 done
+# needs Chrome: every sheet at desk and phone width; exits 1 on a script error, warns when a page pans sideways
+python3 scripts/shoot.py examples/*-tour.html examples/*-demo.html examples/migration-review.html \
+  examples/four-day-week/four-day-week.html examples/map-demo/map.html --all --out shots
 ```
 
 The plugin also carries a `.github/plugin/plugin.json` manifest, so it can be copied into a plugin catalog that uses the GitHub plugin format.

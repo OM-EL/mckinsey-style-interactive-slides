@@ -1,8 +1,11 @@
-# Phase 6: check before handing over
+# Phase 7: check before handing over
 
-Run `python3 scripts/check.py deck.html` first (structure). Then look at the
-deck, at 1440px and at 390px, cover plus one sheet of each type. Then read
-this list. Fix, rebuild, look again.
+Run `python3 scripts/check.py deck.html` first (structure), then
+`python3 scripts/shoot.py deck.html --all --pdf`: every sheet at 1440px and at
+390px, the print version, and a report of what only a browser shows (script
+errors, a page that pans sideways on a phone, a slide taller than 16:9). Clear
+both reports. Then look at the deck, cover plus one sheet of each type, at
+both widths and in print. Then read this list. Fix, rebuild, look again.
 
 ## Story
 - [ ] The promise has one verb, and the cover states it.
@@ -49,7 +52,7 @@ this list. Fix, rebuild, look again.
 - [ ] The focal box is selectable and its note says something the box does not.
 - [ ] Before / after keeps both sides visible; the caption changes with the side.
 - [ ] Real cases are marked as real; illustrative units and values say so.
-- [ ] The figure is readable at 390px (a narrow drawing, or a scroll box no smaller than its minimum width).
+- [ ] The figure is readable at 390px (a narrow drawing, or a scroll box no smaller than its minimum width); the sheet around it does not pan sideways (`shoot.py` names the element when it does).
 - [ ] Flow dots only on the main path; one pulse at most; nothing moves under reduced motion.
 - [ ] Map: `build_map.py --check` passes; the default view, one path, one selection and the phone view were looked at; `meta.about` states the three marks.
 - [ ] Deck and map link to each other (`meta.guide`, path `sheet`, `maplink`s).
@@ -65,8 +68,8 @@ this list. Fix, rebuild, look again.
 - [ ] Headings in order per sheet; every icon-only button has an `aria-label`.
 - [ ] Contrast: body text 7:1, labels 4.5:1 or more.
 - [ ] Works with motion reduced; works without JavaScript (all text readable).
-- [ ] Print preview gives one sheet per page, all hints open, readable footer.
-- [ ] The built file opens offline; it is one file.
+- [ ] Print (`shoot.py deck.html --pdf`) gives one sheet per page, all hints open, a readable footer, and no figure or table cut at the page edge.
+- [ ] The built file opens offline; it is one file (`check.py` warns on an image, script or stylesheet it would have to fetch) and every image has an `alt`.
 
 ## Slides
 - [ ] The titles alone, read in order, tell the whole argument.

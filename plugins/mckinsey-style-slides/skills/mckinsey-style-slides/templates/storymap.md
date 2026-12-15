@@ -14,5 +14,5 @@
 | Traps | where readers go wrong; what looks like an instruction and is not |
 | Limits / out of scope | what is not guaranteed; what is left out on purpose |
 | Density | live talk / memo-deck / workshop / reference |
-| Archetype (intended) | A to G, see references/20-storyline.md |
+| Archetype (intended) | A to I, see references/20-storyline.md |
 | Assumptions made | what you decided without asking |

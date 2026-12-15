@@ -2,7 +2,7 @@
 name: mckinsey-style-slides
 description: Analyse a subject, write its story, then build the best support in Company X's identity - an interactive guided deck (the default; no 16:9 slides unless asked), a single figure, an interactive figure (steps, views, layers, detail levels, focus, before/after, detail on demand, a narrow drawing for phones), or a multi-dimension explorable map (pivot any two dimensions, numbered paths, comparisons, coverage, links). Covers storymap, story brief (governing thought, SCQA, MECE, action titles), nine deck archetypes including experience report, decision proposal, hands-on workshop and group discussion, about fifty figure types by reader question across a built-in engine, a Python figure kit, diagram-design and the map, plain-English copy with sourced evidence, then build and check. Use for slides, McKinsey-style or consulting-style slides, a deck, a presentation, a briefing, a workshop or discussion guide, an experience report, an architecture or stack map, a diagram, or to restyle a deck the Company X way.
 tags: ['slides', 'mckinsey-style', 'consulting', 'presentation', 'deck', 'storytelling', 'diagram', 'interactive', 'map', 'workshop', 'brand']
-version: '1.0.0'
+version: '1.1.0'
 compatibility: ['claude-code']
 ---
 
@@ -118,11 +118,17 @@ One self-contained file that works offline (fonts fall back to Georgia and Arial
 ### 7. Check
     python3 scripts/check.py deck.html
     python3 scripts/build_map.py map.yaml --check
+    python3 scripts/shoot.py deck.html --all --pdf        # every sheet, at desk and phone width, and the print version
     python3 scripts/shoot.py deck.html#<sheet> map.html#path/<id> --widths 1440,390
+
+`check.py` reads the HTML. `shoot.py` opens it in a browser at its true width
+and reports what a still image hides: a script error (exit 1), a page that
+pans sideways on a phone, with the element that causes it, and a slide taller
+than 16:9. Clear what both report first.
 
 Then look at the screenshots: the cover and one sheet of each type, every
 interactive figure in each state that matters, the map's default view, one
-path and one selection, the print preview. Read `90-checklist.md`. Fix,
+path and one selection, the print version. Read `90-checklist.md`. Fix,
 rebuild, look again. Never report a deck as done without having looked at it.
 
 ## Entry points

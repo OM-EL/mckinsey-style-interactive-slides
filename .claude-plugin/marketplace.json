@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Turn an idea into McKinsey-style interactive slides in Company X's identity: a guided deck, a figure, an interactive diagram or an explorable map",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -13,7 +13,7 @@
       "name": "mckinsey-style-slides",
       "source": "./plugins/mckinsey-style-slides",
       "description": "Turn an idea into McKinsey-style interactive slides: analyse it, write the story, then build it in Company X's identity: a guided deck, static and interactive figures, and multi-dimension explorable maps",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }

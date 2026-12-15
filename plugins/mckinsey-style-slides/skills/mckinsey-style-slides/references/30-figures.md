@@ -1,4 +1,4 @@
-# Phase 3: choose the figure
+# Phase 4: choose the figure
 
 A figure earns its place when it answers a question faster than a sentence
 would. Most sheets need none. Never reuse one figure on every sheet to look
@@ -92,6 +92,11 @@ Write specs in a JSON list, each with an `id`, then render all at once:
     python3 scripts/diagram.py --gallery gallery.html     # one of each type, to look at
 
 Include a figure in the source with `<!-- @include figures/<id>.html -->`.
+`--dir` creates the folder and names each file after its spec's `id`, which
+also prefixes the ids inside the SVG: figures rendered in separate runs can
+share a deck. A spec the engine cannot draw (unknown type, missing field,
+label too long for its box) stops the run with one line that names the figure
+and what to change.
 Every spec takes `title` and `desc` (read by screen readers), an optional
 `caption` (HTML allowed) and an optional `key` (`{"agent":"the assistant works",
 "person":"a handler decides"}`), rendered with the deck's glyphs.

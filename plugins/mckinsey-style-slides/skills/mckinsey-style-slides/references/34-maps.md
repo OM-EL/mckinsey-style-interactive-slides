@@ -81,6 +81,10 @@ Text accepts `**bold**`, `*em*`, `` `code` `` and `[links](url)`. A directory is
 read as parts in name order (lists appended, mappings merged), so a large map
 can keep one file per platform, as the atlas does.
 
+A nested node takes each position its own `at` leaves out from its parent, at
+any depth and whatever the order of the nodes in the file: place the
+platform, and what runs inside it follows.
+
 ## 3. What the reader can do
 
 | View | Hash | Does |
@@ -112,6 +116,9 @@ the vocabulary, and parent loops. It warns on boxes without relations, boxes
 without a position on the default axes, and undeclared relation types. Then
 look at it: the default map, one path, one selection, the pivot you expect
 readers to use, and the phone view (`scripts/shoot.py map.html#path/code`).
+A link with an unknown view or a hash cut short opens the default map, never
+an empty page; the keyboard focus stays on a box, filter or select when the
+view is redrawn.
 
 ## 6. Limits
 

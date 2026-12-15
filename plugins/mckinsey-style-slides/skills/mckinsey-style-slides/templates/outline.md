@@ -1,4 +1,4 @@
-# <deck title> · archetype <A-G> · one sentence: "<…>"
+# <deck title> · archetype <A-I> · one sentence: "<…>"
 
 Reader: … · Promise: the reader can … · Actors: person = …, agent = …, code = …
 
