@@ -108,7 +108,14 @@ html[data-ifig-page] body{margin:0;font-family:var(--sans,Arial,sans-serif);colo
 @media print{
   .ifig-bar,.ifig-note,.walk-ctrl,.ifig-zoom,.ifig-overlay,.cmp-switch,.fk-dot{display:none!important}
   [data-compare] [data-side].dim{opacity:1;transform:none}
-  [data-pick] [data-pick-for]{display:block;border-top:1px solid #ddd;padding-top:6px;margin-top:6px}
+  /* paper cannot scroll: a figure wider than the page scales down to it instead of losing its right edge */
+  .dd-scroll{overflow:visible!important}
+  .dd-scroll>svg{min-width:0!important}
+  /* every pick detail is listed; from about seven on they go three across, so a grid of units does not take pages */
+  [data-pick] [data-pick-for]{display:block;border-top:1px solid #ddd;padding-top:6px;margin-top:6px;break-inside:avoid}
+  [data-pick] [data-pick-for]:nth-last-child(n+7),[data-pick] [data-pick-for]:nth-last-child(n+7)~[data-pick-for]{display:inline-block;vertical-align:top;box-sizing:border-box;width:32%;margin-right:1%;font-size:.92em}
+  [data-pick] [data-pick-for] :is(h4,p){margin:0 0 2px}
+  [data-pick]:not([data-picking]) [data-pick-panel]{display:none}
   [data-walk] [data-at]{opacity:1!important}
   html[data-ifig-page]{background:#fff}
 }
