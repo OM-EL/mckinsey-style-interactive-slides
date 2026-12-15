@@ -3,8 +3,11 @@
 
 usage:  diagram.py spec.json            -> prints <figure class="figbox">…</figure>
         diagram.py spec.json -o out.html
-        diagram.py specs.json --dir figures/   (a list of specs with "id"s -> figures/<id>.html)
+        diagram.py specs.json --dir figures/   (a list of specs with "id"s -> figures/<id>.html; the folder is created)
         diagram.py --gallery out.html   -> one example of every type (for review)
+
+A spec that cannot be drawn (unknown type, missing field, label too long) stops the run
+with one line that names the figure and what to change; exit 1.
 
 Types (pick by the question the reader has, see references/30-figures.md):
   flow      ordered steps, optional gates between them, optional loop-back
@@ -25,10 +28,10 @@ Readability rules enforced here, not left to the author:
   * colour encodes the actor only (person = Brand Blue, agent = Teal, code = Slate);
   * wide figures also get a tall twin; CSS swaps them under 620px.
 """
-import json, math, sys, html
+import argparse, hashlib, json, math, os, re, html
 
 CH = {15: 8.1, 14: 7.6, 13.5: 7.3, 13: 7.0, 12.5: 6.7, 12: 6.4}   # avg glyph width, Source Sans 600
-uid = [0]
+ref = ['dg']   # the id prefix of the figure being drawn, set by render()
 
 
 def esc(s):
@@ -82,10 +85,11 @@ def node_cls(s):
 
 
 def svg(w, h, body, spec, extra=''):
-    uid[0] += 1
+    # ids come from the figure, not from a counter: figures rendered in separate runs can share a page
+    i = ref[0] + ('-tall' if extra == 'dg-tall' else '')
     t, d = esc(spec.get('title', '')), esc(spec.get('desc', ''))
-    return (f'<svg class="dg {extra}" viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" role="img" aria-labelledby="dg{uid[0]}t dg{uid[0]}d" style="--dg-max:{w:.0f}px">'
-            f'<title id="dg{uid[0]}t">{t}</title><desc id="dg{uid[0]}d">{d}</desc>{body}</svg>')
+    return (f'<svg class="dg {extra}" viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" role="img" aria-labelledby="{i}-t {i}-d" style="--dg-max:{w:.0f}px">'
+            f'<title id="{i}-t">{t}</title><desc id="{i}-d">{d}</desc>{body}</svg>')
 
 
 # ---------------------------------------------------------------- flow
@@ -107,7 +111,7 @@ def flow(spec):
             x = i * (nw + gap)
             off = ' off' if s.get('state') == 'off' else ''
             b.append(f'<g class="{off.strip()}"{at(s)}><rect class="{node_cls(s)}" x="{x:.1f}" y="{y0}" width="{nw:.1f}" height="{nh}" rx="8"/>')
-            cy = y0 + 13 + nl * 19 / 2 + (ns * 17 + 4) * 0 if has_sub else y0 + nh / 2
+            cy = y0 + 13 + nl * 19 / 2 if has_sub else y0 + nh / 2
             b.append(tspans(labs[i], x + nw / 2, cy, 15, lh=19))
             if subs[i]: b.append(tspans(subs[i], x + nw / 2, cy + nl * 9.5 + 6 + len(subs[i]) * 8.5, 13, lh=17, cls='t-sub'))
             b.append('</g>')
@@ -217,7 +221,6 @@ def lanes(spec):
         w, h = cw - 12, lh - 22
         b.append(f'<g{at(s)}><rect class="node" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="6"/>')
         b.append(tspans(wrap(s['label'], w - 12, 13, 2), x + w / 2, y + h / 2, 13, cls='t-label').replace('class="t-label"', 'class="t-label" style="font-size:13px;font-weight:500"') + '</g>')
-        b.append(f'<text class="t-cap" x="{x + 7:.1f}" y="{y - 1:.1f}" dy="-3">{i + 1}</text>' if False else '')
         centers.append((x, y, w, h))
     for i in range(1, n):
         x0, y0, w0, h0 = centers[i - 1]; x1, y1, w1, h1 = centers[i]
@@ -345,7 +348,7 @@ def bars(spec):
     it = spec['items']
     if len(it) > 8: raise SystemExit('bars: at most 8 bars')
     W, lw, bh, gap, b = 680, 190, 26, 16, []
-    vmax = spec.get('max') or max(i['value'] for i in it)
+    vmax = spec.get('max') or max(i['value'] for i in it) or 1   # all at 0: every bar keeps its 2px stub
     for k, i in enumerate(it):
         y = 8 + k * (bh + gap); w = (W - lw - 90) * i['value'] / vmax
         b.append(tspans(wrap(i['label'], lw - 16, 14, 1), lw - 14, y + bh / 2, 14, anchor='end').replace('class="t-label"', 'class="t-label" style="font-size:14px;font-weight:500"'))
@@ -375,7 +378,7 @@ def hub(spec):
 # ---------------------------------------------------------------- funnel
 def funnel(spec):
     st = spec['stages']; W, h, gap, b = 640, 54, 8, []
-    vmax = st[0]['value']
+    vmax = max(s['value'] for s in st) or 1   # the widest stage fills the width, wherever it sits
     for k, s in enumerate(st):
         w = 260 + 360 * s['value'] / vmax; y = 6 + k * (h + gap); x = (W - w) / 2
         b.append(f'<rect class="layer{" hi" if s.get("hi") else ""}" x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" rx="8"/>')
@@ -388,12 +391,24 @@ TYPES = dict(flow=flow, cycle=cycle, lanes=lanes, timeline=timeline, matrix=matr
 
 
 def render(spec):
-    body = TYPES[spec['type']](spec)
+    if not isinstance(spec, dict):
+        raise SystemExit(f'diagram: a spec is a JSON object with a "type", got {spec!r:.60}')
+    name, kind = spec.get('id') or spec.get('title') or '(no id)', spec.get('type')
+    if kind not in TYPES:
+        raise SystemExit(f'diagram {name}: unknown type {kind!r}; pick one of {", ".join(TYPES)}')
+    slug = re.sub(r'[^A-Za-z0-9_-]+', '-', str(spec.get('id') or '')).strip('-')
+    ref[0] = 'dg-' + (slug or hashlib.sha1(json.dumps(spec, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:7])
+    try:
+        body = TYPES[kind](spec)
+    except KeyError as e:
+        raise SystemExit(f'diagram {name}: a {kind} needs {e.args[0]!r} (the fields of each type: references/30-figures.md, section 3)')
+    except (ValueError, TypeError, IndexError, ZeroDivisionError, AttributeError) as e:
+        raise SystemExit(f'diagram {name}: this {kind} spec cannot be drawn ({e}); compare it with references/30-figures.md, section 3')
     key = ''
     if spec.get('key'):
         key = '<p class="dg-key">' + ''.join(f'<span><i class="gl {esc(k)}"></i>{esc(v)}</span>' for k, v in spec['key'].items()) + '</p>'
     cap = f'<figcaption class="figcap">{spec["caption"]}</figcaption>' if spec.get('caption') else ''
-    return f'<figure class="figbox fig-{spec["type"]}">{body}{key}{cap}</figure>'
+    return f'<figure class="figbox fig-{kind}">{body}{key}{cap}</figure>'
 
 
 GALLERY = [
@@ -409,20 +424,56 @@ GALLERY = [
     {"type": "funnel", "title": "Claims through the pilot", "stages": [{"label": "Notified", "value": 1200, "display": "1,200"}, {"label": "Complete file", "value": 940, "display": "940"}, {"label": "Fast-tracked", "value": 510, "display": "510", "hi": True}, {"label": "Reopened", "value": 18, "display": "18"}], "caption": "<b>funnel</b>: a population narrowing."},
 ]
 
-if __name__ == '__main__':
-    a = sys.argv[1:]
-    if a and a[0] == '--gallery':
-        out = '\n'.join(render(s) for s in GALLERY)
-        open(a[1], 'w', encoding='utf-8').write(out); print('gallery ->', a[1])
-    elif len(a) == 3 and a[1] == '--dir':
-        import os
-        for sp in json.load(open(a[0], encoding='utf-8')):
-            open(os.path.join(a[2], sp['id'] + '.html'), 'w', encoding='utf-8').write(render(sp))
-            print('figure', sp['id'])
-    elif a:
-        spec = json.load(open(a[0], encoding='utf-8'))
-        res = '\n'.join(render(s) for s in (spec if isinstance(spec, list) else [spec]))
-        if len(a) > 2 and a[1] == '-o': open(a[2], 'w', encoding='utf-8').write(res)
-        else: print(res)
+def read_specs(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            data = json.load(f)
+    except OSError as e:
+        raise SystemExit(f'diagram: cannot read {path} ({e.strerror or e})')
+    except json.JSONDecodeError as e:
+        raise SystemExit(f'diagram: {path} is not valid JSON at line {e.lineno}, column {e.colno}: {e.msg}')
+    return data if isinstance(data, list) else [data]
+
+
+def write(path, text):
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('spec', nargs='?', help='a JSON spec, or a list of specs')
+    ap.add_argument('-o', dest='out', metavar='OUT.html', help='write the figure(s) to one file instead of printing them')
+    ap.add_argument('--dir', metavar='FOLDER', help='write one <id>.html per spec into this folder')
+    ap.add_argument('--gallery', metavar='OUT.html', help='write one example of every type')
+    a = ap.parse_args()
+    if a.gallery:
+        write(a.gallery, '\n'.join(render(s) for s in GALLERY)); print('gallery ->', a.gallery)
+        return
+    if not a.spec:
+        ap.print_help(); return
+    specs = read_specs(a.spec)
+    if a.dir:
+        seen = set()
+        for k, sp in enumerate(specs):
+            name = str(sp.get('id') or '') if isinstance(sp, dict) else ''
+            if not re.match(r'^[A-Za-z0-9][A-Za-z0-9._-]*$', name):
+                raise SystemExit(f'diagram: spec {k + 1} needs an "id" of letters, digits, dot, dash or underscore: it names the file')
+            if name in seen:
+                raise SystemExit(f'diagram: the id {name!r} is used twice; the second figure would overwrite the first')
+            seen.add(name)
+            write(os.path.join(a.dir, name + '.html'), render(sp))
+            print('figure', name)
+        return
+    res = '\n'.join(render(s) for s in specs)
+    if a.out:
+        write(a.out, res); print('figure ->', a.out)
     else:
-        print(__doc__)
+        print(res)
+
+
+if __name__ == '__main__':
+    main()
