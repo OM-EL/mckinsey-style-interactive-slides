@@ -25,12 +25,16 @@
   function label(dim, v) { if (v === NONE) return "Not placed"; var d = dims[dim]; return d && d.values[d.pos[v]] ? d.values[d.pos[v]].label : v; }
 
   // ---- route ---------------------------------------------------------------------
+  var VIEWS = ["map", "path", "paths", "compare", "coverage", "links"];
+  // a link cut short by a mail client can end inside a %-escape: read it as typed instead of failing
+  function dec(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
   function parse(hash) {
     var h = (hash || "").replace(/^#/, ""), i = h.indexOf("?"), q = {};
     var head = i < 0 ? h : h.slice(0, i), qs = i < 0 ? "" : h.slice(i + 1);
-    qs.split("&").forEach(function (kv) { if (!kv) return; var p = kv.split("="); q[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join("=")); });
+    qs.split("&").forEach(function (kv) { if (!kv) return; var p = kv.split("="); q[dec(p[0])] = dec(p.slice(1).join("=")); });
     var parts = head.split("/");
-    return { view: parts[0] || "map", arg: decodeURIComponent(parts.slice(1).join("/")), q: q };
+    // an unknown view (a typo, an old link) opens the map rather than an empty page
+    return { view: VIEWS.indexOf(parts[0]) < 0 ? "map" : parts[0], arg: dec(parts.slice(1).join("/")), q: q };
   }
   function fmt(r) {
     var s = "#" + r.view + (r.arg ? "/" + encodeURIComponent(r.arg) : "");
@@ -145,7 +149,29 @@
 
   // ---- render ----------------------------------------------------------------------
   var stage = $("#m-stage"), ctl = $("#m-ctl"), strip = $("#m-strip"), card = $("#m-card");
+  // Every view is drawn again from the route, which would drop the keyboard focus: note what
+  // had it (a box, a filter, a select, a step) and hand it back to the same control once redrawn.
+  var HOLDS = ["data-id", "data-axis", "data-cov", "data-rt", "data-step", "data-f", "data-go", "data-all", "data-swap", "data-unfocus", "data-fclear"];
+  function held() {
+    var el = D.activeElement, box = [stage, ctl, strip, card].filter(function (b) { return el && b.contains(el); })[0];
+    if (!box) return null;
+    for (var i = 0; i < HOLDS.length; i++) {
+      if (!el.hasAttribute(HOLDS[i])) continue;
+      var name = HOLDS[i], val = el.getAttribute(name);
+      var same = function (b) { return $$("[" + name + "]", b).filter(function (x) { return x.getAttribute(name) === val; }); };
+      return { box: box, same: same, nth: same(box).indexOf(el) };
+    }
+    return null;
+  }
   function render() {
+    var keep = held();
+    draw();
+    if (keep && !keep.box.contains(D.activeElement)) {
+      var again = keep.same(keep.box), el = again[keep.nth] || again[0];
+      if (el && !keep.box.hidden) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    }
+  }
+  function draw() {
     var v = R.view;
     if (v === "path" && !paths[R.arg]) v = "paths";
     if (v === "compare" && R.arg && !comps[R.arg]) R.arg = "";
