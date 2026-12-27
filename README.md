@@ -233,5 +233,5 @@ The plugin also carries a `.github/plugin/plugin.json` manifest, so it can be co
 
 <div align="center">
 <br>
-<sub>If this helped you tell a clearer story, a ⭐ helps others find it.</sub>
+<sub>Made by <a href="https://omarelhachimi.com/">Omar El Hachimi</a>, freelance software and AI engineer in Paris. If this helped you tell a clearer story, a ⭐ helps others find it.</sub>
 </div>
