@@ -233,5 +233,6 @@ The plugin also carries a `.github/plugin/plugin.json` manifest, so it can be co
 
 <div align="center">
 <br>
-<sub>Made by <a href="https://omarelhachimi.com/">Omar El Hachimi</a>, freelance software and AI engineer in Paris. If this helped you tell a clearer story, a ⭐ helps others find it.</sub>
+<sub>Made by <a href="https://omarelhachimi.com/">Omar El Hachimi</a>, freelance software and AI engineer in Paris. If this helped you tell a clearer story, a ⭐ helps others find it.</sub><br>
+<sub><a href="https://omarelhachimi.com/projects/">More of my work</a> · <a href="https://omarelhachimi.com/claude-code-consultant/">Claude Code consulting</a> · Also by me: <a href="https://github.com/OM-EL/explainer-video-skill">explainer-video</a>, a skill that turns one sentence into a narrated explainer video.</sub>
 </div>

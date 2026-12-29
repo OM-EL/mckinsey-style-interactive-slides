@@ -1,4 +1,54 @@
+<div align="center">
+
 # mckinsey-style-slides
+
+**Turn an idea into a deck that makes its point on the first sheet, and lets every reader dig exactly as deep as they need.**
+
+Answer first · MECE storyline · one action title per sheet · figures chosen by the reader's question · explorable maps<br>
+One self-contained HTML file. No PowerPoint, no server, no runtime dependencies.
+
+**[Open the live examples](https://om-el.github.io/mckinsey-style-interactive-slides/)** · [Source on GitHub](https://github.com/OM-EL/mckinsey-style-interactive-slides) · [Made by Omar El Hachimi](https://omarelhachimi.com/)
+
+<a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/guided-deck.png" alt="A guided deck: the menu of sheets on the left, the governing thought in large type on the right" width="100%"></a>
+
+</div>
+
+## What it looks like
+
+Every picture below is a real output of this plugin, and each link opens the live file.
+
+<table>
+<tr>
+<td width="50%"><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/interactive-figure.png" alt="An interactive architecture figure with view, detail and layer switches"></a><br><b>One drawing, four readings.</b> Switch today / target, raise the detail, add a layer, walk the numbered steps, or select a box to see only what it touches.</td>
+<td width="50%"><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/before-after.png" alt="A before and after comparison of a legacy and a rebuilt screen"></a><br><b>Before and after, both in sight.</b> The switch dims one side instead of hiding it, so the comparison stays honest.</td>
+</tr>
+<tr>
+<td><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/map-demo/map.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/explorable-map.png" alt="An explorable map of a system, platforms across and roles down"></a><br><b>A map you can pivot.</b> Any two dimensions as columns and rows, nested boxes, typed relations, filters, coverage and search.</td>
+<td><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/claims-demo.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/claims-workshop.png" alt="A hands-on workshop sheet with a step bar, checkpoints and a handler stamp"></a><br><b>A hands-on workshop.</b> Steps with minutes, gates you sign, hints that open on demand, and values you keep.</td>
+</tr>
+<tr>
+<td><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/decision-demo.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/decision-proposal.png" alt="A decision proposal opening on its recommendation"></a><br><b>A decision proposal</b> that opens on the recommendation and closes on owner-dated decisions.</td>
+<td><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/figures/kit-gallery.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/figure-kit-waterfall.png" alt="A waterfall bridge and a two-by-two with bubbles"></a><br><b>Waterfall bridges, 2 × 2s,</b> rulers, milestones, lanes and unit grids from the Python figure kit.</td>
+</tr>
+<tr>
+<td><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/four-day-week/four-day-week.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/four-day-week.png" alt="A fictional team story, The four-day experiment, in a guided deck"></a><br><b>A full run, every artefact.</b> Storymap, story brief, outline, then the deck, for one invented case.</td>
+<td><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/migration-review.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/experience-report.png" alt="An experience report in French with a four-step method figure"></a><br><b>An experience report (in French):</b> the method, the evidence, the limits, the decision.</td>
+</tr>
+</table>
+
+### Live examples
+
+| Open | Shows |
+|---|---|
+| [studio-tour](https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html) | **Start here.** Every feature in eight sheets. |
+| [four-day-week](https://om-el.github.io/mckinsey-style-interactive-slides/examples/four-day-week/four-day-week.html) | **A full run**: storymap, story brief, outline, deck. |
+| [decision-demo](https://om-el.github.io/mckinsey-style-interactive-slides/examples/decision-demo.html) | A decision proposal for a steering committee. |
+| [claims-demo](https://om-el.github.io/mckinsey-style-interactive-slides/examples/claims-demo.html), [identity-tour](https://om-el.github.io/mckinsey-style-interactive-slides/examples/identity-tour.html) | Hands-on workshops with moves, hints and commands. |
+| [migration-review](https://om-el.github.io/mckinsey-style-interactive-slides/examples/migration-review.html) | An experience report, in French. |
+| [map-demo](https://om-el.github.io/mckinsey-style-interactive-slides/examples/map-demo/map.html) | An explorable map with paths, comparisons and coverage. |
+| [kit-gallery](https://om-el.github.io/mckinsey-style-interactive-slides/examples/figures/kit-gallery.html) | Every figure type in the kit. |
+
+## What it does
 
 Turns a subject into McKinsey-style interactive slides, in Company X's identity. It analyses
 the idea first (storymap, story brief, storyline), then builds what each idea
@@ -108,3 +158,12 @@ are illustrative architectures of Company X; the four-day-week case is
 invented. No client, team or internal product is named; the tools that appear
 in the illustrative architectures (Jira, GitHub, OpenShift and the like) are
 public products.
+
+---
+
+<div align="center">
+
+Made by **[Omar El Hachimi](https://omarelhachimi.com/)**, freelance software and AI engineer in Paris.<br>
+[More of my work](https://omarelhachimi.com/projects/) · [Claude Code consulting](https://omarelhachimi.com/claude-code-consultant/) · Also by me: [explainer-video](https://github.com/OM-EL/explainer-video-skill), a skill that turns one sentence into a narrated explainer video.
+
+</div>
