@@ -1,6 +1,6 @@
 {
   "name": "mckinsey-style-slides",
-  "description": "Turn an idea into McKinsey-style interactive slides in Company X's identity. Analyse the idea, write the story brief, choose the figure for each question, then build a guided interactive deck, static and interactive figures, or a multi-dimension explorable map, in Company X's identity, as one self-contained HTML file, checked before it is handed over.",
+  "description": "Turn an idea into McKinsey-style interactive slides in Company X's identity: analyse the idea, write the story brief, pick the figure for each question, then build one checked HTML file: a guided deck, interactive figures or an explorable map. By Omar El Hachimi, omarelhachimi.com. Live examples: om-el.github.io/mckinsey-style-interactive-slides",
   "version": "1.1.0",
   "author": {
     "name": "Omar El Hachimi",
