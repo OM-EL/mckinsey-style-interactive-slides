@@ -9,13 +9,15 @@ One self-contained HTML file. No PowerPoint, no server, no runtime dependencies.
 
 **[Open the live examples](https://om-el.github.io/mckinsey-style-interactive-slides/)** · [Source on GitHub](https://github.com/OM-EL/mckinsey-style-interactive-slides) · [Made by Omar El Hachimi](https://omarelhachimi.com/)
 
-<a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/guided-deck.png" alt="A guided deck: the menu of sheets on the left, the governing thought in large type on the right" width="100%"></a>
+<a href="https://om-el.github.io/mckinsey-style-interactive-slides/"><img src="https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/banner.jpg" alt="Interactive slides that make their point on the first sheet: a Claude Code plugin by Omar El Hachimi, with screenshots of a guided deck, an interactive figure and an explorable map" width="100%"></a>
 
 </div>
 
 ## What it looks like
 
 Every picture below is a real output of this plugin, and each link opens the live file.
+
+<p align="center"><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html"><img src="https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/studio-tour.gif" width="86%" alt="The studio tour: eight sheets of a guided deck, shown one after the other"></a><br><sub>The studio tour, all eight sheets. <a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html">Open it live</a> and turn the sheets with the arrow keys.</sub></p>
 
 <table>
 <tr>
@@ -35,6 +37,16 @@ Every picture below is a real output of this plugin, and each link opens the liv
 <td><a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/migration-review.html"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/experience-report.png" alt="An experience report in French with a four-step method figure"></a><br><b>An experience report (in French):</b> the method, the evidence, the limits, the decision.</td>
 </tr>
 </table>
+
+### Every sheet of the studio tour
+
+[![The eight sheets of the studio tour, from the idea in one minute to the decision ledger](https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/tour-sheets.jpg)](https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html)
+
+### From an idea to a deck, in one run
+
+[![One run of the four-day-week example: storymap, story brief, outline and the finished deck](https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/one-run.jpg)](https://om-el.github.io/mckinsey-style-interactive-slides/examples/four-day-week/four-day-week.html)
+
+<p align="center"><img src="https://om-el.github.io/mckinsey-style-interactive-slides/images/phone.png" width="260" alt="The same interactive figure on a phone, redrawn vertically"><br><sub>On a phone, figures switch to their own narrower drawing.</sub></p>
 
 ### Live examples
 

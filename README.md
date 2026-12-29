@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/logo.png" width="96" alt="mckinsey-style-slides logo: a white slash on navy">
+
 # McKinsey-style interactive slides
 
 ### Turn an idea into a deck that makes its point on the first sheet,<br>and lets every reader dig exactly as deep as they need.
@@ -22,6 +24,9 @@ Answer first · MECE storyline · one action title per sheet · figures chosen b
 <a href="https://om-el.github.io/mckinsey-style-interactive-slides/"><img src="docs/images/guided-deck.png" alt="A guided deck: the menu of sheets on the left, the governing thought in large type on the right" width="100%"></a>
 
 **[Open the live examples →](https://om-el.github.io/mckinsey-style-interactive-slides/)**
+
+<a href="https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html"><img src="docs/images/studio-tour.gif" width="80%" alt="The studio tour: eight sheets of a guided deck, shown one after the other"></a><br>
+<sub>The studio tour in twelve seconds. Every sheet is live in the examples.</sub>
 
 </div>
 
@@ -94,6 +99,14 @@ Or simply say *"make me McKinsey-style slides about …"*: the skill triggers on
 <img src="docs/images/phone.png" alt="The same interactive figure on a phone, redrawn vertically" width="280"><br>
 <b>On a phone, figures switch to their own narrower drawing.</b>
 </p>
+
+### Every sheet of the studio tour
+
+[![The eight sheets of the studio tour, from the idea in one minute to the decision ledger](docs/images/tour-sheets.jpg)](https://om-el.github.io/mckinsey-style-interactive-slides/examples/studio-tour.html)
+
+### From an idea to a deck, in one run
+
+[![One run of the four-day-week example: storymap, story brief, outline and the finished deck](docs/images/one-run.jpg)](https://om-el.github.io/mckinsey-style-interactive-slides/examples/four-day-week/four-day-week.html)
 
 ## How it works
 
