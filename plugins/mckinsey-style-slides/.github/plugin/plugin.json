@@ -1,5 +1,6 @@
 {
   "name": "mckinsey-style-slides",
+  "displayName": "McKinsey-style Interactive Slides",
   "description": "Turn an idea into McKinsey-style interactive slides in Company X's identity: analyse the idea, write the story brief, pick the figure for each question, then build one checked HTML file: a guided deck, interactive figures or an explorable map. By Omar El Hachimi, omarelhachimi.com. Live examples: om-el.github.io/mckinsey-style-interactive-slides",
   "version": "1.1.0",
   "author": {
@@ -8,6 +9,8 @@
   },
   "homepage": "https://om-el.github.io/mckinsey-style-interactive-slides/",
   "repository": "https://github.com/OM-EL/mckinsey-style-interactive-slides",
+  "documentationUrl": "https://om-el.github.io/mckinsey-style-interactive-slides/",
+  "supportUrl": "https://github.com/OM-EL/mckinsey-style-interactive-slides/issues",
   "screenshots": [
     "https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/tour-sheets.jpg",
     "https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/one-run.jpg",
@@ -27,7 +30,14 @@
     "interactive",
     "map",
     "workshop",
-    "brand"
+    "brand",
+    "claude-code",
+    "html",
+    "interactive-slides",
+    "figures",
+    "storyline",
+    "answer-first",
+    "decision-deck"
   ],
   "skills": [
     "./skills/mckinsey-style-slides"
