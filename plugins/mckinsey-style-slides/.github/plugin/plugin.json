@@ -8,6 +8,13 @@
   },
   "homepage": "https://om-el.github.io/mckinsey-style-interactive-slides/",
   "repository": "https://github.com/OM-EL/mckinsey-style-interactive-slides",
+  "screenshots": [
+    "https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/tour-sheets.jpg",
+    "https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/one-run.jpg",
+    "https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/interactive-figure.png",
+    "https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/explorable-map.png",
+    "https://raw.githubusercontent.com/OM-EL/mckinsey-style-interactive-slides/main/docs/images/claims-workshop.png"
+  ],
   "license": "UNLICENSED",
   "keywords": [
     "slides",
